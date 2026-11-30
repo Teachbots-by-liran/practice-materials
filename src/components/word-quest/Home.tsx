@@ -8,6 +8,7 @@ import { dueWords, listStates, MAX_REVIEWS, newWordBudget } from "@/lib/vocab/sc
 import { masteredShare, type StudyLists } from "@/lib/vocab/study";
 import type { StudentProgress, WordList } from "@/lib/vocab/types";
 import type { CloudSession } from "./cloud";
+import { useT } from "./lang";
 
 const C = 2 * Math.PI * 37;
 
@@ -40,23 +41,28 @@ export function WeekPanel({
   const st = listStats(progress, list, today);
   const pct = (n: number) => `${(n / Math.max(1, st.total)) * 100}%`;
   const left = Math.max(0, progress.weeklyGoal - st.newThisWeek);
+  const t = useT();
   return (
     <div className="wq-panel">
       <div className="wq-pp">
         <Ring n={Math.min(st.newThisWeek, progress.weeklyGoal)} of={progress.weeklyGoal} />
         <div className="wq-pp-txt">
-          <h2>Your week</h2>
+          <h2>{t("Your week", "השבוע שלכם")}</h2>
           <span>
-            {st.newThisWeek} of {progress.weeklyGoal} new words learned
+            {t(`${st.newThisWeek} of ${progress.weeklyGoal} new words learned`, `למדתם ${st.newThisWeek} מתוך ${progress.weeklyGoal} מילים חדשות`)}
           </span>
           <span className="wq-sub" style={{ fontSize: 13 }}>
-            {left > 0 ? `${left} more to reach your weekly goal` : "Weekly goal reached 🎉"}
+            {left > 0
+              ? t(`${left} more to reach your weekly goal`, `עוד ${left} ותגיעו למטרה השבועית`)
+              : t("Weekly goal reached 🎉", "הגעתם למטרה השבועית 🎉")}
           </span>
         </div>
       </div>
       <div className="wq-goal-row">
         <b>{list.title}</b>
-        <span>{Math.round((st.mastered / Math.max(1, st.total)) * 100)}% mastered</span>
+        <span>
+          {Math.round((st.mastered / Math.max(1, st.total)) * 100)}% {t("mastered", "נלמדו היטב")}
+        </span>
       </div>
       <div className="wq-stack">
         <div className="m" style={{ width: pct(st.mastered) }} />
@@ -65,21 +71,21 @@ export function WeekPanel({
       <div className="wq-legend">
         <span>
           <i style={{ background: "var(--good)" }} />
-          {st.mastered} mastered
+          {st.mastered} {t("mastered", "נלמדו היטב")}
         </span>
         <span>
           <i style={{ background: "var(--spark)" }} />
-          {st.learning} learning
+          {st.learning} {t("learning", "בלמידה")}
         </span>
         <span>
           <i style={{ background: "var(--sunk)" }} />
-          {st.notStarted} to go
+          {st.notStarted} {t("to go", "עוד לא התחלנו")}
         </span>
       </div>
       {lists?.extras.map(({ list: l, role }) => (
         <div key={l.id} className="wq-goal-row">
           <b>
-            ⭐ {role === "challenge" ? "Challenge unlocked" : "Extra"}: {l.title}
+            ⭐ {role === "challenge" ? t("Challenge unlocked", "אתגר נפתח") : t("Extra", "רשימה נוספת")}: {l.title}
           </b>
           <span>
             {listStates(progress, l).length}/{l.words.length}
@@ -88,9 +94,12 @@ export function WeekPanel({
       ))}
       {lists?.lockedChallenge && (
         <div className="wq-goal-row">
-          <span>🔒 Challenge: {lists.lockedChallenge.title}</span>
+          <span>🔒 {t("Challenge", "אתגר")}: {lists.lockedChallenge.title}</span>
           <span>
-            unlocks at {Math.round(CHALLENGE_UNLOCK * 100)}% · now {Math.round(masteredShare(progress, list) * 100)}%
+            {t(
+              `unlocks at ${Math.round(CHALLENGE_UNLOCK * 100)}% · now ${Math.round(masteredShare(progress, list) * 100)}%`,
+              `ייפתח ב־${Math.round(CHALLENGE_UNLOCK * 100)}% · עכשיו ${Math.round(masteredShare(progress, list) * 100)}%`,
+            )}
           </span>
         </div>
       )}
@@ -102,26 +111,31 @@ export function StreakPanel({ progress, today, bump = false }: { progress: Stude
   const { count, frozen } = streak(progress.activeDays, today);
   const start = weekStart(today);
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
+  const t = useT();
+  const letters = t("SMTWTFS", "אבגדהוש");
   return (
     <div className="wq-panel">
       <div className="wq-streak">
         <div className="n">{count}</div>
         <div>
-          <b>{count === 1 ? "day streak" : "day streak"}{bump ? "!" : ""}</b>
+          <b>
+            {t("day streak", "ימים ברצף")}
+            {bump ? "!" : ""}
+          </b>
           <div className="wq-week" aria-hidden="true">
             {days.map((d) => (
               <i
                 key={d}
                 className={`${progress.activeDays.includes(d) ? "on" : frozen.includes(d) ? "freeze" : ""} ${d === today ? "today" : ""}`}
-                title={frozen.includes(d) ? "Streak freeze: one missed day a week is forgiven" : undefined}
+                title={frozen.includes(d) ? t("Streak freeze: one missed day a week is forgiven", "הקפאת רצף: יום אחד בשבוע שפספסתם נסלח") : undefined}
               >
-                {frozen.includes(d) ? "❄" : "SMTWTFS"[days.indexOf(d)]}
+                {frozen.includes(d) ? "❄" : letters[days.indexOf(d)]}
               </i>
             ))}
           </div>
         </div>
       </div>
-      {bump && <span className="wq-sub">Come back tomorrow to keep it going.</span>}
+      {bump && <span className="wq-sub">{t("Come back tomorrow to keep it going.", "חזרו מחר כדי לשמור על הרצף.")}</span>}
     </div>
   );
 }
@@ -142,6 +156,7 @@ interface Props {
 
 export function Home({ progress, lists, session, offline, canJoin, today, onStart, onProgress, onJoin, onSignOut }: Props) {
   const [confirmReset, setConfirmReset] = useState(false);
+  const t = useT();
   const list = lists.main;
   const due = dueWords(progress, lists.combined, today).length;
   const reviews = Math.min(due, MAX_REVIEWS);
@@ -155,25 +170,30 @@ export function Home({ progress, lists, session, offline, canJoin, today, onStar
   const minutes = Math.max(2, Math.round(reviews * 0.4 + newCount * 1.2 + 1));
   const mastered = Object.values(progress.words).filter((s) => s.stage === "mastered");
 
-  let title = "Today's practice";
+  const reviewsLabel = (n: number) => t(`${n} ${n === 1 ? "review" : "reviews"}`, n === 1 ? "חזרה אחת" : `${n} חזרות`);
+  let title = t("Today's practice", "התרגול של היום");
   let text: string;
   if (budget.reason === "catch-up") {
-    title = "Catch-up day";
-    text = "Let's lock in the words you've already learned. No new words today.";
+    title = t("Catch-up day", "יום חזרה");
+    text = t("Let's lock in the words you've already learned. No new words today.", "היום מחזקים את המילים שכבר למדתם. בלי מילים חדשות.");
   } else if (!hasWork) {
-    title = "All done for today ✓";
+    title = t("All done for today ✓", "סיימתם להיום ✓");
     text =
       unseen > 0
-        ? "Your reviews are done. Come back tomorrow, or learn a few extra words now."
-        : "You've met every word in your lists. Your reviews will keep coming back.";
+        ? t("Your reviews are done. Come back tomorrow, or learn a few extra words now.", "סיימתם את החזרות. חזרו מחר, או למדו עכשיו עוד כמה מילים.")
+        : t("You've met every word in your lists. Your reviews will keep coming back.", "פגשתם את כל המילים ברשימה. המילים ימשיכו לחזור לחזרה.");
   } else if (budget.reason === "goal-met" && !starNew) {
-    title = "Weekly goal reached 🎉";
-    text = `Today: ${reviews} ${reviews === 1 ? "review" : "reviews"} to keep your words strong.`;
+    title = t("Weekly goal reached 🎉", "הגעתם למטרה השבועית 🎉");
+    text = t(`Today: ${reviewsLabel(reviews)} to keep your words strong.`, `היום: ${reviewsLabel(reviews)} כדי לשמור על המילים.`);
   } else if (budget.reason === "struggling") {
-    text = "One new word today, and some practice on the words you've met.";
+    text = t("One new word today, and some practice on the words you've met.", "מילה חדשה אחת היום, ותרגול של המילים שכבר פגשתם.");
   } else {
-    const waiting = newCount > 0 ? `${newCount} new ${newCount === 1 ? "word is" : "words are"} waiting` : "Your reviews are waiting";
-    text = `Hi ${progress.name}! ${waiting}${newCount > 0 && reviews > 0 ? ", plus a few to review" : ""}.`;
+    const waiting =
+      newCount > 0
+        ? t(`${newCount} new ${newCount === 1 ? "word is" : "words are"} waiting`, newCount === 1 ? "מילה חדשה אחת מחכה לכם" : `${newCount} מילים חדשות מחכות לכם`)
+        : t("Your reviews are waiting", "החזרות שלכם מחכות");
+    const plus = newCount > 0 && reviews > 0 ? t(", plus a few to review", ", וגם כמה מילים לחזרה") : "";
+    text = t(`Hi ${progress.name}! ${waiting}${plus}.`, `היי ⁨${progress.name}⁩! ${waiting}${plus}.`);
   }
 
   return (
@@ -189,7 +209,9 @@ export function Home({ progress, lists, session, offline, canJoin, today, onStar
           </span>
         </div>
         {offline && session && (
-          <div className="wq-note-box">You&apos;re offline. Keep practising: your progress will sync when you&apos;re back online.</div>
+          <div className="wq-note-box">
+            {t("You're offline. Keep practising: your progress will sync when you're back online.", "אין חיבור לאינטרנט. אפשר להמשיך לתרגל: ההתקדמות תישמר כשתחזרו לרשת.")}
+          </div>
         )}
 
         <WeekPanel progress={progress} list={list} today={today} lists={lists} />
@@ -199,15 +221,11 @@ export function Home({ progress, lists, session, offline, canJoin, today, onStar
           <p>{text}</p>
           {hasWork && (
             <div className="wq-meta">
-              {budget.count > 0 && <span>{budget.count} new</span>}
-              {starNew > 0 && <span>⭐ {starNew} extra</span>}
-              {reviews > 0 && (
-                <span>
-                  {reviews} {reviews === 1 ? "review" : "reviews"}
-                </span>
-              )}
-              <span>Boss round</span>
-              <span>~{minutes} min</span>
+              {budget.count > 0 && <span>{t(`${budget.count} new`, `${budget.count} חדשות`)}</span>}
+              {starNew > 0 && <span>⭐ {t(`${starNew} extra`, `${starNew} נוספות`)}</span>}
+              {reviews > 0 && <span>{reviewsLabel(reviews)}</span>}
+              <span>{t("Boss round", "סיבוב בוס")}</span>
+              <span>{t(`~${minutes} min`, `~${minutes} דק׳`)}</span>
             </div>
           )}
         </div>
@@ -216,9 +234,9 @@ export function Home({ progress, lists, session, offline, canJoin, today, onStar
 
         <div className="wq-panel">
           <div className="wq-goal-row">
-            <b>Your collection</b>
+            <b>{t("Your collection", "האוסף שלכם")}</b>
             <span>
-              {mastered.length} {mastered.length === 1 ? "card" : "cards"}
+              {t(`${mastered.length} ${mastered.length === 1 ? "card" : "cards"}`, mastered.length === 1 ? "קלף אחד" : `${mastered.length} קלפים`)}
             </span>
           </div>
           {mastered.length ? (
@@ -230,13 +248,15 @@ export function Home({ progress, lists, session, offline, canJoin, today, onStar
               ))}
             </div>
           ) : (
-            <span className="wq-sub">Master a word to collect its card: 3 correct days, with at least one typed.</span>
+            <span className="wq-sub">
+              {t("Master a word to collect its card: 3 correct days, with at least one typed.", "כשתדעו מילה היטב (3 ימים של תשובות נכונות), תקבלו את הקלף שלה.")}
+            </span>
           )}
         </div>
 
         <div className="wq-panel">
           <label className="wq-switch" htmlFor="wq-sound">
-            Sound effects
+            {t("Sound effects", "צלילים")}
             <input
               id="wq-sound"
               type="checkbox"
@@ -246,12 +266,12 @@ export function Home({ progress, lists, session, offline, canJoin, today, onStar
           </label>
           {session ? (
             <span className="wq-sub">
-              Signed in as <b>{session.nickname}</b> in {session.className}
+              {t("Signed in as", "מחוברים בתור")} <b>{session.nickname}</b> {t("in", "בכיתה")} {session.className}
             </span>
           ) : (
             canJoin && (
               <button className="wq-btn wq-btn-ghost" onClick={onJoin}>
-                Join a class
+                {t("Join a class", "הצטרפות לכיתה")}
               </button>
             )
           )}
@@ -259,21 +279,21 @@ export function Home({ progress, lists, session, offline, canJoin, today, onStar
             <>
               <span className="wq-sub">
                 {session
-                  ? "This removes your progress from this phone. It stays saved in your class: sign in again with your name and PIN."
-                  : "This deletes all your progress on this phone."}
+                  ? t("This removes your progress from this phone. It stays saved in your class: sign in again with your name and PIN.", "זה מוחק את ההתקדמות מהטלפון הזה. היא נשמרת בכיתה: אפשר להתחבר שוב עם השם והקוד.")
+                  : t("This deletes all your progress on this phone.", "זה מוחק את כל ההתקדמות בטלפון הזה.")}
               </span>
               <div className="wq-row">
                 <button className="wq-btn wq-btn-ghost" onClick={() => setConfirmReset(false)}>
-                  Cancel
+                  {t("Cancel", "ביטול")}
                 </button>
                 <button className="wq-btn wq-btn-ghost" style={{ color: "var(--bad)" }} onClick={onSignOut}>
-                  {session ? "Sign out" : "Delete progress"}
+                  {session ? t("Sign out", "התנתקות") : t("Delete progress", "מחיקת ההתקדמות")}
                 </button>
               </div>
             </>
           ) : (
             <button className="wq-btn-link" style={{ textAlign: "left" }} onClick={() => setConfirmReset(true)}>
-              {session ? "Sign out on this phone…" : "Start over on this phone…"}
+              {session ? t("Sign out on this phone…", "התנתקות בטלפון הזה…") : t("Start over on this phone…", "התחלה מחדש בטלפון הזה…")}
             </button>
           )}
         </div>
@@ -281,11 +301,11 @@ export function Home({ progress, lists, session, offline, canJoin, today, onStar
       <footer className="wq-dock">
         {hasWork ? (
           <button className="wq-btn wq-btn-primary" onClick={() => onStart()}>
-            {budget.reason === "catch-up" ? "Start catch-up" : "Start practice"}
+            {budget.reason === "catch-up" ? t("Start catch-up", "מתחילים חזרה") : t("Start practice", "מתחילים לתרגל")}
           </button>
         ) : unseen > 0 ? (
           <button className="wq-btn wq-btn-primary" onClick={() => onStart(3)}>
-            Learn 3 extra words
+            {t("Learn 3 extra words", "למדו עוד 3 מילים")}
           </button>
         ) : null}
       </footer>

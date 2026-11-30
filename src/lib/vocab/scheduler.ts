@@ -283,6 +283,8 @@ export interface SessionOptions {
   reviewOnly?: WordList[];
   /** Words the teacher pushed into everyone's boss round this week. */
   focus?: string[];
+  /** Beginner classes: no word bank and no "write your own sentence". */
+  simple?: boolean;
 }
 
 /** New words per session from extra lists: on top of the main list, not instead of it. */
@@ -351,7 +353,7 @@ export function buildSession(main: WordList, p: StudentProgress, today: string, 
       return q ? { word, qid: q.id } : null;
     })
     .filter((x): x is { word: string; qid: string } => !!x);
-  if (items.length >= 6 && bankPool.length >= 3) {
+  if (!opts.simple && items.length >= 6 && bankPool.length >= 3) {
     const chosen = shuffle(bankPool, rng).slice(0, 3);
     chosen.forEach((c) => used.add(c.qid));
     const decoys = shuffle(
@@ -365,7 +367,7 @@ export function buildSession(main: WordList, p: StudentProgress, today: string, 
   const writeWord = reviews.find(
     (r) => r.stage !== "learning" && !p.sentences.some((s) => s.word === r.word),
   );
-  if (writeWord) items.push({ kind: "write", word: writeWord.word });
+  if (writeWord && !opts.simple) items.push({ kind: "write", word: writeWord.word });
 
   const boss = bossItems(list, p, sessionWords, rng, opts.focus);
   if (boss.length >= 3) items.push({ kind: "boss", items: boss });

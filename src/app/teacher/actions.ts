@@ -44,6 +44,15 @@ export async function archiveClassAction(f: FormData) {
   revalidatePath("/teacher");
 }
 
+/** Beginner mode: Hebrew instructions, simpler question types, no placement check. */
+export async function setBeginnerAction(f: FormData) {
+  const store = await teacherStore();
+  const classId = str(f, "classId");
+  const c = await store.get<ClassRoom>("classes", classId);
+  if (c) await store.put("classes", { ...c, beginner: str(f, "beginner") === "on" });
+  revalidatePath(`/teacher/class/${classId}`);
+}
+
 export async function createGroupAction(f: FormData) {
   const store = await teacherStore();
   const classId = str(f, "classId");

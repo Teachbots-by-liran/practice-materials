@@ -9,6 +9,7 @@ import { dayKey } from "@/lib/vocab/dates";
 import { getList } from "@/lib/vocab/lists";
 import {
   archiveClassAction,
+  setBeginnerAction,
   createGroupAction,
   deleteAssignmentAction,
   deleteGroupAction,
@@ -228,6 +229,30 @@ export default async function ClassPage({ params, searchParams }: { params: Prom
           students={students.map((s) => ({ id: s.id, nickname: s.nickname }))}
           today={today}
         />
+      </section>
+
+      {/* Beginner mode */}
+      <section className="section-card space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="section-title !mb-0">Beginner mode</h2>
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-semibold ${classRoom.beginner ? "bg-indigo-100 text-indigo-800" : "bg-gray-100 text-gray-600"}`}
+          >
+            {classRoom.beginner ? "On" : "Off"}
+          </span>
+        </div>
+        <p className="text-sm text-gray-500">
+          For beginner classes: all instructions in the app are in Hebrew, every answer shows the word&apos;s Hebrew meaning, and
+          students only get the simple question types (meaning, fill the gap, true or false, letter tiles). No placement check, no
+          word bank, no word families and no sentence writing.
+        </p>
+        <form action={setBeginnerAction}>
+          <input type="hidden" name="classId" value={classRoom.id} />
+          {!classRoom.beginner && <input type="hidden" name="beginner" value="on" />}
+          <button className="rounded-xl bg-gray-900 text-white text-sm font-semibold px-4 py-2 hover:bg-gray-700">
+            {classRoom.beginner ? "Turn off beginner mode" : "Turn on beginner mode"}
+          </button>
+        </form>
       </section>
 
       {/* Groups */}

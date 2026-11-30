@@ -301,3 +301,18 @@
   .wq-dock { padding-top: 14px; }
   .wq-sheet { padding: 22px 40px 26px; border-radius: 24px 24px 0 0; }
 }
+
+/* ── Beginner classes: instructions in Hebrew ──
+   Each paragraph takes its direction from its own text, so Hebrew instructions read
+   right-to-left while the English words and sentences stay left-to-right. */
+.wq-lang { display: contents; }
+.wq-he-ui {
+  --display: var(--font-display), var(--font-he), "Figtree", system-ui, sans-serif;
+  --body: var(--font-body), var(--font-he), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.wq-he-ui :where(.wq-prompt, .wq-sub, .wq-eyebrow, .wq-cue, .wq-lock-note, .wq-label, .wq-note-box, .wq-hint-box, .wq-panel h2, .wq-panel p, .wq-panel span, .wq-panel b, .wq-boss-hero p, .wq-sheet h3, .wq-sheet p, .wq-toast, .wq-quick) {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+.wq-he-ui :is(.wq-quick, .wq-toast, .wq-lock-note, .wq-quick-he) { text-align: center; }
+.wq-quick-he { font-family: var(--he); font-size: 20px; font-weight: 500; color: var(--ink); margin-top: 4px; unicode-bidi: plaintext; }

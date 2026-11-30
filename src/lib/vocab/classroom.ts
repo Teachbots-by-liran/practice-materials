@@ -11,6 +11,8 @@ export interface ClassRoom {
   /** Words pushed into everyone's boss round, until `focusUntil`. */
   focusWords: string[];
   focusUntil: string | null;
+  /** Beginner mode: Hebrew instructions, simpler question types, no placement check. */
+  beginner?: boolean;
 }
 
 export interface Group {
@@ -88,6 +90,8 @@ export interface StudyConfig {
   focus: string[];
   /** Question ids hidden from this student: teacher-hidden or reported by 2+ students. */
   hidden: string[];
+  /** Beginner mode (set per class by the teacher). */
+  beginner?: boolean;
 }
 
 /** Share of the main list mastered before a challenge list unlocks. */
@@ -147,6 +151,7 @@ export function resolveConfig(args: {
     pace: student.pace ?? main?.pace ?? "normal",
     focus: focusOn ? classRoom.focusWords : [],
     hidden: [...hidden],
+    beginner: !!classRoom.beginner,
   };
 }
 

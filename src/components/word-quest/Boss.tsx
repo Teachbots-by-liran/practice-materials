@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ClozeQuestion, MeaningQuestion, WordEntry } from "@/lib/vocab/types";
 import type { AnswerResult } from "./answer";
 import { Marked, plain, Prompt } from "./Marked";
+import { useT } from "./lang";
 import { useShuffled } from "./useOptions";
 
 const SECONDS = 10;
@@ -26,22 +27,23 @@ export function Boss({ items, dock, onAnswer, onFinish }: Props) {
   const [phase, setPhase] = useState<"intro" | "fight" | "end">("intro");
   const [k, setK] = useState(0);
   const [hearts, setHearts] = useState(3);
+  const t = useT();
 
   if (phase === "intro") {
     return (
       <>
         <div className="wq-boss-hero">
           <div className="wq-eyebrow" style={{ color: "var(--spark)" }}>
-            Boss round
+            {t("Boss round", "סיבוב הבוס")}
           </div>
-          <h2 className="wq-prompt">Your {items.length} trickiest words</h2>
-          <p>Beat them with at least one heart left.</p>
+          <h2 className="wq-prompt">{t(`Your ${items.length} trickiest words`, `${items.length} המילים הכי קשות שלכם`)}</h2>
+          <p>{t("Beat them with at least one heart left.", "נצחו אותן ותשאירו לפחות לב אחד.")}</p>
           <div className="wq-hearts">❤️❤️❤️</div>
-          <p>{SECONDS} seconds per question. Read before you tap!</p>
+          <p>{t(`${SECONDS} seconds per question. Read before you tap!`, `${SECONDS} שניות לכל שאלה. קראו לפני שלוחצים!`)}</p>
         </div>
         {dock(
           <button className="wq-btn wq-btn-primary" onClick={() => setPhase("fight")} autoFocus>
-            Start boss round
+            {t("Start boss round", "מתחילים!")}
           </button>,
         )}
       </>
@@ -54,18 +56,18 @@ export function Boss({ items, dock, onAnswer, onFinish }: Props) {
       <>
         <div className="wq-boss-hero">
           <div className="wq-eyebrow" style={{ color: "var(--spark)" }}>
-            Boss round
+            {t("Boss round", "סיבוב הבוס")}
           </div>
-          <h2 className="wq-prompt">{won ? "Boss defeated!" : "The boss wins this time"}</h2>
+          <h2 className="wq-prompt">{won ? t("Boss defeated!", "ניצחתם את הבוס!") : t("The boss wins this time", "הפעם הבוס ניצח")}</h2>
           <p>
             {won
-              ? `You finished with ${"❤️".repeat(hearts)} · +50 bonus XP`
-              : "No problem. These words will come back so you can try again."}
+              ? t(`You finished with ${"❤️".repeat(hearts)} · +50 bonus XP`, `סיימתם עם ${"❤️".repeat(hearts)} · בונוס 50 XP`)
+              : t("No problem. These words will come back so you can try again.", "לא נורא. המילים האלה יחזרו ותוכלו לנסות שוב.")}
           </p>
         </div>
         {dock(
           <button className="wq-btn wq-btn-primary" onClick={() => onFinish(won)} autoFocus>
-            See results
+            {t("See results", "לתוצאות")}
           </button>,
         )}
       </>
@@ -117,6 +119,7 @@ function BossQuestion({
   const start = useRef(0);
   const text = q.type === "meaning" ? q.prompt : q.sentence;
   const chars = plain(text).length + q.options.join(" ").length;
+  const t = useT();
 
   useEffect(() => {
     const reveal = setTimeout(() => {
@@ -155,7 +158,7 @@ function BossQuestion({
     <>
       <div className="wq-boss-head">
         <div className="wq-eyebrow">
-          Boss · {index + 1} of {total}
+          {t(`Boss · ${index + 1} of ${total}`, `בוס · ${index + 1} מתוך ${total}`)}
         </div>
         <div className="wq-hearts" aria-label={`${hearts} hearts left`}>
           {"❤️".repeat(Math.max(0, hearts))}
@@ -167,7 +170,7 @@ function BossQuestion({
       </div>
       {q.type === "meaning" ? (
         <>
-          <h2 className="wq-prompt">Which word means…</h2>
+          <h2 className="wq-prompt">{t("Which word means…", "איזו מילה פירושה…")}</h2>
           <Prompt text={q.prompt} />
         </>
       ) : (
@@ -175,7 +178,7 @@ function BossQuestion({
           <Marked text={q.sentence} />
         </p>
       )}
-      {timedOut && <p className="wq-cue">Time&apos;s up!</p>}
+      {timedOut && <p className="wq-cue">{t("Time's up!", "נגמר הזמן!")}</p>}
       {dock(
         <div className="wq-opts" style={{ visibility: shown ? "visible" : "hidden" }}>
           {options.map(({ item: opt, original }, position) => {

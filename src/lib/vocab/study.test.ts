@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { StudyConfig } from "./classroom";
 import { getList } from "./lists";
 import { emptyProgress } from "./progress";
-import { newWordState } from "./scheduler";
+import { buildSession, newWordState, seededRng } from "./scheduler";
 import { needsPlacement, studyLists } from "./study";
 
 const TODAY = "2026-10-20";
@@ -52,5 +52,27 @@ describe("studyLists", () => {
     const p = { ...emptyProgress("Noa", "band3-starter"), placedLists: ["band3-starter"] };
     expect(needsPlacement(p, "band3-starter")).toBe(false);
     expect(needsPlacement(p, "band3-set2")).toBe(true);
+  });
+});
+
+describe("beginner mode", () => {
+  it("keeps only the simple question types, skips placement, and leaves out the word bank and sentence writing", () => {
+    const p = emptyProgress("Noa", "band3-starter");
+    const cfg = config({ beginner: true });
+    const lists = studyLists(cfg, p);
+    const types = new Set(lists.main.words.flatMap((w) => w.questions.map((q) => q.type)));
+    expect([...types].sort()).toEqual(["chat", "cloze", "meaning", "swipe"]);
+    expect(needsPlacement(p, "band3-starter", cfg)).toBe(false);
+    expect(needsPlacement(p, "band3-starter", config())).toBe(true);
+
+    // A day with reviews: normally there's a word bank and a sentence to write.
+    const main = getList("band3-starter")!;
+    for (const w of main.words.slice(0, 8))
+      p.words[w.word] = { ...newWordState(w.word, main.id, "2026-10-01"), stage: "review", reps: 3, due: TODAY };
+    const kinds = (simple: boolean) =>
+      new Set(buildSession(studyLists(simple ? cfg : config(), p).main, p, TODAY, seededRng(1), { simple }).items.map((i) => i.kind));
+    expect(kinds(false).has("bank")).toBe(true);
+    expect(kinds(true).has("bank")).toBe(false);
+    expect(kinds(true).has("write")).toBe(false);
   });
 });

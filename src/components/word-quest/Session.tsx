@@ -17,6 +17,7 @@ import type { FlagReason, Question, StudentProgress, WordEntry, WordList } from 
 import type { AnswerResult } from "./answer";
 import { Boss, type BossQ } from "./Boss";
 import { buzz, confetti, playSound } from "./fx";
+import { useHebrewUI } from "./lang";
 import { BankScreen, ChoiceScreen, MeetScreen, PickScreen, ProduceScreen, SwipeScreen, WriteScreen } from "./Questions";
 
 export interface SessionSummary {
@@ -43,10 +44,11 @@ interface Props {
 }
 
 type Feedback =
-  | { kind: "quick"; text: string }
+  | { kind: "quick"; text: string; sub?: string }
   | { kind: "sheet"; tone: "ok" | "no"; title: string; lines: string[] };
 
 const NICE = ["Nice!", "Spot on!", "You got it!", "Great recall!", "Yes!"];
+const NICE_HE = ["יפה!", "בדיוק!", "צדקתם!", "כל הכבוד!", "נכון!"];
 const MAX_RETRIES_PER_WORD = 2;
 
 export function Session({ list: listProp, sourceOf, progress, plan, onProgress, onExit, onFinish }: Props) {
@@ -83,7 +85,9 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
   const [dockEl, setDockEl] = useState<HTMLElement | null>(null);
   const [lockMs, setLockMs] = useState(0);
 
-  const monitor = useRef(new GuessMonitor());
+  const hebrew = useHebrewUI();
+  const t = (en: string, he: string) => (hebrew ? he : en);
+  const monitor = useRef(new GuessMonitor(hebrew));
   const fx = useRef<HTMLCanvasElement>(null);
   const progressRef = useRef(progress);
   progressRef.current = progress;
@@ -157,7 +161,7 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
       st.xp += gain;
       setXpFloat({ n: gain, key: Date.now() });
       if (comboRef.current === 3 || comboRef.current === 5) {
-        showToast(`Combo x${mult}!`);
+        showToast(t(`Combo x${mult}!`, `רצף x${mult}!`));
         confetti(fx.current, 45);
       }
       playSound("good", sound);
@@ -204,21 +208,32 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
   const onQuestionAnswer = (word: string, qid: string) => (r: AnswerResult) => {
     const { ok, tooFast } = record(word, qid, r);
     if (!ok) scheduleRetry(word);
+    // Beginner classes see the word's Hebrew meaning after every answer, right or wrong.
+    const entry = entries.get(word);
+    const heLine = hebrew && entry ? `${entry.word} = ${entry.he}` : null;
     if (ok && !r.typo && !r.hinted) {
-      setFeedback({ kind: "quick", text: NICE[Math.floor(Math.random() * NICE.length)] });
-      setTimeout(advance, 750);
+      const nice = hebrew ? NICE_HE : NICE;
+      setFeedback({ kind: "quick", text: nice[Math.floor(Math.random() * nice.length)], sub: heLine ?? undefined });
+      setTimeout(advance, heLine ? 1500 : 750);
       return;
     }
     const lines: string[] = [];
-    if (tooFast) lines.push("That was too fast to have read it, so it doesn't count. This word is coming back.");
-    if (!r.correct && r.correctText) lines.push(`Answer: ${r.correctText}`);
+    if (tooFast) lines.push(t("That was too fast to have read it, so it doesn't count. This word is coming back.", "זה היה מהר מדי כדי לקרוא, אז זה לא נחשב. המילה הזאת תחזור."));
+    if (!r.correct && r.correctText) lines.push(t(`Answer: ${r.correctText}`, `התשובה: ${r.correctText}`));
+    if (heLine) lines.push(heLine);
     if (r.explain) lines.push(r.explain);
-    if (r.hinted && ok) lines.push("You used a hint, so this word will come back a little sooner.");
-    if (!ok && !tooFast) lines.push("You'll see this word again in a few minutes.");
+    if (r.hinted && ok) lines.push(t("You used a hint, so this word will come back a little sooner.", "השתמשתם ברמז, אז המילה תחזור קצת יותר מהר."));
+    if (!ok && !tooFast) lines.push(t("You'll see this word again in a few minutes.", "המילה הזאת תחזור עוד כמה דקות."));
     setFeedback({
       kind: "sheet",
       tone: ok ? "ok" : "no",
-      title: ok ? (r.hinted ? "Correct, with a hint" : "Correct!") : tooFast ? "Slow down" : "Not quite",
+      title: ok
+        ? r.hinted
+          ? t("Correct, with a hint", "נכון, עם רמז")
+          : t("Correct!", "נכון!")
+        : tooFast
+          ? t("Slow down", "לאט יותר")
+          : t("Not quite", "לא בדיוק"),
       lines,
     });
   };
@@ -229,7 +244,7 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
     update({ ...p, flags: [...p.flags, { listId: src(questions.get(flagging)?.entry.word ?? ""), questionId: flagging, reason, date: today }] });
     used.current.add(flagging);
     setFlagging(null);
-    showToast("Thanks! Your teacher will check it.");
+    showToast(t("Thanks! Your teacher will check it.", "תודה! הדיווח נשלח למורה."));
     advance();
   };
 
@@ -238,10 +253,10 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
     <div className="wq-eyebrow-row">
       <div className="wq-eyebrow">
         {label}
-        {retry ? " · another try" : ""}
+        {retry ? t(" · another try", " · ניסיון נוסף") : ""}
       </div>
       <button className="wq-flag" onClick={() => setFlagging(qid)} aria-label="Report a problem with this question">
-        🚩 Report
+        {t("🚩 Report", "🚩 דיווח")}
       </button>
     </div>
   );
@@ -384,14 +399,19 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
               🔥 {combo} <span className="mult">x{mult}</span>
             </>
           ) : (
-            `${combo} in a row`
+            t(`${combo} in a row`, `${combo} ברצף`)
           )}
         </div>
       </header>
 
       <main className="wq-stage" key={idx}>
         {screen}
-        {feedback?.kind === "quick" && <div className="wq-quick">{feedback.text}</div>}
+        {feedback?.kind === "quick" && (
+          <div className="wq-quick">
+            {feedback.text}
+            {feedback.sub && <div className="wq-quick-he">{feedback.sub}</div>}
+          </div>
+        )}
       </main>
       <footer className="wq-dock" ref={setDockEl} />
 
@@ -404,20 +424,20 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
             </p>
           ))}
           <button className="wq-btn wq-btn-primary" onClick={advance} autoFocus>
-            Continue
+            {t("Continue", "המשך")}
           </button>
         </div>
       )}
 
       {flagging && (
         <div className="wq-sheet neutral" role="dialog" aria-label="Report a problem">
-          <h3>What&apos;s wrong with this question?</h3>
+          <h3>{t("What's wrong with this question?", "מה הבעיה בשאלה?")}</h3>
           {(
             [
-              ["wrong-answer", "The answer is wrong"],
-              ["two-answers", "More than one answer fits"],
-              ["translation", "The translation is wrong"],
-              ["confusing", "It's confusing"],
+              ["wrong-answer", t("The answer is wrong", "התשובה לא נכונה")],
+              ["two-answers", t("More than one answer fits", "יותר מתשובה אחת מתאימה")],
+              ["translation", t("The translation is wrong", "התרגום לא נכון")],
+              ["confusing", t("It's confusing", "השאלה מבלבלת")],
             ] as [FlagReason, string][]
           ).map(([reason, label]) => (
             <button key={reason} className="wq-btn wq-btn-ghost" onClick={() => flag(reason)}>
@@ -425,21 +445,21 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
             </button>
           ))}
           <button className="wq-btn wq-btn-link" onClick={() => setFlagging(null)}>
-            Cancel
+            {t("Cancel", "ביטול")}
           </button>
         </div>
       )}
 
       {confirmQuit && (
         <div className="wq-sheet neutral" role="dialog" aria-label="Leave practice">
-          <h3>Leave practice?</h3>
-          <p>Everything you answered so far is saved.</p>
+          <h3>{t("Leave practice?", "לצאת מהתרגול?")}</h3>
+          <p>{t("Everything you answered so far is saved.", "כל מה שעניתם עד עכשיו נשמר.")}</p>
           <div className="wq-row">
             <button className="wq-btn wq-btn-ghost" onClick={onExit}>
-              Leave
+              {t("Leave", "יציאה")}
             </button>
             <button className="wq-btn wq-btn-primary" onClick={() => setConfirmQuit(false)} autoFocus>
-              Keep going
+              {t("Keep going", "ממשיכים")}
             </button>
           </div>
         </div>

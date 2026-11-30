@@ -28,6 +28,9 @@ export class GuessMonitor {
   private lockLeft = 0;
   private choices: number[] = [];
 
+  /** hebrew: messages in Hebrew, for beginner classes. */
+  constructor(private hebrew = false) {}
+
   record(a: AnswerSignal): GuessVerdict {
     const tooFast = a.ms < minReadMs(a.chars);
     let message: string | null = null;
@@ -35,11 +38,14 @@ export class GuessMonitor {
     if (tooFast) {
       this.fastStreak++;
       const secs = (a.ms / 1000).toFixed(1);
-      if (a.inBoss) message = "Too fast to have read it! ❤️ lost";
+      const he = this.hebrew;
+      if (a.inBoss) message = he ? "מהר מדי כדי לקרוא! ירד לב ❤️" : "Too fast to have read it! ❤️ lost";
       else if (this.fastStreak >= 3) {
-        message = `${this.fastStreak} quick guesses. They don't count, and those words are coming back.`;
+        message = he
+          ? `${this.fastStreak} ניחושים מהירים. הם לא נחשבים, והמילים האלה יחזרו.`
+          : `${this.fastStreak} quick guesses. They don't count, and those words are coming back.`;
         this.lockLeft = 3;
-      } else message = `${secs} seconds? You didn't even read that one 👀`;
+      } else message = he ? `${secs} שניות? לא הספקתם לקרוא 👀` : `${secs} seconds? You didn't even read that one 👀`;
     } else {
       this.fastStreak = 0;
     }
@@ -49,7 +55,9 @@ export class GuessMonitor {
       if (this.choices.length > 5) this.choices.shift();
       const samePlace = this.choices.length === 5 && this.choices.every((c) => c === this.choices[0]);
       if (samePlace && !message) {
-        message = `${["Top", "Second", "Third", "Bottom"][this.choices[0]] ?? "Same"} answer every time? Nice try 😄`;
+        message = this.hebrew
+          ? `בוחרים כל פעם את התשובה ${["הראשונה", "השנייה", "השלישית", "האחרונה"][this.choices[0]] ?? "באותו מקום"}? ניסיון יפה 😄`
+          : `${["Top", "Second", "Third", "Bottom"][this.choices[0]] ?? "Same"} answer every time? Nice try 😄`;
         this.choices = [];
       }
     }

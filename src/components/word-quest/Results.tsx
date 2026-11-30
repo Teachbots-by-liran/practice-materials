@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import type { StudentProgress, WordList } from "@/lib/vocab/types";
 import { confetti, playSound } from "./fx";
 import { StreakPanel, WeekPanel } from "./Home";
+import { useT } from "./lang";
 import type { SessionSummary } from "./Session";
 
 export function Results({
@@ -21,6 +22,7 @@ export function Results({
 }) {
   const fx = useRef<HTMLCanvasElement>(null);
   const acc = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
+  const t = useT();
 
   useEffect(() => {
     playSound("win", progress.settings.sound);
@@ -32,22 +34,22 @@ export function Results({
   return (
     <div className="wq-app">
       <main className="wq-stage">
-        <div className="wq-eyebrow">Session complete</div>
+        <div className="wq-eyebrow">{t("Session complete", "התרגול הסתיים")}</div>
         <h1 className="wq-big-word" style={{ fontSize: 40 }}>
-          {acc >= 80 ? "Brilliant work!" : acc >= 50 ? "Solid session!" : "Every session counts!"}
+          {acc >= 80 ? t("Brilliant work!", "עבודה מצוינת!") : acc >= 50 ? t("Solid session!", "תרגול טוב!") : t("Every session counts!", "כל תרגול עוזר!")}
         </h1>
         <div className="wq-big-stats">
           <div className="wq-stat">
             <b>{summary.xp}</b>
-            <span>XP earned</span>
+            <span>{t("XP earned", "XP שהרווחתם")}</span>
           </div>
           <div className="wq-stat">
             <b>{summary.bestCombo}</b>
-            <span>best combo</span>
+            <span>{t("best combo", "הרצף הכי ארוך")}</span>
           </div>
           <div className="wq-stat">
             <b>{acc}%</b>
-            <span>accuracy</span>
+            <span>{t("accuracy", "תשובות נכונות")}</span>
           </div>
         </div>
 
@@ -56,12 +58,12 @@ export function Results({
 
         {summary.newlyMastered.length > 0 && (
           <div>
-            <div className="wq-label">New cards collected</div>
+            <div className="wq-label">{t("New cards collected", "קלפים חדשים באוסף")}</div>
             <div className="wq-collect">
               {summary.newlyMastered.map((w, i) => (
                 <div key={w} className="wq-word-card" style={{ animationDelay: `${i * 0.2}s` }}>
                   <b>{w}</b>
-                  <small>Mastered</small>
+                  <small>{t("Mastered", "נלמדה היטב")}</small>
                 </div>
               ))}
             </div>
@@ -70,7 +72,7 @@ export function Results({
 
         {summary.newWords.length > 0 && (
           <div>
-            <div className="wq-label">New words today</div>
+            <div className="wq-label">{t("New words today", "מילים חדשות היום")}</div>
             <div className="wq-again">
               {summary.newWords.map((w) => (
                 <span key={w}>{w}</span>
@@ -80,7 +82,7 @@ export function Results({
         )}
 
         <div>
-          <div className="wq-label">Coming back sooner</div>
+          <div className="wq-label">{t("Coming back sooner", "יחזרו בקרוב")}</div>
           {summary.again.length ? (
             <div className="wq-again">
               {summary.again.map((w) => (
@@ -88,13 +90,13 @@ export function Results({
               ))}
             </div>
           ) : (
-            <p className="wq-sub">Nothing missed. Your words get a longer break before they come back.</p>
+            <p className="wq-sub">{t("Nothing missed. Your words get a longer break before they come back.", "לא פספסתם כלום. המילים יחזרו רק בעוד כמה ימים.")}</p>
           )}
         </div>
       </main>
       <footer className="wq-dock">
         <button className="wq-btn wq-btn-primary" onClick={onHome} autoFocus>
-          Done
+          {t("Done", "סיום")}
         </button>
       </footer>
       <canvas ref={fx} className="wq-fx" />

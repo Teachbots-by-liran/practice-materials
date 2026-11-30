@@ -3,7 +3,7 @@
 import { CHALLENGE_UNLOCK, type StudyConfig } from "./classroom";
 import { DEFAULT_LIST_ID, getList, WORD_LISTS } from "./lists";
 import { combineLists, listStates } from "./scheduler";
-import type { StudentProgress, WordList } from "./types";
+import type { Question, QuestionType, StudentProgress, WordList } from "./types";
 
 export interface StudyLists {
   main: WordList;
@@ -36,15 +36,20 @@ export function masteredShare(p: StudentProgress, list: WordList): number {
   return listStates(p, list).filter((s) => s.stage === "mastered").length / list.words.length;
 }
 
-function withoutHidden(list: WordList, hidden: Set<string>): WordList {
-  if (!hidden.size) return list;
-  return { ...list, words: list.words.map((w) => ({ ...w, questions: w.questions.filter((q) => !hidden.has(q.id)) })) };
+/** Question types a beginner class practises: no "pick all that fit", no word families. */
+export const BEGINNER_TYPES: QuestionType[] = ["meaning", "cloze", "swipe", "chat"];
+
+function withoutHidden(list: WordList, hidden: Set<string>, beginner = false): WordList {
+  if (!hidden.size && !beginner) return list;
+  const keep = (q: Question) => !hidden.has(q.id) && (!beginner || BEGINNER_TYPES.includes(q.type));
+  return { ...list, words: list.words.map((w) => ({ ...w, questions: w.questions.filter(keep) })) };
 }
 
 export function studyLists(config: StudyConfig, p: StudentProgress): StudyLists {
   const hidden = new Set([...config.hidden, ...p.flags.map((f) => f.questionId)]);
   const mainRaw = getList(config.mainListId) ?? WORD_LISTS[0];
-  const main = withoutHidden(mainRaw, hidden);
+  const simple = !!config.beginner;
+  const main = withoutHidden(mainRaw, hidden, simple);
 
   const extras: StudyLists["extras"] = [];
   let lockedChallenge: WordList | null = null;
@@ -55,12 +60,12 @@ export function studyLists(config: StudyConfig, p: StudentProgress): StudyLists 
       lockedChallenge = l;
       continue;
     }
-    extras.push({ list: withoutHidden(l, hidden), role: e.role });
+    extras.push({ list: withoutHidden(l, hidden, simple), role: e.role });
   }
 
   const active = new Set([main.id, ...extras.map((e) => e.list.id)]);
   const reviewOnly = WORD_LISTS.filter((l) => !active.has(l.id) && l.words.some((w) => p.words[w.word])).map((l) =>
-    withoutHidden(l, hidden),
+    withoutHidden(l, hidden, simple),
   );
 
   const ordered = [main, ...extras.map((e) => e.list), ...reviewOnly];
@@ -83,7 +88,8 @@ export function withConfig(p: StudentProgress, config: StudyConfig): StudentProg
   return { ...p, weeklyGoal: config.weeklyGoal, pace: config.pace, listId: config.mainListId };
 }
 
-export function needsPlacement(p: StudentProgress, listId: string): boolean {
+export function needsPlacement(p: StudentProgress, listId: string, config?: StudyConfig | null): boolean {
+  if (config?.beginner) return false;
   const placed = p.placedLists ?? (p.placementDone ? [p.listId] : []);
   return !placed.includes(listId);
 }

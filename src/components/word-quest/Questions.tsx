@@ -15,6 +15,7 @@ import type {
 import type { AnswerResult } from "./answer";
 import { speak } from "./fx";
 import { Boxes, Marked, plain, Prompt } from "./Marked";
+import { useHebrewUI, useT } from "./lang";
 import { useLockAndTimer, useShuffled } from "./useOptions";
 
 type Dock = (node: ReactNode) => ReactNode;
@@ -30,7 +31,8 @@ interface Base {
 }
 
 function LockNote({ locked }: { locked: boolean }) {
-  return locked ? <p className="wq-lock-note">Read it first… answers unlock in a moment</p> : null;
+  const t = useT();
+  return locked ? <p className="wq-lock-note">{t("Read it first… answers unlock in a moment", "קראו קודם… התשובות ייפתחו עוד רגע")}</p> : null;
 }
 
 // ── Meet ───────────────────────────────────────────────────────────
@@ -41,11 +43,13 @@ export function MeetScreen({ entry, star, onDone, dock }: { entry: WordEntry; st
   const options = useShuffled(entry.meet.options, entry.word);
   const guessedRight = picked === entry.meet.answer;
   const markedWord = entry.meet.sentence.match(/\{([^}]+)\}/)?.[1] ?? entry.word;
+  const t = useT();
+  const hebrew = useHebrewUI();
 
   if (phase === "guess") {
     return (
       <>
-        <div className="wq-eyebrow">{star ? "⭐ Extra word · guess first" : "New word · guess first"}</div>
+        <div className="wq-eyebrow">{star ? t("⭐ Extra word · guess first", "⭐ מילה נוספת · נחשו קודם") : t("New word · guess first", "מילה חדשה · נחשו קודם")}</div>
         <div className="wq-word-row">
           <h1 className="wq-big-word">{entry.word}</h1>
           <span className="wq-pos">{entry.pos}</span>
@@ -53,7 +57,7 @@ export function MeetScreen({ entry, star, onDone, dock }: { entry: WordEntry; st
         <p className="wq-sentence">
           <Marked text={entry.meet.sentence} />
         </p>
-        <h2 className="wq-prompt">What do you think “{markedWord}” means here?</h2>
+        <h2 className="wq-prompt">{t(`What do you think “${markedWord}” means here?`, `מה לדעתכם פירוש “${markedWord}” כאן?`)}</h2>
         {dock(
           <div className="wq-opts">
             {options.map(({ item, original }) => (
@@ -77,7 +81,7 @@ export function MeetScreen({ entry, star, onDone, dock }: { entry: WordEntry; st
 
   return (
     <>
-      <div className="wq-eyebrow">{guessedRight ? "Good guess!" : "Nice try. Guessing still helps you remember."}</div>
+      <div className="wq-eyebrow">{guessedRight ? t("Good guess!", "ניחוש טוב!") : t("Nice try. Guessing still helps you remember.", "ניסיון יפה. גם ניחוש עוזר לזכור.")}</div>
       <div className="wq-word-row">
         <h1 className="wq-big-word">{entry.word}</h1>
         <span className="wq-pos">{entry.pos}</span>
@@ -86,13 +90,13 @@ export function MeetScreen({ entry, star, onDone, dock }: { entry: WordEntry; st
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14" />
             </svg>
-            Hear it
+            {t("Hear it", "הקשיבו")}
           </button>
         )}
       </div>
       <div className="wq-learn">
-        <div>
-          <div className="wq-label">Meaning</div>
+        <div style={{ order: hebrew ? 1 : 0 }}>
+          <div className="wq-label">{t("Meaning", "פירוש באנגלית")}</div>
           <p className="wq-def">{entry.definition}</p>
         </div>
         <div>
@@ -102,8 +106,8 @@ export function MeetScreen({ entry, star, onDone, dock }: { entry: WordEntry; st
           </div>
         </div>
         {entry.family.length > 0 && (
-          <div>
-            <div className="wq-label">Word family</div>
+          <div style={{ order: 2 }}>
+            <div className="wq-label">{t("Word family", "משפחת מילים")}</div>
             <div className="wq-family">
               {[{ form: entry.word, pos: entry.pos }, ...entry.family].map((f, k) => (
                 <span key={f.form} className={`wq-chip ${k === 0 ? "here" : ""}`}>
@@ -117,7 +121,7 @@ export function MeetScreen({ entry, star, onDone, dock }: { entry: WordEntry; st
       </div>
       {dock(
         <button className="wq-btn wq-btn-primary" onClick={() => onDone(guessedRight)} autoFocus>
-          Got it
+          {t("Got it", "הבנתי")}
         </button>,
       )}
     </>
@@ -132,6 +136,7 @@ export function ChoiceScreen({ q, lockMs, onAnswer, head, dock, boss }: Base & {
   const { locked, elapsed } = useLockAndTimer(lockMs);
   const text = q.type === "meaning" ? q.prompt : q.sentence;
   const chars = plain(text).length + q.options.join(" ").length;
+  const t = useT();
 
   const choose = (original: number, shown: number) => {
     if (picked !== null) return;
@@ -151,15 +156,15 @@ export function ChoiceScreen({ q, lockMs, onAnswer, head, dock, boss }: Base & {
 
   return (
     <>
-      {!boss && head(q.type === "meaning" ? "Quick check" : "Fill the gap")}
+      {!boss && head(q.type === "meaning" ? t("Quick check", "בדיקה מהירה") : t("Fill the gap", "השלימו את החסר"))}
       {q.type === "meaning" ? (
         <>
-          <h2 className="wq-prompt">Which word means…</h2>
+          <h2 className="wq-prompt">{t("Which word means…", "איזו מילה פירושה…")}</h2>
           <Prompt text={q.prompt} />
         </>
       ) : (
         <>
-          {!boss && <h2 className="wq-prompt">Which word fits?</h2>}
+          {!boss && <h2 className="wq-prompt">{t("Which word fits?", "איזו מילה מתאימה?")}</h2>}
           <p className="wq-sentence">
             <Marked text={q.sentence} />
           </p>
@@ -194,6 +199,7 @@ export function SwipeScreen({ q, lockMs, onAnswer, head, dock }: Base & { q: Swi
   const drag = useRef<{ x0: number | null; dx: number }>({ x0: null, dx: 0 });
   const [done, setDone] = useState(false);
   const { locked, elapsed } = useLockAndTimer(lockMs);
+  const t = useT();
 
   const decide = (saysCorrect: boolean) => {
     if (done || locked) return;
@@ -211,7 +217,7 @@ export function SwipeScreen({ q, lockMs, onAnswer, head, dock }: Base & { q: Swi
       chars: plain(q.sentence).length,
       format: "swipe",
       production: false,
-      correctText: q.correct ? "This use is correct." : "This use is wrong.",
+      correctText: q.correct ? t("This use is correct.", "השימוש במילה נכון.") : t("This use is wrong.", "השימוש במילה לא נכון."),
       explain: q.explain,
     });
   };
@@ -223,9 +229,9 @@ export function SwipeScreen({ q, lockMs, onAnswer, head, dock }: Base & { q: Swi
 
   return (
     <>
-      {head("Swipe")}
-      <h2 className="wq-prompt">Is the word used correctly?</h2>
-      <p className="wq-sub">Swipe right for yes, left for no.</p>
+      {head(t("Swipe", "נכון או לא?"))}
+      <h2 className="wq-prompt">{t("Is the word used correctly?", "האם המילה מתאימה למשפט?")}</h2>
+      <p className="wq-sub">{t("Swipe right for yes, left for no.", "החליקו ימינה ל״כן״, שמאלה ל״לא״.")}</p>
       <div className="wq-deck">
         <div
           ref={card}
@@ -256,8 +262,8 @@ export function SwipeScreen({ q, lockMs, onAnswer, head, dock }: Base & { q: Swi
             d.dx = 0;
           }}
         >
-          <span ref={yes} className="wq-stamp yes">YES</span>
-          <span ref={no} className="wq-stamp no">NO</span>
+          <span ref={yes} className="wq-stamp yes">{t("YES", "כן")}</span>
+          <span ref={no} className="wq-stamp no">{t("NO", "לא")}</span>
           <div>
             <Marked text={q.sentence} />
           </div>
@@ -268,10 +274,10 @@ export function SwipeScreen({ q, lockMs, onAnswer, head, dock }: Base & { q: Swi
           <LockNote locked={locked} />
           <div className="wq-row">
             <button className="wq-btn wq-btn-ghost" style={{ color: "var(--bad)" }} disabled={done || locked} onClick={() => decide(false)} data-key="ArrowLeft">
-              ✕ Wrong use
+              {t("✕ Wrong use", "✕ לא נכון")}
             </button>
             <button className="wq-btn wq-btn-ghost" style={{ color: "var(--good)" }} disabled={done || locked} onClick={() => decide(true)} data-key="ArrowRight">
-              ✓ Correct
+              {t("✓ Correct", "✓ נכון")}
             </button>
           </div>
         </>,
@@ -307,6 +313,8 @@ export function ProduceScreen({
   const [note, setNote] = useState<string | null>(null);
   const [result, setResult] = useState<"ok" | "no" | null>(null);
   const triedAlso = useRef(false);
+  const t = useT();
+  const hebrew = useHebrewUI();
   const { elapsed } = useLockAndTimer(0);
   // Tiles are letters only; spaces and apostrophes ("get along", "you're") are filled in.
   const answerLetters = answer.replace(/[^a-z]/g, "");
@@ -324,7 +332,12 @@ export function ProduceScreen({
     const alsoFits = q.type === "chat" ? (q.alsoFits ?? []).map(normalize) : [];
     if (!triedAlso.current && alsoFits.includes(normalize(given))) {
       triedAlso.current = true;
-      setNote(`Good English! “${given.trim()}” fits too, but we're practising a different word. Try again.`);
+      setNote(
+        t(
+          `Good English! “${given.trim()}” fits too, but we're practising a different word. Try again.`,
+          `אנגלית טובה! “${given.trim()}” מתאימה גם, אבל אנחנו מתרגלים מילה אחרת. נסו שוב.`,
+        ),
+      );
       setTyped("");
       setUsedTiles([]);
       return;
@@ -340,7 +353,10 @@ export function ProduceScreen({
       format: mode,
       production: true,
       correctText: q.answer,
-      explain: grade === "typo" ? `Small spelling slip, counted correct. It's spelled “${q.answer}”.` : undefined,
+      explain:
+        grade === "typo"
+          ? t(`Small spelling slip, counted correct. It's spelled “${q.answer}”.`, `טעות כתיב קטנה, נחשב נכון. כותבים “${q.answer}”.`)
+          : undefined,
     });
   };
 
@@ -368,7 +384,7 @@ export function ProduceScreen({
         </span>
         {!showCue && (
           <span>
-            Starts with <b>{answer[0]}</b>
+            {t("Starts with", "מתחילה באות")} <b>{answer[0]}</b>
           </span>
         )}
       </>
@@ -376,10 +392,10 @@ export function ProduceScreen({
 
   return (
     <>
-      {head(q.type === "family" ? "Word family" : showCue ? "Recall" : "Recall · from memory")}
+      {head(q.type === "family" ? t("Word family", "משפחת מילים") : showCue ? t("Recall", "השלימו את המילה") : t("Recall · from memory", "השלימו · מהזיכרון"))}
       {q.type === "chat" ? (
         <>
-          <h2 className="wq-prompt">Finish your reply to {q.who}</h2>
+          <h2 className="wq-prompt">{t(`Finish your reply to ${q.who}`, `השלימו את התשובה שלכם ל־⁨${q.who}⁩`)}</h2>
           <div className="wq-chat">
             <div className="wq-msg them">
               <span className="who">{q.who}</span>
@@ -391,14 +407,25 @@ export function ProduceScreen({
           </div>
           {showCue && (
             <p className="wq-cue">
-              Meaning: <b>{entry.definition}</b>
+              {hebrew ? (
+                <>
+                  בעברית:{" "}
+                  <b dir="rtl" lang="he">
+                    {entry.he}
+                  </b>
+                </>
+              ) : (
+                <>
+                  Meaning: <b>{entry.definition}</b>
+                </>
+              )}
             </p>
           )}
         </>
       ) : (
         <>
           <h2 className="wq-prompt">
-            Complete with the right form of <mark>{entry.word}</mark>
+            {t("Complete with the right form of", "השלימו בצורה הנכונה של")} <mark>{entry.word}</mark>
           </h2>
           <p className="wq-sentence">
             <Marked text={q.sentence} gap={boxes} />
@@ -414,7 +441,7 @@ export function ProduceScreen({
             className={`wq-answer ${result ?? ""}`}
             type="text"
             value={typed}
-            placeholder={showCue ? `Starts with “${answer[0]}”…` : "Type the word"}
+            placeholder={showCue ? t(`Starts with “${answer[0]}”…`, `מתחילה ב־“${answer[0]}”…`) : t("Type the word", "הקלידו את המילה")}
             maxLength={answer.length + 4}
             autoComplete="off"
             autoCorrect="off"
@@ -429,13 +456,13 @@ export function ProduceScreen({
             }}
             onFocus={(e) => setTimeout(() => e.target.scrollIntoView({ block: "center", behavior: "smooth" }), 300)}
           />
-          {/[֐-׿]/.test(typed) && <p className="wq-cue">Your keyboard is set to Hebrew. Switch it to English to answer.</p>}
+          {/[֐-׿]/.test(typed) && <p className="wq-cue">{t("Your keyboard is set to Hebrew. Switch it to English to answer.", "המקלדת בעברית. החליפו לאנגלית כדי לענות.")}</p>}
           <div className="wq-row">
             <button className="wq-btn wq-btn-ghost" disabled={hinted || !!result} onClick={() => setHinted(true)}>
-              💡 Hint
+              {t("💡 Hint", "💡 רמז")}
             </button>
             <button className="wq-btn wq-btn-primary" disabled={!typed.trim() || !!result} onClick={() => finish(typed)}>
-              Check
+              {t("Check", "בדיקה")}
             </button>
           </div>
         </>
@@ -451,10 +478,10 @@ export function ProduceScreen({
             </div>
             <div className="wq-row">
               <button className="wq-btn wq-btn-ghost" disabled={hinted || !!result} onClick={() => setHinted(true)}>
-                💡 Hint
+                {t("💡 Hint", "💡 רמז")}
               </button>
               <button className="wq-btn wq-btn-ghost" disabled={!usedTiles.length || !!result} onClick={backspace} aria-label="Delete last letter">
-                ⌫ Undo
+                {t("⌫ Undo", "⌫ מחיקה")}
               </button>
             </div>
           </>,

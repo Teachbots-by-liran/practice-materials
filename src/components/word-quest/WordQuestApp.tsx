@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { StudyConfig } from "@/lib/vocab/classroom";
 import { dayKey } from "@/lib/vocab/dates";
 import { DEFAULT_LIST_ID } from "@/lib/vocab/lists";
@@ -22,6 +22,7 @@ import {
   type CloudSession,
 } from "./cloud";
 import { Home } from "./Home";
+import { LangProvider } from "./lang";
 import { Placement } from "./Placement";
 import { Results } from "./Results";
 import { Session, type SessionSummary } from "./Session";
@@ -159,9 +160,11 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
 
   // Nothing new to check in this list (every word already started): skip its placement.
   useEffect(() => {
-    if (!progress || !lists || !needsPlacement(progress, lists.main.id)) return;
+    if (!progress || !lists || !needsPlacement(progress, lists.main.id, effectiveConfig)) return;
     if (lists.main.words.every((w) => progress.words[w.word])) update(applyPlacement(progress, lists.main, [], today));
-  }, [progress, lists, today, update]);
+  }, [progress, lists, effectiveConfig, today, update]);
+
+  const beginner = !!effectiveConfig?.beginner;
 
   // Keyboard on a computer: 1–4 pick an option, letters fill the tiles, Backspace undoes,
   // ← / → answer a swipe question. Enter already presses the focused Continue button.
@@ -187,125 +190,130 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  if (view === "loading") {
-    return (
-      <div className="wq-app">
-        <div className="wq-center">Loading…</div>
-      </div>
-    );
-  }
-
-  if (view === "join") {
-    return (
-      <JoinForm
-        invite={invite}
-        signedInAs={session && invite && !sameClass(session, invite) ? session : null}
-        onCancel={() => {
-          setInvite(null);
-          window.history.replaceState(null, "", "/word-quest");
-          setView(progress ? "home" : "welcome");
-        }}
-        onJoined={async (s) => {
-          // Switching from another class on this phone: that progress belongs to the other account.
-          const previous = loadSession();
-          if (previous && previous.token !== s.token && !sameClass(previous, { code: s.classCode ?? "", name: s.className })) {
-            clearProgress();
-            saveCachedConfig(null);
-            setConfig(null);
-            progressRef.current = null;
-          }
-          saveSession(s);
-          setSession(s);
-          const p = await connect(s, progressRef.current);
-          if (p) update(p);
-          sync();
-          setInvite(null);
-          window.history.replaceState(null, "", "/word-quest");
-          setView("home");
-        }}
-      />
-    );
-  }
-
-  if (view === "welcome" || !progress || !lists || !effectiveConfig) {
-    return (
-      <Welcome
-        canJoin={canJoin}
-        notice={notice}
-        onJoin={() => setView("join")}
-        onSolo={(name) => {
-          update(emptyProgress(name, DEFAULT_LIST_ID));
-          setView("home");
-        }}
-      />
-    );
-  }
-
-  // A placement check for each new main list, so known words get harder questions.
-  if (needsPlacement(progress, lists.main.id) && view !== "session" && view !== "results") {
-    const unseen = { ...lists.main, words: lists.main.words.filter((w) => !progress.words[w.word]) };
-    if (unseen.words.length) {
-      return <Placement list={unseen} onDone={(known) => update(applyPlacement(progress, lists.main, known, today))} />;
+  const render = (): ReactNode => {
+    if (view === "loading") {
+      return (
+        <div className="wq-app">
+          <div className="wq-center">Loading…</div>
+        </div>
+      );
     }
-  }
 
-  if (view === "session" && plan) {
+    if (view === "join") {
+      return (
+        <JoinForm
+          invite={invite}
+          signedInAs={session && invite && !sameClass(session, invite) ? session : null}
+          onCancel={() => {
+            setInvite(null);
+            window.history.replaceState(null, "", "/word-quest");
+            setView(progress ? "home" : "welcome");
+          }}
+          onJoined={async (s) => {
+            // Switching from another class on this phone: that progress belongs to the other account.
+            const previous = loadSession();
+            if (previous && previous.token !== s.token && !sameClass(previous, { code: s.classCode ?? "", name: s.className })) {
+              clearProgress();
+              saveCachedConfig(null);
+              setConfig(null);
+              progressRef.current = null;
+            }
+            saveSession(s);
+            setSession(s);
+            const p = await connect(s, progressRef.current);
+            if (p) update(p);
+            sync();
+            setInvite(null);
+            window.history.replaceState(null, "", "/word-quest");
+            setView("home");
+          }}
+        />
+      );
+    }
+
+    if (view === "welcome" || !progress || !lists || !effectiveConfig) {
+      return (
+        <Welcome
+          canJoin={canJoin}
+          notice={notice}
+          onJoin={() => setView("join")}
+          onSolo={(name) => {
+            update(emptyProgress(name, DEFAULT_LIST_ID));
+            setView("home");
+          }}
+        />
+      );
+    }
+
+    // A placement check for each new main list, so known words get harder questions.
+    if (needsPlacement(progress, lists.main.id, effectiveConfig) && view !== "session" && view !== "results") {
+      const unseen = { ...lists.main, words: lists.main.words.filter((w) => !progress.words[w.word]) };
+      if (unseen.words.length) {
+        return <Placement list={unseen} onDone={(known) => update(applyPlacement(progress, lists.main, known, today))} />;
+      }
+    }
+
+    if (view === "session" && plan) {
+      return (
+        <Session
+          list={lists.combined}
+          sourceOf={lists.sourceOf}
+          progress={progress}
+          plan={plan}
+          onProgress={update}
+          onExit={() => {
+            sync();
+            setView("home");
+          }}
+          onFinish={(s) => {
+            setSummary(s);
+            setView("results");
+            setTimeout(() => sync(), 0);
+          }}
+        />
+      );
+    }
+
+    if (view === "results" && summary) {
+      return <Results summary={summary} progress={progress} list={lists.main} today={today} onHome={() => setView("home")} />;
+    }
+
     return (
-      <Session
-        list={lists.combined}
-        sourceOf={lists.sourceOf}
+      <Home
         progress={progress}
-        plan={plan}
+        lists={lists}
+        config={effectiveConfig}
+        session={session}
+        offline={offline}
+        canJoin={canJoin}
+        today={today}
         onProgress={update}
-        onExit={() => {
-          sync();
-          setView("home");
+        onJoin={() => setView("join")}
+        onSignOut={() => {
+          saveSession(null);
+          saveCachedConfig(null);
+          clearProgress();
+          setSession(null);
+          setConfig(null);
+          setProgress(null);
+          progressRef.current = null;
+          setView("welcome");
         }}
-        onFinish={(s) => {
-          setSummary(s);
-          setView("results");
-          setTimeout(() => sync(), 0);
+        onStart={(extraNew) => {
+          const p = buildSession(lists.main, progress, today, Math.random, {
+            extraNew,
+            extras: lists.extras.map((e) => e.list),
+            reviewOnly: lists.reviewOnly,
+            focus: effectiveConfig.focus,
+            simple: beginner,
+          });
+          if (!p.items.length) return;
+          setPlan(p);
+          setView("session");
         }}
       />
     );
-  }
+  };
 
-  if (view === "results" && summary) {
-    return <Results summary={summary} progress={progress} list={lists.main} today={today} onHome={() => setView("home")} />;
-  }
-
-  return (
-    <Home
-      progress={progress}
-      lists={lists}
-      config={effectiveConfig}
-      session={session}
-      offline={offline}
-      canJoin={canJoin}
-      today={today}
-      onProgress={update}
-      onJoin={() => setView("join")}
-      onSignOut={() => {
-        saveSession(null);
-        saveCachedConfig(null);
-        clearProgress();
-        setSession(null);
-        setConfig(null);
-        setProgress(null);
-        progressRef.current = null;
-        setView("welcome");
-      }}
-      onStart={(extraNew) => {
-        const p = buildSession(lists.main, progress, today, Math.random, {
-          extraNew,
-          extras: lists.extras.map((e) => e.list),
-          reviewOnly: lists.reviewOnly,
-          focus: effectiveConfig.focus,
-        });
-        if (!p.items.length) return;
-        setPlan(p);
-        setView("session");
-      }}
-    />
-  );
+  return <LangProvider hebrew={beginner}>{render()}</LangProvider>;
 }
