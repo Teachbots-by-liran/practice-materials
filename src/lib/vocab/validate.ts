@@ -18,19 +18,27 @@ function count(re: RegExp, s: string): number {
   return (s.match(re) ?? []).length;
 }
 
-/** Forms we accept as "the target word": the word itself, its family, and regular inflections. */
+function inflect(b: string): string[] {
+  const stem = b.replace(/e$/, "");
+  const yStem = b.replace(/y$/, "i");
+  // Doubled final consonant: admit → admitted, stop → stopping.
+  const doubled = /[^aeiou][aeiou][bdgklmnprt]$/.test(b) ? b + b.slice(-1) : null;
+  return [b, `${b}s`, `${b}es`, `${b}d`, `${b}ed`, `${stem}ed`, `${stem}ing`, `${b}ing`, `${yStem}es`, `${yStem}ed`, ...(doubled ? [`${doubled}ed`, `${doubled}ing`] : [])];
+}
+
+/**
+ * Forms we accept as "the target word": the word itself, its family, regular inflections,
+ * and any irregular forms listed on the entry (broke, was born). For phrases, the first
+ * word is inflected: get along → gets along, getting along.
+ */
 export function formsOf(entry: WordEntry): string[] {
   const bases = [entry.word, ...entry.family.map((f) => f.form)];
   const out = new Set<string>();
   for (const b of bases) {
-    const stem = b.replace(/e$/, "");
-    const yStem = b.replace(/y$/, "i");
-    // Doubled final consonant: admit → admitted, stop → stopping.
-    const doubled = /[^aeiou][aeiou][bdgklmnprt]$/.test(b) ? b + b.slice(-1) : null;
-    [b, `${b}s`, `${b}es`, `${b}d`, `${b}ed`, `${stem}ed`, `${stem}ing`, `${b}ing`, `${yStem}es`, `${yStem}ed`, ...(doubled ? [`${doubled}ed`, `${doubled}ing`] : [])].forEach((f) =>
-      out.add(f.toLowerCase()),
-    );
+    const [head, ...rest] = b.toLowerCase().split(" ");
+    for (const f of inflect(head)) out.add([f, ...rest].join(" "));
   }
+  for (const f of entry.forms ?? []) out.add(f.toLowerCase());
   return [...out];
 }
 
@@ -68,7 +76,6 @@ function checkQuestion(problems: Problem[], entry: WordEntry, q: Question) {
       if (count(GAP, q.me) !== 1) at("reply needs exactly one {_} gap");
       if (!q.them.trim() || !q.who.trim()) at("needs a friend's name and message");
       if (!isForm(entry, q.answer)) at(`answer "${q.answer}" is not a form of the word`);
-      if (/\s/.test(q.answer.trim())) at("answer must be a single word");
       break;
     case "family":
       if (count(GAP, q.sentence) !== 1) at("sentence needs exactly one {_} gap");

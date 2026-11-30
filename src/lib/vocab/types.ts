@@ -1,6 +1,16 @@
 // ── Word list content (generated once, stored as JSON) ─────────────
 
-export type PartOfSpeech = "verb" | "noun" | "adjective" | "adverb";
+export type PartOfSpeech =
+  | "verb"
+  | "noun"
+  | "adjective"
+  | "adverb"
+  | "phrase"
+  | "pronoun"
+  | "preposition"
+  | "conjunction"
+  | "determiner"
+  | "modal verb";
 
 export interface FamilyForm {
   form: string;
@@ -89,6 +99,8 @@ export interface WordEntry {
   he: string;
   definition: string;
   family: FamilyForm[];
+  /** Irregular forms accepted as answers: broke, bought, was born, gave up. */
+  forms?: string[];
   /** Words students mix this one up with (affect/effect). Never introduced together. */
   confusables?: string[];
   /** Distinct meanings, for words that have more than one. */
@@ -100,6 +112,12 @@ export interface WordEntry {
 export interface WordList {
   id: string;
   title: string;
+  /**
+   * How often students type a word from memory (the hardest question type).
+   * normal: about 1 in 5 questions once a word is past its first stage.
+   * rare: only for words the student has mastered or already knew. Letter tiles otherwise.
+   */
+  typing?: "normal" | "rare";
   words: WordEntry[];
 }
 

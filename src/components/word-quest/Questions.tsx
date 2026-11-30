@@ -14,7 +14,7 @@ import type {
 } from "@/lib/vocab/types";
 import type { AnswerResult } from "./answer";
 import { speak } from "./fx";
-import { Boxes, Marked, plain } from "./Marked";
+import { Boxes, Marked, plain, Prompt } from "./Marked";
 import { useLockAndTimer, useShuffled } from "./useOptions";
 
 type Dock = (node: ReactNode) => ReactNode;
@@ -155,7 +155,7 @@ export function ChoiceScreen({ q, lockMs, onAnswer, head, dock, boss }: Base & {
       {q.type === "meaning" ? (
         <>
           <h2 className="wq-prompt">Which word means…</h2>
-          <p className="wq-sentence">{q.prompt}</p>
+          <Prompt text={q.prompt} />
         </>
       ) : (
         <>
@@ -284,6 +284,12 @@ export function SwipeScreen({ q, lockMs, onAnswer, head, dock }: Base & { q: Swi
 
 const DECOY_LETTERS = "aeioulnrst";
 
+/** Puts tapped letters into the answer's shape: "getalong" → "get along". */
+function fillPattern(answer: string, letters: string): string {
+  let k = 0;
+  return [...answer].map((c) => (/[a-z]/.test(c) ? (letters[k++] ?? "") : c)).join("");
+}
+
 export function ProduceScreen({
   entry,
   q,
@@ -302,6 +308,8 @@ export function ProduceScreen({
   const [result, setResult] = useState<"ok" | "no" | null>(null);
   const triedAlso = useRef(false);
   const { elapsed } = useLockAndTimer(0);
+  // Tiles are letters only; spaces and apostrophes ("get along", "you're") are filled in.
+  const answerLetters = answer.replace(/[^a-z]/g, "");
   const tiles = useMemo(() => {
     const letters = [...answer.replace(/[^a-z]/g, "")];
     for (let i = 0; i < 2; i++) letters.push(DECOY_LETTERS[Math.floor(Math.random() * DECOY_LETTERS.length)]);
@@ -341,7 +349,7 @@ export function ProduceScreen({
     const next = typed + tiles[i];
     setUsedTiles([...usedTiles, i]);
     setTyped(next);
-    if (next.length === answer.length) finish(next);
+    if (next.length === answerLetters.length) finish(fillPattern(answer, next));
   };
   const backspace = () => {
     if (result || !usedTiles.length) return;
@@ -623,7 +631,9 @@ export function WriteScreen({ entry, onDone, dock }: { entry: WordEntry; onDone:
   const [text, setText] = useState("");
   const forms = useMemo(() => formsOf(entry), [entry]);
   const words = text.trim().split(/\s+/).filter(Boolean);
-  const usesWord = words.some((w) => forms.includes(w.toLowerCase().replace(/[^a-z]/g, "")));
+  // Forms can be phrases ("get along", "was born"), so look for them in the whole sentence.
+  const sentence = ` ${text.toLowerCase().replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ")} `;
+  const usesWord = forms.some((f) => sentence.includes(` ${f} `));
   const valid = usesWord && words.length >= 5;
 
   return (

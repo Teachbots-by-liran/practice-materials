@@ -1,0 +1,42 @@
+# Basic A1 vocabulary for checking beginner word lists (scripts/level-check.mjs).
+# Base forms only: -s, -es, -ed, -ing, -er, -est and -'s are handled by the checker.
+# Words from the list being checked always count as known.
+a about above across after afternoon again age ago all almost alone along already also always am an and angry animal another answer any anyone anything apple april are arm around arrive art as ask at august aunt autumn away
+baby back bad bag ball banana bank bath bathroom be beach bear beautiful because bed bedroom bee before begin behind believe below best better between big bike bird birthday biscuit black blue board boat body book bored boring born both bottle box boy bread break breakfast bring brother brown bus busy but buy by bye
+cake call camera can can't candy cap car card careful carrot cat chair change cheap cheese chicken child children chips chocolate choose cinema city class classroom clean clever climb clock close closed clothes cloud coat coffee cold color colour come computer cook cookie cool correct could couldn't count country cousin cow cream cry cup cut cute
+dad dance dangerous dark date daughter day dear december desk did didn't different difficult dinner dirty do doctor does doesn't dog doll don't door down draw dream dress drink drive driver drop dry during
+each ear early easy eat egg eight eighteen eighty elephant eleven else email end english enjoy enough evening ever every everybody everyone everything example excited exciting excuse exercise eye
+face fall family famous fan far farm fast fat father favorite favourite february feel few film find fine finish fire first fish five floor flower fly food foot football for forest forget fork four fourteen free friday fridge friend friendly from front fruit full fun funny
+game garden get gift girl give glass glasses go good goodbye grandfather grandma grandmother grandpa grass great green grey group grow guitar
+had hair half hand happy hard has hat hate have he head hear hello help her here hers hi high him his hobby holiday home homework hope horse hot hotel hour house how hungry hurry hurt husband
+i ice idea if ill important in inside interesting into is isn't it it's its
+jacket january jeans job juice july jump june just
+keep key kid kids kind king kitchen know
+lake lamp language large last late later laugh learn leave left leg lemon lesson let let's letter library lie life like line lion list listen little live long look lose lot lots love lovely lunch
+make man many map march may maybe me meal mean meat meet menu message milk mine minute miss mistake mom moment monday money monkey month moon more morning most mother mountain mouse mouth move movie mr mrs much mum music must my
+name near need never new news newspaper next nice night nine nineteen ninety no nobody noise noisy nose not nothing november now number
+o'clock october of off often oh ok okay old on once one only open or orange other our out outside over own
+page paint pair paper parent parents park part party pass pay pen pencil people person pet phone photo piano picture pink pizza place plane plant play player please pocket point police pool poor potato practice practise present pretty price problem pull purple push put
+queen question quick quickly quiet quite
+rabbit radio rain rainbow read ready real really red remember rest restaurant rice rich ride right river road room round rule run
+sad salad same sandwich saturday say school sea season second see sell send sentence september seven seventeen seventy she sheep shelf ship shirt shoe shoes shop shopping short should shout show shower shy sick sing sister sit six sixteen sixty size skate skirt sky sleep slow slowly small smile snack snow so soap sock sofa some somebody someone something sometimes son song soon sorry soup speak spell spend spoon sport spring stand star start station stay still stop story street strong student study stupid subject summer sun sunday sunny supermarket sure surprise sweater sweet swim
+t-shirt table take talk tall taxi tea teach teacher team teeth television tell ten tennis test than thank thanks that the their them then there these they thing things think thirsty thirteen thirty this those three throw thursday ticket tidy time tired to today together toilet tomato tomorrow tonight too tooth top towel town toy train tree trip true try tuesday turn tv twelve twenty twice twin twins two
+ugly umbrella uncle under understand until up us use usually
+vacation vegetable very video visit voice
+wait wake walk wall want warm was wash watch water way we wear weather wednesday week weekend welcome well went were what when where which while white who whose why wife will win window winter wish with without woman wonderful word work world worry would write wrong
+year yellow yes yesterday you young your yours yourself
+zoo
+# Extras that A1 learners in Israel see every day
+app online internet chat game games video videos selfie wifi kiosk mall falafel hummus pita shekel shekels shabbat
+# More everyday words beginners know
+amazing wow oops math maths check bit scared upset building army myself somewhere something middle cost super less hero yet piece mess wet join light sale puppy add salt sugar pasta cafe café picnic gym kindergarten hospital dentist oven bake cake fries burger popcorn ice-cream icecream hike tent camping pool bus-stop noun verb adjective sentence explain example meaning plate knife fork stairs elevator seat ticket store market fix ha hey yay ok wait sir yourselves themselves itself fact real middle half kid kids huge tiny
+# Words Hebrew speakers know because Hebrew uses them too
+concert sushi yoga judo volleyball shampoo robot robots robotics mango avocado ketchup jeans album hamburger salad pizza kiosk taxi tv video radio super internet bonus
+
+# names and core words that are fine at A1
+israel tel aviv paris jerusalem haifa eilat past travel fourth fifth sixth seventh eighth ninth tenth
+normal burn prize million air third second grandparents against yuck s
+interested
+scary bug shark stick invitation
+hit goal quiz
+build dollars drove boss mind personal egypt gum thousand writer poet button pull cigarette cigarettes sign course

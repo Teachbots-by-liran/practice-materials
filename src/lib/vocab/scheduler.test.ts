@@ -197,6 +197,16 @@ describe("buildSession", () => {
     expect(plan.newWords).not.toContain("barrier");
   });
 
+  it("types only mastered words in a beginner course", () => {
+    const review = (w: string, stage: "review" | "mastered") => ({ ...newWordState(w, "test", "2026-10-01"), reps: 4, stage, interval: 5, due: TODAY });
+    const words = { achieve: review("achieve", "review"), reveal: review("reveal", "review"), reject: review("reject", "mastered") };
+    const modes = (typing?: "rare") => {
+      const plan = buildSession({ ...LIST, typing }, progress({ words }), TODAY, seededRng(7), { extraNew: 0 });
+      return plan.items.filter((i) => i.kind === "q" && i.mode === "typed").map((i) => ("word" in i ? i.word : ""));
+    };
+    for (let k = 0; k < 5; k++) expect(modes("rare").every((w) => w === "reject")).toBe(true);
+  });
+
   it("puts due reviews in the session and adds a boss round", () => {
     const words = Object.fromEntries(
       ["achieve", "reveal", "reject"].map((w) => [w, { ...newWordState(w, "test", "2026-10-10"), reps: 2, stage: "review" as const, interval: 3, due: "2026-10-17", lapses: 1 }]),

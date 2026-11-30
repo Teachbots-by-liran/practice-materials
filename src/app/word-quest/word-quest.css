@@ -121,6 +121,8 @@
 .wq-boxes { display: inline-flex; flex-wrap: wrap; gap: 3px; vertical-align: -3px; }
 .wq-boxes i { font-style: normal; width: 1.05em; height: 1.45em; border-radius: 5px; background: color-mix(in srgb, var(--on-brand) 24%, transparent); display: inline-grid; place-items: center; font-weight: 700; font-size: .95em; }
 .wq-boxes i.ghost { opacity: .6; }
+.wq-boxes .space { width: .5em; }
+.wq-boxes .sep { font-weight: 700; align-self: center; }
 .wq-sentence .wq-boxes i { background: var(--sunk); }
 .wq-cue { margin: 0; font-size: 15px; color: var(--muted); }
 .wq-cue b { color: var(--ink); font-weight: 600; }
@@ -257,3 +259,6 @@
   .wq *, .wq *::before, .wq *::after { animation-duration: .01ms !important; transition: none !important; }
   .wq .wq-timer i { animation-duration: 10s !important; }
 }
+
+/* Hebrew prompt in "Which word means…?" (beginner courses) */
+.wq .wq-he-prompt { font-family: var(--he); font-size: 26px; text-align: center; }

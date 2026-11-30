@@ -15,19 +15,36 @@ export function Marked({ text, gap }: { text: string; gap?: ReactNode }) {
   );
 }
 
+/** A "Which word means…?" prompt: English, or Hebrew (right to left) in beginner courses. */
+export function Prompt({ text }: { text: string }) {
+  const hebrew = /[֐-׿]/.test(text);
+  return hebrew ? (
+    <p className="wq-sentence wq-he-prompt" dir="rtl" lang="he">
+      {text}
+    </p>
+  ) : (
+    <p className="wq-sentence">{text}</p>
+  );
+}
+
 /** Plain text with marks and gaps removed, for measuring how much there is to read. */
 export function plain(text: string): string {
   return text.replace(/\{_\}/g, "___").replace(/[{}]/g, "");
 }
 
 export function Boxes({ answer, typed, ghostFirst }: { answer: string; typed: string; ghostFirst?: boolean }) {
+  // One box per letter; spaces, apostrophes and hyphens ("get along", "you're") are shown as they are.
+  const letters = typed.replace(/[^a-z]/g, "");
+  let n = 0;
   return (
     <span className="wq-boxes" aria-hidden="true">
       {[...answer].map((c, k) => {
-        const showGhost = k === 0 && ghostFirst && !typed;
+        if (!/[a-z]/.test(c)) return c === " " ? <span key={k} className="space" /> : <span key={k} className="sep">{c}</span>;
+        const i = n++;
+        const showGhost = i === 0 && ghostFirst && !letters;
         return (
           <i key={k} className={showGhost ? "ghost" : undefined}>
-            {typed[k] ?? (showGhost ? c : "")}
+            {letters[i] ?? (showGhost ? c : "")}
           </i>
         );
       })}

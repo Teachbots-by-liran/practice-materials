@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { GuessMonitor } from "@/lib/vocab/guessing";
 import { placementItems } from "@/lib/vocab/scheduler";
 import type { ClozeQuestion, MeaningQuestion, WordList } from "@/lib/vocab/types";
-import { Marked, plain } from "./Marked";
+import { Marked, plain, Prompt } from "./Marked";
 import { useLockAndTimer, useShuffled } from "./useOptions";
 
 /**
@@ -126,7 +126,7 @@ function PlacementQuestion({
         {q.type === "meaning" ? (
           <>
             <h2 className="wq-prompt">Which word means…</h2>
-            <p className="wq-sentence">{q.prompt}</p>
+            <Prompt text={q.prompt} />
           </>
         ) : (
           <>

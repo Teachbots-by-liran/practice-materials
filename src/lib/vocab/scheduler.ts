@@ -322,9 +322,11 @@ export function buildSession(main: WordList, p: StudentProgress, today: string, 
     const item: SessionItem = { kind: "q", word, qid: q.id };
     if (q.type === "chat" || q.type === "family") {
       // Typing is the strongest practice but tiring on a phone: about 1 in 5 questions,
-      // and only for words the student is past the first stage on.
-      const strongEnough = !!s && (s.stage !== "learning" || s.known);
-      const budgetLeft = typed < Math.ceil((reviews.length + fresh.length * 3) / 5);
+      // and only for words the student is past the first stage on. Beginner courses
+      // ("rare") type only words already mastered or known, at most two per session.
+      const rare = main.typing === "rare";
+      const strongEnough = !!s && (rare ? s.stage === "mastered" || (s.known && s.reps > 0) : s.stage !== "learning" || s.known);
+      const budgetLeft = typed < (rare ? 2 : Math.ceil((reviews.length + fresh.length * 3) / 5));
       item.mode = mode ?? (strongEnough && budgetLeft ? "typed" : "tiles");
       if (item.mode === "typed") typed++;
     }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ClozeQuestion, MeaningQuestion, WordEntry } from "@/lib/vocab/types";
 import type { AnswerResult } from "./answer";
-import { Marked, plain } from "./Marked";
+import { Marked, plain, Prompt } from "./Marked";
 import { useShuffled } from "./useOptions";
 
 const SECONDS = 10;
@@ -168,7 +168,7 @@ function BossQuestion({
       {q.type === "meaning" ? (
         <>
           <h2 className="wq-prompt">Which word means…</h2>
-          <p className="wq-sentence">{q.prompt}</p>
+          <Prompt text={q.prompt} />
         </>
       ) : (
         <p className="wq-sentence">
