@@ -163,6 +163,30 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
     if (lists.main.words.every((w) => progress.words[w.word])) update(applyPlacement(progress, lists.main, [], today));
   }, [progress, lists, today, update]);
 
+  // Keyboard on a computer: 1–4 pick an option, letters fill the tiles, Backspace undoes,
+  // ← / → answer a swipe question. Enter already presses the focused Continue button.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+      const enabled = (sel: string) =>
+        [...document.querySelectorAll<HTMLButtonElement>(sel)].filter((b) => !b.disabled && b.offsetParent !== null);
+      let target: HTMLButtonElement | undefined;
+      if (/^[1-9]$/.test(e.key)) target = enabled(".wq-opts .wq-opt")[Number(e.key) - 1];
+      else if (e.key === "ArrowLeft" || e.key === "ArrowRight") target = enabled(`[data-key="${e.key}"]`)[0];
+      else if (e.key === "Backspace") target = enabled('[aria-label="Delete last letter"]')[0];
+      else if (/^[a-z']$/i.test(e.key))
+        target = enabled(".wq-tile:not(.used)").find((b) => b.getAttribute("aria-label")?.toLowerCase() === e.key.toLowerCase());
+      if (target) {
+        e.preventDefault();
+        target.click();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   if (view === "loading") {
     return (
       <div className="wq-app">

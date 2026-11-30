@@ -267,10 +267,10 @@ export function SwipeScreen({ q, lockMs, onAnswer, head, dock }: Base & { q: Swi
         <>
           <LockNote locked={locked} />
           <div className="wq-row">
-            <button className="wq-btn wq-btn-ghost" style={{ color: "var(--bad)" }} disabled={done || locked} onClick={() => decide(false)}>
+            <button className="wq-btn wq-btn-ghost" style={{ color: "var(--bad)" }} disabled={done || locked} onClick={() => decide(false)} data-key="ArrowLeft">
               ✕ Wrong use
             </button>
-            <button className="wq-btn wq-btn-ghost" style={{ color: "var(--good)" }} disabled={done || locked} onClick={() => decide(true)}>
+            <button className="wq-btn wq-btn-ghost" style={{ color: "var(--good)" }} disabled={done || locked} onClick={() => decide(true)} data-key="ArrowRight">
               ✓ Correct
             </button>
           </div>

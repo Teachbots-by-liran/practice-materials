@@ -262,3 +262,42 @@
 
 /* Hebrew prompt in "Which word means…?" (beginner courses) */
 .wq .wq-he-prompt { font-family: var(--he); font-size: 26px; text-align: center; }
+
+/* ── Computer screens: the app sits in a centered card, with more room and bigger text ── */
+@media (min-width: 768px) and (min-height: 560px) {
+  .wq { display: grid; place-items: center; padding: 24px; background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--brand) 14%, var(--bg)), var(--bg)); }
+  .wq-app {
+    width: min(760px, 100%);
+    max-width: none;
+    height: min(900px, 100%);
+    margin: 0;
+    padding: 18px 40px 26px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: 0 30px 80px -40px rgba(20, 16, 60, .45);
+  }
+  .wq-stage { padding-block: 22px 12px; gap: 18px; }
+  .wq-prompt { font-size: 32px; }
+  .wq-big-word { font-size: 64px; }
+  .wq-sentence { font-size: 22px; padding: 20px 24px; }
+  .wq-msg { font-size: 20px; max-width: 75%; }
+  .wq-card { font-size: 24px; padding: 30px; }
+  .wq-deck { height: 260px; }
+  .wq-def { font-size: 20px; }
+  .wq .wq-he-prompt { font-size: 32px; }
+  .wq-tile { width: 54px; height: 60px; font-size: 26px; }
+  .wq-answer { font-size: 22px; }
+
+  /* answer options side by side; numbered so students can press 1–4 */
+  .wq-opts { grid-template-columns: 1fr 1fr; counter-reset: wq-opt; }
+  .wq-opts:has(.wq-check), .wq-opts:has(.wq-opt:nth-child(5)) { grid-template-columns: 1fr; }
+  .wq-opt { font-size: 18px; min-height: 64px; display: flex; align-items: center; gap: 12px; counter-increment: wq-opt; }
+  .wq-opt::before { content: counter(wq-opt); flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--muted); background: var(--sunk); }
+  .wq-opt:hover:not(:disabled) { border-color: var(--brand); }
+  .wq-tile:hover, .wq-chip-btn:hover:not(:disabled), .wq-btn-ghost:hover:not(:disabled) { border-color: var(--brand); }
+  .wq-btn-primary:hover { filter: brightness(1.08); }
+
+  .wq-dock { padding-top: 14px; }
+  .wq-sheet { padding: 22px 40px 26px; border-radius: 24px 24px 0 0; }
+}
