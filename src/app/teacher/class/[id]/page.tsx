@@ -57,7 +57,11 @@ export default async function ClassPage({ params, searchParams }: { params: Prom
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "practice-materials.vercel.app";
   const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  const joinUrl = `${proto}://${host}/word-quest/join/${classRoom.joinCode}`;
+  // On the live site, the short address (it forwards to the join page): wordquest-il.vercel.app/ABC-1234
+  const joinUrl =
+    host === "practice-materials.vercel.app"
+      ? `https://wordquest-il.vercel.app/${classRoom.joinCode}`
+      : `${proto}://${host}/word-quest/join/${classRoom.joinCode}`;
   const qrSvg = await QRCode.toString(joinUrl, { type: "svg", margin: 1, color: { dark: "#1e1b4b", light: "#ffffff" } });
 
   return (
