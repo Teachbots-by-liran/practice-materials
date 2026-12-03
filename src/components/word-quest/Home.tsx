@@ -299,15 +299,17 @@ export function Home({ progress, lists, session, offline, canJoin, today, onStar
         </div>
       </main>
       <footer className="wq-dock">
-        {hasWork ? (
+        {hasWork && (
           <button className="wq-btn wq-btn-primary" onClick={() => onStart()}>
             {budget.reason === "catch-up" ? t("Start catch-up", "מתחילים חזרה") : t("Start practice", "מתחילים לתרגל")}
           </button>
-        ) : unseen > 0 ? (
-          <button className="wq-btn wq-btn-primary" onClick={() => onStart(3)}>
-            {t("Learn 3 extra words", "למדו עוד 3 מילים")}
+        )}
+        {/* Learning new words is always on offer while the course has words left. */}
+        {unseen > 0 && (
+          <button className={`wq-btn ${hasWork ? "wq-btn-ghost" : "wq-btn-primary"}`} onClick={() => onStart(budget.count + 3)}>
+            {hasWork ? t("+ Learn 3 new words", "+ למדו 3 מילים חדשות") : t("Learn 3 extra words", "למדו עוד 3 מילים")}
           </button>
-        ) : null}
+        )}
       </footer>
     </div>
   );
