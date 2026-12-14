@@ -308,9 +308,10 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
             setView(progress ? "home" : "welcome");
           }}
           onJoined={async (s) => {
-            // Switching from another class on this phone: that progress belongs to the other account.
+            // Shared computers: progress already on this computer belongs to whoever used it before
+            // (another student, or someone practising without a class). Only keep it for the same account.
             const previous = loadSession();
-            if (previous && previous.token !== s.token && !sameClass(previous, { code: s.classCode ?? "", name: s.className })) {
+            if (!previous || previous.token !== s.token) {
               clearProgress();
               saveCachedConfig(null);
               setConfig(null);
