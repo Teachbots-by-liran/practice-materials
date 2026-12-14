@@ -369,3 +369,27 @@
 .wq-emoji { font-size: 52px; line-height: 1; }
 @media (min-width: 1024px) and (min-height: 600px) { .wq-emoji { font-size: 64px; } }
 .wq-hear-row { display: flex; justify-content: center; }
+
+/* ── Right / wrong marks: a clear ✓ or ✗ on the answer and in the feedback ── */
+.wq-opt.right, .wq-opt.wrong, .wq-match-btn.done { display: flex; align-items: center; gap: 10px; }
+.wq-opt.right::after, .wq-opt.wrong::after, .wq-match-btn.done::after {
+  flex: 0 0 auto; margin-inline-start: auto; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 18px; font-weight: 800; color: #fff;
+  animation: wq-pop-in .3s cubic-bezier(.3,1.6,.5,1) both;
+}
+.wq-opt.right::after, .wq-match-btn.done::after { content: "✓"; background: var(--good); }
+.wq-opt.wrong::after { content: "✗"; background: var(--bad); }
+.wq-check-badge {
+  width: 72px; height: 72px; margin: 0 auto 8px; border-radius: 50%; background: var(--good); color: #fff;
+  display: grid; place-items: center; font-size: 44px; font-weight: 800; line-height: 1;
+  box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--good) 70%, transparent);
+  animation: wq-pop-in .35s cubic-bezier(.3,1.6,.5,1) both;
+}
+.wq-sheet h3 { display: flex; align-items: center; gap: 10px; }
+.wq-sheet-mark {
+  flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 22px; font-weight: 800; color: #fff; animation: wq-pop-in .3s cubic-bezier(.3,1.6,.5,1) both;
+}
+.wq-sheet-mark.ok { background: var(--good); }
+.wq-sheet-mark.no { background: var(--bad); }
+@keyframes wq-pop-in { from { transform: scale(0); opacity: 0; } }

@@ -14,7 +14,7 @@ import type {
 } from "@/lib/vocab/types";
 import type { AnswerResult } from "./answer";
 import { canSpeak, speak } from "./fx";
-import { Boxes, Marked, plain, Prompt } from "./Marked";
+import { Boxes, heText, Marked, plain, Prompt } from "./Marked";
 import { useHebrewUI, useT } from "./lang";
 import { useLockAndTimer, useShuffled } from "./useOptions";
 
@@ -761,7 +761,7 @@ export function MatchScreen({
   const t = useT();
   const key = entries.map((e) => e.word).join("|");
   const english = useShuffled(entries.map((e) => e.word), `${key}:en`);
-  const hebrew = useShuffled(entries.map((e) => e.he), `${key}:he`);
+  const hebrew = useShuffled(entries.map((e) => heText(e.he)), `${key}:he`);
   const [en, setEn] = useState<number | null>(null);
   const [he, setHe] = useState<number | null>(null);
   const [matched, setMatched] = useState<number[]>([]);
@@ -879,7 +879,7 @@ export function SpellScreen({ entry, onAnswer, dock }: { entry: WordEntry; onAns
       <div className="wq-eyebrow">{t("Spell it", "איך כותבים באנגלית?")}</div>
       <h2 className="wq-prompt">{t("Build the English word for:", "בנו את המילה באנגלית:")}</h2>
       <p className="wq-sentence wq-he-prompt" dir="rtl" lang="he">
-        {entry.emoji ? `${entry.he} ${entry.emoji}` : entry.he}
+        {entry.emoji ? `${heText(entry.he)} ${entry.emoji}` : heText(entry.he)}
       </p>
       <p className="wq-sentence wq-spell-boxes">
         <Boxes answer={answer} typed={fillPattern(answer, typed)} ghostFirst={hinted} />

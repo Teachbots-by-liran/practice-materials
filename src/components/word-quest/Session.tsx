@@ -17,6 +17,7 @@ import {
 import type { FlagReason, Question, StudentProgress, WordEntry, WordList } from "@/lib/vocab/types";
 import type { AnswerResult } from "./answer";
 import { Boss, type BossQ } from "./Boss";
+import { heText } from "./Marked";
 import { buzz, confetti, playSound } from "./fx";
 import { useHebrewUI } from "./lang";
 import { BankScreen, ChoiceScreen, MatchScreen, MeetScreen, PickScreen, ProduceScreen, SpellScreen, SwipeScreen, WriteScreen } from "./Questions";
@@ -67,7 +68,7 @@ function hebrewGuess(entry: WordEntry, words: WordEntry[]): string[] {
     const he = others[seed % others.length].he;
     if (!picked.includes(he)) picked.push(he);
   }
-  return [entry.he, ...picked];
+  return [entry.he, ...picked].map(heText);
 }
 
 export function Session({ list: listProp, sourceOf, progress, plan, onProgress, onExit, onFinish, day: dayProp, lesson }: Props) {
@@ -252,7 +253,7 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
     if (!ok) scheduleRetry(word);
     // Beginner classes see the word's Hebrew meaning after every answer, right or wrong.
     const entry = entries.get(word);
-    const heLine = hebrew && entry ? `${entry.word} = ${entry.he}` : null;
+    const heLine = hebrew && entry ? `${heText(entry.he)} = ${entry.word}` : null;
     if (ok && !r.typo && !r.hinted) {
       const nice = hebrew ? NICE_HE : NICE;
       setFeedback({ kind: "quick", text: nice[Math.floor(Math.random() * nice.length)], sub: heLine ?? undefined });
@@ -473,6 +474,9 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
         {screen}
         {feedback?.kind === "quick" && (
           <div className="wq-quick">
+            <div className="wq-check-badge" aria-hidden="true">
+              ✓
+            </div>
             {feedback.text}
             {feedback.sub && <div className="wq-quick-he">{feedback.sub}</div>}
           </div>
@@ -482,7 +486,12 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
 
       {feedback?.kind === "sheet" && (
         <div className={`wq-sheet ${feedback.tone}`} role="status" aria-live="polite">
-          <h3>{feedback.title}</h3>
+          <h3>
+            <span className={`wq-sheet-mark ${feedback.tone}`} aria-hidden="true">
+              {feedback.tone === "ok" ? "✓" : "✗"}
+            </span>
+            {feedback.title}
+          </h3>
           {feedback.lines.map((l, i) => (
             <p key={i} style={{ whiteSpace: "pre-line" }}>
               {l}
