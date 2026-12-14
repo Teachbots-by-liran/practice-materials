@@ -1,5 +1,6 @@
 // Checks a beginner word list against basic A1 vocabulary.
 //   node scripts/level-check.mjs src/content/word-lists/easy-going.json
+//   --also=<earlier list.json>  counts an earlier course's words as known (e.g. Part A for Part B)
 // Reports every sentence that is longer than 10 words, or uses a word that is neither
 // A1 nor one of the list's own words. Names (capitalized words) are allowed.
 
@@ -21,7 +22,8 @@ const known = new Set(
     .split(/\s+/)
     .filter(Boolean),
 );
-for (const w of list.words) {
+const earlier = process.argv.filter((a) => a.startsWith("--also=")).flatMap((a) => JSON.parse(fs.readFileSync(a.slice(7), "utf8")).words);
+for (const w of [...list.words, ...earlier]) {
   for (const p of [w.word, ...(w.forms ?? []), ...w.family.map((f) => f.form), ...(w.confusables ?? [])]) {
     p.toLowerCase().split(/[\s-]+/).forEach((x) => known.add(x));
   }
