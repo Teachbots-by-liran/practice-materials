@@ -10549,6 +10549,60 @@
             }
           ],
           "explain": "A fair is a fun day with games and food. 'That's not fair!' is a different meaning: not OK for everyone."
+        },
+        {
+          "id": "fair-e7",
+          "type": "cloze",
+          "sentence": "We bought sweets and toys at the {_}.",
+          "options": [
+            "fair",
+            "fire",
+            "future",
+            "feet"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fair-e8",
+          "type": "cloze",
+          "sentence": "The school {_} has games and food.",
+          "options": [
+            "fair",
+            "fire",
+            "fruit",
+            "feet"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fair-e9",
+          "type": "swipe",
+          "sentence": "There was music and dancing at the spring {fair}.",
+          "correct": true,
+          "explain": "Correct. A fair is a fun day with games, food and music."
+        },
+        {
+          "id": "fair-e10",
+          "type": "swipe",
+          "sentence": "I brush my teeth with a {fair}.",
+          "correct": false,
+          "explain": "A fair is a fun day outside with games. You brush your teeth with a brush."
+        },
+        {
+          "id": "fair-e11",
+          "type": "chat",
+          "who": "Daria",
+          "them": "Where did you get that big teddy bear? 🧸",
+          "me": "I won it at the {_}!",
+          "answer": "fair"
+        },
+        {
+          "id": "fair-e12",
+          "type": "chat",
+          "who": "Raz",
+          "them": "What are you doing on Saturday?",
+          "me": "Going to the food {_} in the park 🍕",
+          "answer": "fair"
         }
       ]
     },
@@ -10640,6 +10694,60 @@
           ],
           "answer": 0,
           "explain": "'Fall in love' means start to love someone."
+        },
+        {
+          "id": "fall-e7",
+          "type": "cloze",
+          "sentence": "Be careful on the ice! Don't {_}.",
+          "options": [
+            "fall",
+            "feel",
+            "fire",
+            "find"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fall-e8",
+          "type": "cloze",
+          "sentence": "The cup {_} off the table and broke.",
+          "options": [
+            "fell",
+            "felt",
+            "found",
+            "forgot"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fall-e9",
+          "type": "swipe",
+          "sentence": "Leaves {fall} from the trees in autumn.",
+          "correct": true,
+          "explain": "Correct. Fall = go down to the ground."
+        },
+        {
+          "id": "fall-e10",
+          "type": "swipe",
+          "sentence": "We {fell} pizza for dinner last night.",
+          "correct": false,
+          "explain": "Fall means go down fast. You eat pizza."
+        },
+        {
+          "id": "fall-e11",
+          "type": "chat",
+          "who": "Ayala",
+          "them": "Why is there a hole in your jeans?",
+          "me": "I {_} on the street 😅",
+          "answer": "fell"
+        },
+        {
+          "id": "fall-e12",
+          "type": "chat",
+          "who": "Natan",
+          "them": "Why are you holding the baby's hand?",
+          "me": "So she doesn't {_}!",
+          "answer": "fall"
         }
       ]
     },
@@ -10729,6 +10837,60 @@
           ],
           "answer": 0,
           "explain": "After coffee, it's hard to fall asleep."
+        },
+        {
+          "id": "fall asleep-e7",
+          "type": "cloze",
+          "sentence": "I was so tired. I {_} on the sofa.",
+          "options": [
+            "fell asleep",
+            "felt",
+            "found",
+            "forgot"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fall asleep-e8",
+          "type": "cloze",
+          "sentence": "My little brother can't {_} without his teddy bear.",
+          "options": [
+            "fall asleep",
+            "feel",
+            "find",
+            "fail"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fall asleep-e9",
+          "type": "swipe",
+          "sentence": "The baby {fell asleep} in the car.",
+          "correct": true,
+          "explain": "Correct. Fall asleep = start to sleep."
+        },
+        {
+          "id": "fall asleep-e10",
+          "type": "swipe",
+          "sentence": "I {fell asleep} because I wasn't tired at all.",
+          "correct": false,
+          "explain": "If you weren't tired, you probably didn't fall asleep."
+        },
+        {
+          "id": "fall asleep-e11",
+          "type": "chat",
+          "who": "Shai",
+          "them": "Did you watch the end of the movie?",
+          "me": "No, I {_} in the middle 😴",
+          "answer": "fell asleep"
+        },
+        {
+          "id": "fall asleep-e12",
+          "type": "chat",
+          "who": "Lilach",
+          "them": "Why were you late?",
+          "me": "I {_} on the bus! 🚌",
+          "answer": "fell asleep"
         }
       ]
     },
@@ -10817,6 +10979,60 @@
           ],
           "answer": 0,
           "explain": "'Become famous' means start to be known by many people."
+        },
+        {
+          "id": "famous-e7",
+          "type": "cloze",
+          "sentence": "She's a {_} singer. Everyone knows her.",
+          "options": [
+            "famous",
+            "fewer",
+            "first",
+            "friendly"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "famous-e8",
+          "type": "cloze",
+          "sentence": "Jerusalem is {_} all over the world.",
+          "options": [
+            "famous",
+            "fewer",
+            "glad",
+            "first"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "famous-e9",
+          "type": "swipe",
+          "sentence": "Everyone knows this {famous} football player.",
+          "correct": true,
+          "explain": "Correct. Famous = many people know you."
+        },
+        {
+          "id": "famous-e10",
+          "type": "swipe",
+          "sentence": "Nobody knows him. He's very {famous}.",
+          "correct": false,
+          "explain": "If nobody knows him, he's not famous."
+        },
+        {
+          "id": "famous-e11",
+          "type": "chat",
+          "who": "Ella",
+          "them": "Who is that man on TV?",
+          "me": "He's a {_} cook from Paris!",
+          "answer": "famous"
+        },
+        {
+          "id": "famous-e12",
+          "type": "chat",
+          "who": "Yoav",
+          "them": "Why are there so many people here?",
+          "me": "A {_} singer is here today! 🎤",
+          "answer": "famous"
         }
       ]
     },
@@ -10907,6 +11123,60 @@
           ],
           "answer": 0,
           "explain": "Fast food is food like burgers. We also say 'a fast food restaurant'."
+        },
+        {
+          "id": "fast food-e7",
+          "type": "cloze",
+          "sentence": "Burgers and pizza are {_}.",
+          "options": [
+            "fast food",
+            "fruit",
+            "fire",
+            "feet"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fast food-e8",
+          "type": "cloze",
+          "sentence": "We ate {_} on the way home.",
+          "options": [
+            "fast food",
+            "feet",
+            "fire",
+            "future"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fast food-e9",
+          "type": "swipe",
+          "sentence": "{Fast food} is fast, but not very healthy.",
+          "correct": true,
+          "explain": "Correct. Fast food is food like burgers, made fast."
+        },
+        {
+          "id": "fast food-e10",
+          "type": "swipe",
+          "sentence": "I wear {fast food} on my feet.",
+          "correct": false,
+          "explain": "Fast food is food, not shoes."
+        },
+        {
+          "id": "fast food-e11",
+          "type": "chat",
+          "who": "Rom",
+          "them": "Do you want to cook dinner?",
+          "me": "No, I'm tired. Let's get {_} 🍔",
+          "answer": "fast food"
+        },
+        {
+          "id": "fast food-e12",
+          "type": "chat",
+          "who": "Hagar",
+          "them": "Why don't you eat burgers?",
+          "me": "I don't eat {_}. I eat healthy.",
+          "answer": "fast food"
         }
       ]
     },
@@ -11004,6 +11274,60 @@
           ],
           "answer": 0,
           "explain": "'Feel like doing something' means want to do it."
+        },
+        {
+          "id": "feel-e8",
+          "type": "cloze",
+          "sentence": "I {_} sick today. I'm staying home.",
+          "options": [
+            "feel",
+            "fall",
+            "fail",
+            "find"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "feel-e9",
+          "type": "cloze",
+          "sentence": "How do you {_} after the game?",
+          "options": [
+            "feel",
+            "fall",
+            "find",
+            "forget"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "feel-e10",
+          "type": "swipe",
+          "sentence": "I {feel} happy when I'm with my friends.",
+          "correct": true,
+          "explain": "Correct. Feel = be happy, sad, tired and more."
+        },
+        {
+          "id": "feel-e11",
+          "type": "swipe",
+          "sentence": "I {felt} a book in the library.",
+          "correct": false,
+          "explain": "Feel is about happy, sad, cold… You find or read a book."
+        },
+        {
+          "id": "feel-e12",
+          "type": "chat",
+          "who": "Tzvi",
+          "them": "Are you OK? You look tired.",
+          "me": "I don't {_} well 🤒",
+          "answer": "feel"
+        },
+        {
+          "id": "feel-e13",
+          "type": "chat",
+          "who": "Maya",
+          "them": "How was the test?",
+          "me": "I {_} good about it! 😊",
+          "answer": "feel"
         }
       ]
     },
@@ -11092,6 +11416,60 @@
           ],
           "answer": 0,
           "explain": "One foot, two feet. 'Foots' and 'feets' are not words."
+        },
+        {
+          "id": "feet-e7",
+          "type": "cloze",
+          "sentence": "My {_} hurt after the long walk.",
+          "options": [
+            "feet",
+            "fruit",
+            "fire",
+            "fair"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "feet-e8",
+          "type": "cloze",
+          "sentence": "Take off your shoes and wash your {_}.",
+          "options": [
+            "feet",
+            "fruit",
+            "fire",
+            "future"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "feet-e9",
+          "type": "swipe",
+          "sentence": "I have two {feet} and ten toes.",
+          "correct": true,
+          "explain": "Correct. Feet = more than one foot."
+        },
+        {
+          "id": "feet-e10",
+          "type": "swipe",
+          "sentence": "I hear music with my {feet}.",
+          "correct": false,
+          "explain": "You hear with your ears. You walk with your feet."
+        },
+        {
+          "id": "feet-e11",
+          "type": "chat",
+          "who": "Shlomit",
+          "them": "Why are you not wearing shoes?",
+          "me": "My {_} are hot ☀️",
+          "answer": "feet"
+        },
+        {
+          "id": "feet-e12",
+          "type": "chat",
+          "who": "Arik",
+          "them": "Can you play football with me?",
+          "me": "Not today. My {_} hurt.",
+          "answer": "feet"
         }
       ]
     },
@@ -11189,6 +11567,60 @@
             }
           ],
           "explain": "Use fewer with things you can count (people, friends, cars). For sugar, say less sugar."
+        },
+        {
+          "id": "fewer-e7",
+          "type": "cloze",
+          "sentence": "There are {_} cars on the road at night.",
+          "options": [
+            "fewer",
+            "first",
+            "famous",
+            "friendly"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fewer-e8",
+          "type": "cloze",
+          "sentence": "This year, {_} students came to the party.",
+          "options": [
+            "fewer",
+            "famous",
+            "glad",
+            "fast food"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fewer-e9",
+          "type": "swipe",
+          "sentence": "I eat {fewer} sweets now. It's healthy!",
+          "correct": true,
+          "explain": "Correct. Fewer = not as many."
+        },
+        {
+          "id": "fewer-e10",
+          "type": "swipe",
+          "sentence": "I want {fewer} water, please.",
+          "correct": false,
+          "explain": "You can't count water. Say 'less water'."
+        },
+        {
+          "id": "fewer-e11",
+          "type": "chat",
+          "who": "Meital",
+          "them": "Is the class big this year?",
+          "me": "No, there are {_} kids than last year.",
+          "answer": "fewer"
+        },
+        {
+          "id": "fewer-e12",
+          "type": "chat",
+          "who": "Eden",
+          "them": "Was the mall busy?",
+          "me": "No, there were {_} people today.",
+          "answer": "fewer"
         }
       ]
     },
@@ -11280,6 +11712,60 @@
           ],
           "answer": 0,
           "explain": "'Find out' means learn something new."
+        },
+        {
+          "id": "find-e7",
+          "type": "cloze",
+          "sentence": "I can't {_} my keys!",
+          "options": [
+            "find",
+            "feel",
+            "fall",
+            "fail"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "find-e8",
+          "type": "cloze",
+          "sentence": "I {_} 10 shekels on the street!",
+          "options": [
+            "found",
+            "felt",
+            "fell",
+            "failed"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "find-e9",
+          "type": "swipe",
+          "sentence": "Did you {find} your phone?",
+          "correct": true,
+          "explain": "Correct. Find = see something you looked for."
+        },
+        {
+          "id": "find-e10",
+          "type": "swipe",
+          "sentence": "I {found} very happy today.",
+          "correct": false,
+          "explain": "Find means see something you looked for. You 'feel' happy."
+        },
+        {
+          "id": "find-e11",
+          "type": "chat",
+          "who": "Liran",
+          "them": "Where was your dog?",
+          "me": "We {_} him in the park! 🐶",
+          "answer": "found"
+        },
+        {
+          "id": "find-e12",
+          "type": "chat",
+          "who": "Neomi",
+          "them": "What are you looking for?",
+          "me": "My pen. I can't {_} it!",
+          "answer": "find"
         }
       ]
     },
@@ -11367,6 +11853,60 @@
           ],
           "answer": 0,
           "explain": "'On fire' means it's burning."
+        },
+        {
+          "id": "fire-e7",
+          "type": "cloze",
+          "sentence": "We sat around the {_} at camp.",
+          "options": [
+            "fire",
+            "fair",
+            "feet",
+            "fruit"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fire-e8",
+          "type": "cloze",
+          "sentence": "Don't touch the {_}! It's hot.",
+          "options": [
+            "fire",
+            "fruit",
+            "future",
+            "fair"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fire-e9",
+          "type": "swipe",
+          "sentence": "The {fire} keeps us warm at night.",
+          "correct": true,
+          "explain": "Correct. Fire is hot and gives light."
+        },
+        {
+          "id": "fire-e10",
+          "type": "swipe",
+          "sentence": "I drank a cold {fire} after the game.",
+          "correct": false,
+          "explain": "Fire is very hot! You drink water."
+        },
+        {
+          "id": "fire-e11",
+          "type": "chat",
+          "who": "Danit",
+          "them": "Why is there smoke? 😮",
+          "me": "There's a {_} in the kitchen!",
+          "answer": "fire"
+        },
+        {
+          "id": "fire-e12",
+          "type": "chat",
+          "who": "Ohad",
+          "them": "What did you do at the beach at night?",
+          "me": "We sat by the {_} and sang 🔥",
+          "answer": "fire"
         }
       ]
     },
@@ -11453,6 +11993,60 @@
           ],
           "answer": 0,
           "explain": "'First' at the start of a sentence means 'before anything else'."
+        },
+        {
+          "id": "first-e7",
+          "type": "cloze",
+          "sentence": "Sunday is the {_} day of the school week.",
+          "options": [
+            "first",
+            "fewer",
+            "famous",
+            "friendly"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "first-e8",
+          "type": "cloze",
+          "sentence": "This is my {_} time on a plane!",
+          "options": [
+            "first",
+            "famous",
+            "friendly",
+            "glad"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "first-e9",
+          "type": "swipe",
+          "sentence": "Who finished {first}?",
+          "correct": true,
+          "explain": "Correct. First = number 1."
+        },
+        {
+          "id": "first-e10",
+          "type": "swipe",
+          "sentence": "He came last, so he was {first}.",
+          "correct": false,
+          "explain": "Last is the opposite of first."
+        },
+        {
+          "id": "first-e11",
+          "type": "chat",
+          "who": "Amit",
+          "them": "Who wants to start?",
+          "me": "Me! I want to go {_}!",
+          "answer": "first"
+        },
+        {
+          "id": "first-e12",
+          "type": "chat",
+          "who": "Hadar",
+          "them": "Is this your first year at this school?",
+          "me": "Yes, it's my {_} year here.",
+          "answer": "first"
         }
       ]
     },
@@ -11536,6 +12130,60 @@
           ],
           "answer": 0,
           "explain": "'Forget it!' means 'it's OK, don't think about it'."
+        },
+        {
+          "id": "forget-e7",
+          "type": "cloze",
+          "sentence": "Don't {_} your lunch!",
+          "options": [
+            "forget",
+            "find",
+            "feel",
+            "fall"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "forget-e8",
+          "type": "cloze",
+          "sentence": "Oh no! I {_} my bag on the bus 😩",
+          "options": [
+            "forgot",
+            "failed",
+            "felt",
+            "fell"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "forget-e9",
+          "type": "swipe",
+          "sentence": "I always {forget} my friend's birthday.",
+          "correct": true,
+          "explain": "Correct. Forget = not remember."
+        },
+        {
+          "id": "forget-e10",
+          "type": "swipe",
+          "sentence": "I {forget} pasta for dinner.",
+          "correct": false,
+          "explain": "Forget means not remember. You cook pasta."
+        },
+        {
+          "id": "forget-e11",
+          "type": "chat",
+          "who": "Ruth",
+          "them": "Where is your hat? ☀️",
+          "me": "Oh no! I {_} it at home.",
+          "answer": "forgot"
+        },
+        {
+          "id": "forget-e12",
+          "type": "chat",
+          "who": "Ben",
+          "them": "What's my name?",
+          "me": "Ha! I never {_} your name 😂",
+          "answer": "forget"
         }
       ]
     },
@@ -11622,6 +12270,60 @@
           ],
           "answer": 0,
           "explain": "A fortune teller says they can see the future, but nobody really can."
+        },
+        {
+          "id": "fortune teller-e7",
+          "type": "cloze",
+          "sentence": "The {_} said I will be famous.",
+          "options": [
+            "fortune teller",
+            "fire",
+            "feet",
+            "future"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fortune teller-e8",
+          "type": "cloze",
+          "sentence": "A {_} says what will happen to you.",
+          "options": [
+            "fortune teller",
+            "driver",
+            "coach",
+            "athlete"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fortune teller-e9",
+          "type": "swipe",
+          "sentence": "The {fortune teller} looked at my cards.",
+          "correct": true,
+          "explain": "Correct. A fortune teller says what will happen in the future."
+        },
+        {
+          "id": "fortune teller-e10",
+          "type": "swipe",
+          "sentence": "The {fortune teller} fixed my car.",
+          "correct": false,
+          "explain": "A fortune teller talks about the future. Someone else fixes cars."
+        },
+        {
+          "id": "fortune teller-e11",
+          "type": "chat",
+          "who": "Gilad",
+          "them": "Do you know what will happen tomorrow?",
+          "me": "No, I'm not a {_} 😂",
+          "answer": "fortune teller"
+        },
+        {
+          "id": "fortune teller-e12",
+          "type": "chat",
+          "who": "Neta",
+          "them": "Who was that woman with the cards?",
+          "me": "A {_}. She said I'll be rich! 🔮",
+          "answer": "fortune teller"
         }
       ]
     },
@@ -11712,6 +12414,60 @@
           ],
           "answer": 0,
           "explain": "'User-friendly' means easy for people to use."
+        },
+        {
+          "id": "friendly-e7",
+          "type": "cloze",
+          "sentence": "The new boy in class is very {_}.",
+          "options": [
+            "friendly",
+            "famous",
+            "fewer",
+            "first"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "friendly-e8",
+          "type": "cloze",
+          "sentence": "The dog is {_}. You can touch it.",
+          "options": [
+            "friendly",
+            "first",
+            "fewer",
+            "famous"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "friendly-e9",
+          "type": "swipe",
+          "sentence": "The people in the shop were very {friendly}.",
+          "correct": true,
+          "explain": "Correct. Friendly = kind and nice to people."
+        },
+        {
+          "id": "friendly-e10",
+          "type": "swipe",
+          "sentence": "He's so {friendly}: he never says hello.",
+          "correct": false,
+          "explain": "Friendly people say hello and smile."
+        },
+        {
+          "id": "friendly-e11",
+          "type": "chat",
+          "who": "Talia",
+          "them": "How is your new school?",
+          "me": "Great! The kids are very {_} 😊",
+          "answer": "friendly"
+        },
+        {
+          "id": "friendly-e12",
+          "type": "chat",
+          "who": "Omri",
+          "them": "Is the big dog next door nice?",
+          "me": "No, he's very {_}. He loves people!",
+          "answer": "friendly"
         }
       ]
     },
@@ -11801,6 +12557,60 @@
           ],
           "answer": 0,
           "explain": "'Fruit and vegetables' often go together. We say 'a lot of fruit', no -s."
+        },
+        {
+          "id": "fruit-e7",
+          "type": "cloze",
+          "sentence": "Apples and bananas are {_}.",
+          "options": [
+            "fruit",
+            "fire",
+            "feet",
+            "future"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fruit-e8",
+          "type": "cloze",
+          "sentence": "I eat {_} after lunch every day.",
+          "options": [
+            "fruit",
+            "fire",
+            "future",
+            "fair"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fruit-e9",
+          "type": "swipe",
+          "sentence": "My favorite {fruit} is the orange.",
+          "correct": true,
+          "explain": "Correct. Fruit is food like apples and bananas."
+        },
+        {
+          "id": "fruit-e10",
+          "type": "swipe",
+          "sentence": "{Fruit} is my favorite sport.",
+          "correct": false,
+          "explain": "Fruit is food. Football is a sport."
+        },
+        {
+          "id": "fruit-e11",
+          "type": "chat",
+          "who": "Lior",
+          "them": "What do you want after dinner?",
+          "me": "Some {_}, please. An apple!",
+          "answer": "fruit"
+        },
+        {
+          "id": "fruit-e12",
+          "type": "chat",
+          "who": "Keren",
+          "them": "What's in the bowl?",
+          "me": "{_}: oranges and bananas.",
+          "answer": "Fruit"
         }
       ]
     },
@@ -11884,6 +12694,60 @@
           ],
           "answer": 0,
           "explain": "'In future' (or 'in the future') means from now on."
+        },
+        {
+          "id": "future-e7",
+          "type": "cloze",
+          "sentence": "In the {_}, I want to live in Paris.",
+          "options": [
+            "future",
+            "fire",
+            "feet",
+            "fruit"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "future-e8",
+          "type": "cloze",
+          "sentence": "Nobody knows the {_}.",
+          "options": [
+            "future",
+            "fair",
+            "feet",
+            "fruit"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "future-e9",
+          "type": "swipe",
+          "sentence": "In the {future}, cars will fly!",
+          "correct": true,
+          "explain": "Correct. The future is the time after now."
+        },
+        {
+          "id": "future-e10",
+          "type": "swipe",
+          "sentence": "Yesterday is in the {future}.",
+          "correct": false,
+          "explain": "Yesterday is in the past. The future is after now."
+        },
+        {
+          "id": "future-e11",
+          "type": "chat",
+          "who": "Ido",
+          "them": "Do you want to be a teacher?",
+          "me": "Maybe in the {_}! 😊",
+          "answer": "future"
+        },
+        {
+          "id": "future-e12",
+          "type": "chat",
+          "who": "Shaked",
+          "them": "What do you think about robots?",
+          "me": "They are the {_}! 🤖",
+          "answer": "future"
         }
       ]
     },
@@ -11972,6 +12836,60 @@
           ],
           "answer": 0,
           "explain": "A vegetable garden is a garden where you grow vegetables."
+        },
+        {
+          "id": "garden-e7",
+          "type": "cloze",
+          "sentence": "My grandma has lots of flowers in her {_}.",
+          "options": [
+            "garden",
+            "grade",
+            "glasses",
+            "gymnastics"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "garden-e8",
+          "type": "cloze",
+          "sentence": "The kids are playing in the {_}.",
+          "options": [
+            "garden",
+            "grade",
+            "fire",
+            "fruit"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "garden-e9",
+          "type": "swipe",
+          "sentence": "We eat dinner in the {garden} in summer.",
+          "correct": true,
+          "explain": "Correct. A garden is a place with plants next to a house."
+        },
+        {
+          "id": "garden-e10",
+          "type": "swipe",
+          "sentence": "I read the {garden} before bed.",
+          "correct": false,
+          "explain": "A garden is a place with plants. You read a book."
+        },
+        {
+          "id": "garden-e11",
+          "type": "chat",
+          "who": "Rami",
+          "them": "Where is the dog?",
+          "me": "Outside, in the {_} 🐕",
+          "answer": "garden"
+        },
+        {
+          "id": "garden-e12",
+          "type": "chat",
+          "who": "Liya",
+          "them": "Where did you get these tomatoes?",
+          "me": "From our {_}! 🍅",
+          "answer": "garden"
         }
       ]
     },
@@ -12073,6 +12991,60 @@
             }
           ],
           "explain": "Get has many uses: get dark (become), get home (arrive), get sick (become sick). For a door when it's cold, you close it."
+        },
+        {
+          "id": "get-e7",
+          "type": "cloze",
+          "sentence": "I {_} a new bike for my birthday!",
+          "options": [
+            "got",
+            "glad",
+            "fell",
+            "first"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "get-e8",
+          "type": "cloze",
+          "sentence": "Can you {_} me a glass of water?",
+          "options": [
+            "get",
+            "glad",
+            "fall",
+            "feel"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "get-e9",
+          "type": "swipe",
+          "sentence": "I {got} a letter from my friend.",
+          "correct": true,
+          "explain": "Correct. Someone sent it, and now you have it."
+        },
+        {
+          "id": "get-e10",
+          "type": "swipe",
+          "sentence": "I {got} the window because it was hot.",
+          "correct": false,
+          "explain": "You open a window. Get means have something new."
+        },
+        {
+          "id": "get-e11",
+          "type": "chat",
+          "who": "Ilana",
+          "them": "What did you get for Hanukkah?",
+          "me": "I {_} a new phone! 📱",
+          "answer": "got"
+        },
+        {
+          "id": "get-e12",
+          "type": "chat",
+          "who": "Shmuel",
+          "them": "Where are you going?",
+          "me": "To {_} milk from the shop.",
+          "answer": "get"
         }
       ]
     },
@@ -12165,6 +13137,60 @@
           ],
           "answer": 0,
           "explain": "Yesterday: got along. Today: get along."
+        },
+        {
+          "id": "get along-e7",
+          "type": "cloze",
+          "sentence": "I {_} well with my cousins.",
+          "options": [
+            "get along",
+            "get up",
+            "give up",
+            "go on"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "get along-e8",
+          "type": "cloze",
+          "sentence": "Cats and dogs don't always {_}.",
+          "options": [
+            "get along",
+            "get up",
+            "give up",
+            "glad"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "get along-e9",
+          "type": "swipe",
+          "sentence": "My brother and I {get along}. We play every day.",
+          "correct": true,
+          "explain": "Correct. Get along = be friends."
+        },
+        {
+          "id": "get along-e10",
+          "type": "swipe",
+          "sentence": "We {get along} so badly. We're always angry.",
+          "correct": false,
+          "explain": "If you're always angry, you don't get along."
+        },
+        {
+          "id": "get along-e11",
+          "type": "chat",
+          "who": "Hila",
+          "them": "Do you like your new class?",
+          "me": "Yes! I {_} with everyone 😊",
+          "answer": "get along"
+        },
+        {
+          "id": "get along-e12",
+          "type": "chat",
+          "who": "Roi",
+          "them": "How are you and your sister?",
+          "me": "We {_} well now.",
+          "answer": "get along"
         }
       ]
     },
@@ -12252,6 +13278,60 @@
           ],
           "answer": 0,
           "explain": "'Get out of' a job = find a way not to do it."
+        },
+        {
+          "id": "get out of-e7",
+          "type": "cloze",
+          "sentence": "{_} the car, please. We're here!",
+          "options": [
+            "Get out of",
+            "Get up",
+            "Give up",
+            "Get along"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "get out of-e8",
+          "type": "cloze",
+          "sentence": "He always tries to {_} cleaning his room.",
+          "options": [
+            "get out of",
+            "get along",
+            "glad",
+            "get up"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "get out of-e9",
+          "type": "swipe",
+          "sentence": "Please {get out of} the pool. It's time to go.",
+          "correct": true,
+          "explain": "Correct. Get out of = leave a place, like a car or a pool."
+        },
+        {
+          "id": "get out of-e10",
+          "type": "swipe",
+          "sentence": "I {get out of} my friends very well.",
+          "correct": false,
+          "explain": "You get along with friends. Get out of means leave a place."
+        },
+        {
+          "id": "get out of-e11",
+          "type": "chat",
+          "who": "Nitzan",
+          "them": "Where are you? We're waiting!",
+          "me": "Sorry! I'm just {_} the taxi now.",
+          "answer": "getting out of"
+        },
+        {
+          "id": "get out of-e12",
+          "type": "chat",
+          "who": "Gali",
+          "them": "Why is the cat wet? 🐱",
+          "me": "She didn't want to {_} the bath!",
+          "answer": "get out of"
         }
       ]
     },
@@ -12342,6 +13422,60 @@
           ],
           "answer": 0,
           "explain": "'Get up' can also mean stand up."
+        },
+        {
+          "id": "get up-e7",
+          "type": "cloze",
+          "sentence": "I {_} at 7 every morning.",
+          "options": [
+            "get up",
+            "give up",
+            "glad",
+            "get along"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "get up-e8",
+          "type": "cloze",
+          "sentence": "Come on, {_}! We're late!",
+          "options": [
+            "get up",
+            "give up",
+            "get along",
+            "glad"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "get up-e9",
+          "type": "swipe",
+          "sentence": "On Saturday, I {get up} late.",
+          "correct": true,
+          "explain": "Correct. Get up = get out of bed."
+        },
+        {
+          "id": "get up-e10",
+          "type": "swipe",
+          "sentence": "I {get up} to bed at 10 every night.",
+          "correct": false,
+          "explain": "You go to bed at night. Get up is in the morning."
+        },
+        {
+          "id": "get up-e11",
+          "type": "chat",
+          "who": "Moti",
+          "them": "Why are you so tired?",
+          "me": "I {_} at 5 today 😴",
+          "answer": "got up"
+        },
+        {
+          "id": "get up-e12",
+          "type": "chat",
+          "who": "Efrat",
+          "them": "Is your brother awake?",
+          "me": "No, he never {_} early on Saturday.",
+          "answer": "gets up"
         }
       ]
     },
@@ -12436,6 +13570,60 @@
           ],
           "answer": 0,
           "explain": "'Give up' sugar or coffee = stop for always."
+        },
+        {
+          "id": "give up-e7",
+          "type": "cloze",
+          "sentence": "Don't {_}! You can do it!",
+          "options": [
+            "give up",
+            "get up",
+            "get along",
+            "go on"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "give up-e8",
+          "type": "cloze",
+          "sentence": "The game was too hard, so he {_}.",
+          "options": [
+            "gave up",
+            "got up",
+            "went on",
+            "got along"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "give up-e9",
+          "type": "swipe",
+          "sentence": "She tried ten times and didn't {give up}.",
+          "correct": true,
+          "explain": "Correct. Give up = stop trying."
+        },
+        {
+          "id": "give up-e10",
+          "type": "swipe",
+          "sentence": "I {give up} my teeth after breakfast.",
+          "correct": false,
+          "explain": "You brush your teeth. Give up means stop trying."
+        },
+        {
+          "id": "give up-e11",
+          "type": "chat",
+          "who": "Ronit",
+          "them": "This math is so hard! 😩",
+          "me": "Don't {_}! Try again.",
+          "answer": "give up"
+        },
+        {
+          "id": "give up-e12",
+          "type": "chat",
+          "who": "Asher",
+          "them": "Do you still play the guitar?",
+          "me": "No, I {_}. It was too hard.",
+          "answer": "gave up"
         }
       ]
     },
@@ -12523,6 +13711,66 @@
           ],
           "answer": 0,
           "explain": "'I'd be glad to' is a nice way to say yes."
+        },
+        {
+          "id": "glad-e7",
+          "type": "cloze",
+          "sentence": "I'm {_} you're here!",
+          "options": [
+            "glad",
+            "get",
+            "famous",
+            "first"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "glad-e8",
+          "type": "cloze",
+          "sentence": "We were {_} to see Grandma.",
+          "options": [
+            "glad",
+            "fewer",
+            "first",
+            "garden"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "glad-e9",
+          "type": "swipe",
+          "sentence": "I'm {glad} the test was easy.",
+          "correct": true,
+          "explain": "Correct. Glad = happy."
+        },
+        {
+          "id": "glad-e10",
+          "type": "swipe",
+          "sentence": "I'm so {glad}. My dog is sick 😢",
+          "correct": false,
+          "explain": "When your dog is sick, you're sad, not glad."
+        },
+        {
+          "id": "glad-e11",
+          "type": "chat",
+          "who": "Maor",
+          "them": "Thanks for the gift! 🎁",
+          "me": "I'm {_} you like it!",
+          "answer": "glad",
+          "alsoFits": [
+            "happy"
+          ]
+        },
+        {
+          "id": "glad-e12",
+          "type": "chat",
+          "who": "Yael",
+          "them": "I'm not sick anymore!",
+          "me": "I'm so {_} to hear that!",
+          "answer": "glad",
+          "alsoFits": [
+            "happy"
+          ]
         }
       ]
     },
@@ -12667,6 +13915,63 @@
             }
           ],
           "explain": "Glasses can be for your eyes (a pair of glasses) or for drinking (two glasses of juice). On your feet, you put shoes."
+        },
+        {
+          "id": "glasses-e10",
+          "type": "cloze",
+          "sentence": "I can't read without my {_}.",
+          "options": [
+            "glasses",
+            "gardens",
+            "grades",
+            "fruit"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "glasses-e11",
+          "type": "cloze",
+          "sentence": "Please put four {_} of water on the table.",
+          "options": [
+            "glasses",
+            "gardens",
+            "grades",
+            "fires"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "glasses-e12",
+          "type": "swipe",
+          "sentence": "Grandpa wears {glasses} to read the newspaper.",
+          "correct": true,
+          "explain": "Correct. Glasses help you see."
+        },
+        {
+          "id": "glasses-e13",
+          "type": "swipe",
+          "sentence": "I put my {glasses} in the oven to cook them.",
+          "correct": false,
+          "explain": "Glasses are for your eyes or for drinks, not for cooking."
+        },
+        {
+          "id": "glasses-e14",
+          "type": "chat",
+          "who": "Aviva",
+          "them": "Why can't you see the board?",
+          "me": "I forgot my {_} at home 👓",
+          "answer": "glasses"
+        },
+        {
+          "id": "glasses-e15",
+          "type": "chat",
+          "who": "Chen",
+          "them": "What do we need for the party?",
+          "me": "Plates and {_} for drinks 🥤",
+          "answer": "glasses",
+          "alsoFits": [
+            "cups"
+          ]
         }
       ]
     },
