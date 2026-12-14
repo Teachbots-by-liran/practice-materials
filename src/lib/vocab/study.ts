@@ -42,7 +42,10 @@ export const BEGINNER_TYPES: QuestionType[] = ["meaning", "cloze", "swipe", "cha
 function withoutHidden(list: WordList, hidden: Set<string>, beginner = false): WordList {
   if (!hidden.size && !beginner) return list;
   const keep = (q: Question) => !hidden.has(q.id) && (!beginner || BEGINNER_TYPES.includes(q.type));
-  return { ...list, words: list.words.map((w) => ({ ...w, questions: w.questions.filter(keep) })) };
+  // Beginners skip placement, so "advanced" questions (for words known at placement) would
+  // never come up. They join the normal pool for more variety.
+  const level = (q: Question): Question => (beginner && q.level === "advanced" ? { ...q, level: "core" } : q);
+  return { ...list, words: list.words.map((w) => ({ ...w, questions: w.questions.filter(keep).map(level) })) };
 }
 
 export function studyLists(config: StudyConfig, p: StudentProgress): StudyLists {
