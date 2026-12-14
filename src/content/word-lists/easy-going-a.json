@@ -7115,6 +7115,60 @@
           ],
           "answer": 0,
           "explain": "Yesterday: came true. Today: comes true."
+        },
+        {
+          "id": "come true-e7",
+          "type": "cloze",
+          "sentence": "I hope my dream will {_} one day.",
+          "options": [
+            "come true",
+            "cook",
+            "cry",
+            "decide"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "come true-e8",
+          "type": "cloze",
+          "sentence": "Her wish {_}: she got a puppy!",
+          "options": [
+            "came true",
+            "cooked",
+            "danced",
+            "cried"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "come true-e9",
+          "type": "swipe",
+          "sentence": "My dream {came true}: I met my favorite singer!",
+          "correct": true,
+          "explain": "Correct. Come true = really happen."
+        },
+        {
+          "id": "come true-e10",
+          "type": "swipe",
+          "sentence": "I {came true} my room after the party.",
+          "correct": false,
+          "explain": "Come true is for dreams and wishes. You clean your room."
+        },
+        {
+          "id": "come true-e11",
+          "type": "chat",
+          "who": "Ofri",
+          "them": "You're going to Disneyland?! 😮",
+          "me": "Yes! My dream {_}!",
+          "answer": "came true"
+        },
+        {
+          "id": "come true-e12",
+          "type": "chat",
+          "who": "Bar",
+          "them": "Do you think wishes work?",
+          "me": "Sometimes they {_} ✨",
+          "answer": "come true"
         }
       ]
     },
@@ -7205,6 +7259,60 @@
           ],
           "answer": 0,
           "explain": "Competition also means trying to be better than others, like two shops."
+        },
+        {
+          "id": "competition-e7",
+          "type": "cloze",
+          "sentence": "She won first place in the singing {_}.",
+          "options": [
+            "competition",
+            "computer games",
+            "corner",
+            "driver"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "competition-e8",
+          "type": "cloze",
+          "sentence": "Our class is in a dance {_} on Friday.",
+          "options": [
+            "competition",
+            "corner",
+            "driver",
+            "each"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "competition-e9",
+          "type": "swipe",
+          "sentence": "There are 20 teams in the {competition}.",
+          "correct": true,
+          "explain": "Correct. In a competition, people try to win."
+        },
+        {
+          "id": "competition-e10",
+          "type": "swipe",
+          "sentence": "I wear my {competition} on my feet.",
+          "correct": false,
+          "explain": "A competition is a game you want to win. On your feet, you wear shoes."
+        },
+        {
+          "id": "competition-e11",
+          "type": "chat",
+          "who": "Yarden",
+          "them": "Why are you practicing so much?",
+          "me": "I have a piano {_} tomorrow 🎹",
+          "answer": "competition"
+        },
+        {
+          "id": "competition-e12",
+          "type": "chat",
+          "who": "Matan",
+          "them": "Did you win anything?",
+          "me": "Yes! I won the drawing {_}!",
+          "answer": "competition"
         }
       ]
     },
@@ -7292,6 +7400,60 @@
           ],
           "answer": 0,
           "explain": "Computer games can be played alone or with other people online."
+        },
+        {
+          "id": "computer games-e7",
+          "type": "cloze",
+          "sentence": "My brother plays {_} all day.",
+          "options": [
+            "computer games",
+            "corners",
+            "drivers",
+            "evenings"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "computer games-e8",
+          "type": "cloze",
+          "sentence": "I like {_} more than TV.",
+          "options": [
+            "computer games",
+            "drivers",
+            "corners",
+            "closets"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "computer games-e9",
+          "type": "swipe",
+          "sentence": "We played {computer games} at my friend's house.",
+          "correct": true,
+          "explain": "Correct. You play computer games on a computer."
+        },
+        {
+          "id": "computer games-e10",
+          "type": "swipe",
+          "sentence": "I eat {computer games} with a fork.",
+          "correct": false,
+          "explain": "Computer games are for playing, not eating."
+        },
+        {
+          "id": "computer games-e11",
+          "type": "chat",
+          "who": "Shaul",
+          "them": "What do you do on the weekend?",
+          "me": "I play {_} with my cousins 🎮",
+          "answer": "computer games"
+        },
+        {
+          "id": "computer games-e12",
+          "type": "chat",
+          "who": "Galit",
+          "them": "Why do your eyes hurt?",
+          "me": "I played {_} too long 😵",
+          "answer": "computer games"
         }
       ]
     },
@@ -7377,6 +7539,60 @@
           ],
           "answer": 0,
           "explain": "A person who cooks is a cook."
+        },
+        {
+          "id": "cook-e7",
+          "type": "cloze",
+          "sentence": "My grandma {_} the best soup.",
+          "options": [
+            "cooks",
+            "cries",
+            "dances",
+            "decides"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "cook-e8",
+          "type": "cloze",
+          "sentence": "Can you {_} dinner tonight?",
+          "options": [
+            "cook",
+            "cry",
+            "dance",
+            "decide"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "cook-e9",
+          "type": "swipe",
+          "sentence": "I {cooked} pasta for my family.",
+          "correct": true,
+          "explain": "Correct. Cook = make hot food."
+        },
+        {
+          "id": "cook-e10",
+          "type": "swipe",
+          "sentence": "We {cooked} to the beach on Saturday.",
+          "correct": false,
+          "explain": "Cook means make hot food. You go to the beach."
+        },
+        {
+          "id": "cook-e11",
+          "type": "chat",
+          "who": "Hen",
+          "them": "What smells so good? 😋",
+          "me": "Dad is {_} chicken!",
+          "answer": "cooking"
+        },
+        {
+          "id": "cook-e12",
+          "type": "chat",
+          "who": "Eyal",
+          "them": "Can you make food?",
+          "me": "Yes! I can {_} eggs and rice 🍳",
+          "answer": "cook"
         }
       ]
     },
@@ -7461,6 +7677,60 @@
           ],
           "answer": 0,
           "explain": "'Just around the corner' means very soon."
+        },
+        {
+          "id": "corner-e7",
+          "type": "cloze",
+          "sentence": "The ball is in the {_} of the room.",
+          "options": [
+            "corner",
+            "competition",
+            "driver",
+            "evening"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "corner-e8",
+          "type": "cloze",
+          "sentence": "Turn left at the {_} of the street.",
+          "options": [
+            "corner",
+            "driver",
+            "channel",
+            "evening"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "corner-e9",
+          "type": "swipe",
+          "sentence": "There's a little shop on the {corner}.",
+          "correct": true,
+          "explain": "Correct. A corner is where two streets meet."
+        },
+        {
+          "id": "corner-e10",
+          "type": "swipe",
+          "sentence": "I drank a {corner} of juice.",
+          "correct": false,
+          "explain": "A corner is where two walls or streets meet. You drink a glass of juice."
+        },
+        {
+          "id": "corner-e11",
+          "type": "chat",
+          "who": "Lital",
+          "them": "Where are you? I can't see you!",
+          "me": "I'm at the {_}, next to the bank.",
+          "answer": "corner"
+        },
+        {
+          "id": "corner-e12",
+          "type": "chat",
+          "who": "Doron",
+          "them": "Where should I put the plant?",
+          "me": "In the {_}, next to the window 🪴",
+          "answer": "corner"
         }
       ]
     },
@@ -7553,6 +7823,60 @@
           ],
           "answer": 0,
           "explain": "'It's driving me crazy' = it's making me very angry."
+        },
+        {
+          "id": "crazy-e7",
+          "type": "cloze",
+          "sentence": "You want to swim in winter? You're {_}! 😂",
+          "options": [
+            "crazy",
+            "different",
+            "early",
+            "each"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "crazy-e8",
+          "type": "cloze",
+          "sentence": "My sister is {_} about horses.",
+          "options": [
+            "crazy",
+            "each",
+            "early",
+            "easy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "crazy-e9",
+          "type": "swipe",
+          "sentence": "It was a {crazy} day: everything went wrong!",
+          "correct": true,
+          "explain": "Correct. Crazy = very strange."
+        },
+        {
+          "id": "crazy-e10",
+          "type": "swipe",
+          "sentence": "Please give me a {crazy} of water.",
+          "correct": false,
+          "explain": "Crazy means very strange. You want a glass of water."
+        },
+        {
+          "id": "crazy-e11",
+          "type": "chat",
+          "who": "Noy",
+          "them": "I jumped into the cold sea in January!",
+          "me": "What?! You're {_} 😂",
+          "answer": "crazy"
+        },
+        {
+          "id": "crazy-e12",
+          "type": "chat",
+          "who": "Asi",
+          "them": "How was the party?",
+          "me": "{_}! Everybody danced all night!",
+          "answer": "Crazy"
         }
       ]
     },
@@ -7635,6 +7959,60 @@
           ],
           "answer": 0,
           "explain": "People can also cry when they're very happy."
+        },
+        {
+          "id": "cry-e7",
+          "type": "cloze",
+          "sentence": "The baby {_} when she's hungry.",
+          "options": [
+            "cries",
+            "cooks",
+            "decides",
+            "dances"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "cry-e8",
+          "type": "cloze",
+          "sentence": "Please don't {_}. I'll help you.",
+          "options": [
+            "cry",
+            "cook",
+            "each",
+            "decide"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "cry-e9",
+          "type": "swipe",
+          "sentence": "The movie was so sad, I {cried}.",
+          "correct": true,
+          "explain": "Correct. When you're sad, you can cry."
+        },
+        {
+          "id": "cry-e10",
+          "type": "swipe",
+          "sentence": "I {cried} the plates after dinner.",
+          "correct": false,
+          "explain": "You wash plates. Cry means have water come from your eyes."
+        },
+        {
+          "id": "cry-e11",
+          "type": "chat",
+          "who": "Rotem",
+          "them": "Why is your little sister sad?",
+          "me": "She's {_} because her toy broke.",
+          "answer": "crying"
+        },
+        {
+          "id": "cry-e12",
+          "type": "chat",
+          "who": "Yael",
+          "them": "Was the end of the book sad?",
+          "me": "Yes! I {_} a lot 😭",
+          "answer": "cried"
         }
       ]
     },
@@ -7723,6 +8101,60 @@
           ],
           "answer": 0,
           "explain": "A person who dances is a dancer."
+        },
+        {
+          "id": "dance-e7",
+          "type": "cloze",
+          "sentence": "Let's {_} to this song!",
+          "options": [
+            "dance",
+            "decide",
+            "cook",
+            "each"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "dance-e8",
+          "type": "cloze",
+          "sentence": "She {_} in a show every summer.",
+          "options": [
+            "dances",
+            "decides",
+            "cries",
+            "fails"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "dance-e9",
+          "type": "swipe",
+          "sentence": "We {danced} at my cousin's party.",
+          "correct": true,
+          "explain": "Correct. Dance = move to music."
+        },
+        {
+          "id": "dance-e10",
+          "type": "swipe",
+          "sentence": "I {danced} my homework at home.",
+          "correct": false,
+          "explain": "You do homework. Dance means move to music."
+        },
+        {
+          "id": "dance-e11",
+          "type": "chat",
+          "who": "Shiri",
+          "them": "What do you do in your free time?",
+          "me": "I {_}! I love music 💃",
+          "answer": "dance"
+        },
+        {
+          "id": "dance-e12",
+          "type": "chat",
+          "who": "Amos",
+          "them": "Why are your feet so tired?",
+          "me": "We {_} all night at the party!",
+          "answer": "danced"
         }
       ]
     },
@@ -7821,6 +8253,63 @@
           ],
           "answer": 0,
           "explain": "We say 'make a decision', not 'do a decision'."
+        },
+        {
+          "id": "decide-e8",
+          "type": "cloze",
+          "sentence": "I can't {_}: pizza or pasta?",
+          "options": [
+            "decide",
+            "dance",
+            "cry",
+            "cook"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "decide-e9",
+          "type": "cloze",
+          "sentence": "We {_} to go to the beach.",
+          "options": [
+            "decided",
+            "danced",
+            "cried",
+            "cooked"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "decide-e10",
+          "type": "swipe",
+          "sentence": "She {decided} to learn the guitar.",
+          "correct": true,
+          "explain": "Correct. Decide = choose what to do."
+        },
+        {
+          "id": "decide-e11",
+          "type": "swipe",
+          "sentence": "I {decided} a big sandwich for lunch.",
+          "correct": false,
+          "explain": "Decide means choose. You eat or make a sandwich."
+        },
+        {
+          "id": "decide-e12",
+          "type": "chat",
+          "who": "Moran",
+          "them": "Which movie do you want to see?",
+          "me": "You {_}. I don't care 😊",
+          "answer": "decide",
+          "alsoFits": [
+            "choose"
+          ]
+        },
+        {
+          "id": "decide-e13",
+          "type": "chat",
+          "who": "Yossi",
+          "them": "Are you going to the party?",
+          "me": "I don't know. I didn't {_} yet.",
+          "answer": "decide"
         }
       ]
     },
@@ -7907,6 +8396,60 @@
           ],
           "answer": 0,
           "explain": "We usually say 'different from'."
+        },
+        {
+          "id": "different-e7",
+          "type": "cloze",
+          "sentence": "My new school is very {_} from my old school.",
+          "options": [
+            "different",
+            "early",
+            "each",
+            "easy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "different-e8",
+          "type": "cloze",
+          "sentence": "Every day is {_}. That's why I like my job.",
+          "options": [
+            "different",
+            "each",
+            "early",
+            "even"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "different-e9",
+          "type": "swipe",
+          "sentence": "Twins can look the same but be very {different}.",
+          "correct": true,
+          "explain": "Correct. Different = not the same."
+        },
+        {
+          "id": "different-e10",
+          "type": "swipe",
+          "sentence": "We have the same shoes. They're {different}!",
+          "correct": false,
+          "explain": "If the shoes are the same, they aren't different."
+        },
+        {
+          "id": "different-e11",
+          "type": "chat",
+          "who": "Liora",
+          "them": "Do you and your sister like the same things?",
+          "me": "No! We're very {_}.",
+          "answer": "different"
+        },
+        {
+          "id": "different-e12",
+          "type": "chat",
+          "who": "Boaz",
+          "them": "Is this the same game as last year?",
+          "me": "No, it's {_}. It's new!",
+          "answer": "different"
         }
       ]
     },
@@ -7993,6 +8536,60 @@
           ],
           "answer": 0,
           "explain": "Disappointed = sad, because you wanted something better."
+        },
+        {
+          "id": "disappointed-e7",
+          "type": "cloze",
+          "sentence": "I didn't get a gift. I was {_}.",
+          "options": [
+            "disappointed",
+            "early",
+            "easy",
+            "each"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "disappointed-e8",
+          "type": "cloze",
+          "sentence": "The team lost, and the fans were {_}.",
+          "options": [
+            "disappointed",
+            "each",
+            "even",
+            "early"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "disappointed-e9",
+          "type": "swipe",
+          "sentence": "I was {disappointed}: no snow this year.",
+          "correct": true,
+          "explain": "Correct. Disappointed = sad because something you wanted didn't happen."
+        },
+        {
+          "id": "disappointed-e10",
+          "type": "swipe",
+          "sentence": "I got 100! I'm so {disappointed}! 🎉",
+          "correct": false,
+          "explain": "Getting 100 makes you happy, not disappointed."
+        },
+        {
+          "id": "disappointed-e11",
+          "type": "chat",
+          "who": "Tamar",
+          "them": "How was the concert?",
+          "me": "Not good. I was {_} 😕",
+          "answer": "disappointed"
+        },
+        {
+          "id": "disappointed-e12",
+          "type": "chat",
+          "who": "Ran",
+          "them": "Did you get the job at the shop?",
+          "me": "No. I feel really {_} 😞",
+          "answer": "disappointed"
         }
       ]
     },
@@ -8095,6 +8692,60 @@
             }
           ],
           "explain": "We do yoga, do homework, do sport. But we make a cake."
+        },
+        {
+          "id": "do-e7",
+          "type": "cloze",
+          "sentence": "What do you {_} after school?",
+          "options": [
+            "do",
+            "each",
+            "early",
+            "even"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "do-e8",
+          "type": "cloze",
+          "sentence": "I {_} my homework at 5 every day.",
+          "options": [
+            "do",
+            "eat",
+            "cry",
+            "dance"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "do-e9",
+          "type": "swipe",
+          "sentence": "She {does} yoga every morning.",
+          "correct": true,
+          "explain": "Correct. We do yoga, homework and sport."
+        },
+        {
+          "id": "do-e10",
+          "type": "swipe",
+          "sentence": "I {did} a cake for Mom's birthday.",
+          "correct": false,
+          "explain": "We make a cake. We do homework or sport."
+        },
+        {
+          "id": "do-e11",
+          "type": "chat",
+          "who": "Eli",
+          "them": "Why are you still at school?",
+          "me": "I need to {_} my math homework 😩",
+          "answer": "do"
+        },
+        {
+          "id": "do-e12",
+          "type": "chat",
+          "who": "Hadas",
+          "them": "What are you doing this weekend?",
+          "me": "Nothing! I'm not {_} anything 😴",
+          "answer": "doing"
         }
       ]
     },
@@ -8178,6 +8829,60 @@
           ],
           "answer": 0,
           "explain": "The person who drives is the driver."
+        },
+        {
+          "id": "driver-e7",
+          "type": "cloze",
+          "sentence": "The bus {_} said good morning to everyone.",
+          "options": [
+            "driver",
+            "corner",
+            "evening",
+            "fair"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "driver-e8",
+          "type": "cloze",
+          "sentence": "My uncle is a taxi {_}.",
+          "options": [
+            "driver",
+            "coach",
+            "champion",
+            "athlete"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "driver-e9",
+          "type": "swipe",
+          "sentence": "The {driver} stopped the car at the red light.",
+          "correct": true,
+          "explain": "Correct. A driver drives a car or a bus."
+        },
+        {
+          "id": "driver-e10",
+          "type": "swipe",
+          "sentence": "I read a {driver} before bed.",
+          "correct": false,
+          "explain": "A driver is a person who drives. You read a book."
+        },
+        {
+          "id": "driver-e11",
+          "type": "chat",
+          "who": "Liat",
+          "them": "How did you get to Haifa?",
+          "me": "By taxi. The {_} was really nice.",
+          "answer": "driver"
+        },
+        {
+          "id": "driver-e12",
+          "type": "chat",
+          "who": "Gadi",
+          "them": "Who drives you to school?",
+          "me": "My mom. She's a good {_} 🚗",
+          "answer": "driver"
         }
       ]
     },
@@ -8263,6 +8968,60 @@
           ],
           "answer": 0,
           "explain": "'Each other' means one helps the other, and the other helps back."
+        },
+        {
+          "id": "each-e7",
+          "type": "cloze",
+          "sentence": "{_} student has a book.",
+          "options": [
+            "Each",
+            "Even",
+            "Early",
+            "Easy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "each-e8",
+          "type": "cloze",
+          "sentence": "The apples are 2 shekels {_}.",
+          "options": [
+            "each",
+            "even",
+            "early",
+            "easy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "each-e9",
+          "type": "swipe",
+          "sentence": "{Each} child got a balloon.",
+          "correct": true,
+          "explain": "Correct. Each = every one."
+        },
+        {
+          "id": "each-e10",
+          "type": "swipe",
+          "sentence": "My cat is {each} small and cute.",
+          "correct": false,
+          "explain": "Each means every one. You can say 'very small'."
+        },
+        {
+          "id": "each-e11",
+          "type": "chat",
+          "who": "Rina",
+          "them": "How many cookies can we have?",
+          "me": "Two for {_} kid 🍪",
+          "answer": "each"
+        },
+        {
+          "id": "each-e12",
+          "type": "chat",
+          "who": "Itzik",
+          "them": "Did you talk to all the students?",
+          "me": "Yes, I talked to {_} one.",
+          "answer": "each"
         }
       ]
     },
@@ -8346,6 +9105,60 @@
           ],
           "answer": 0,
           "explain": "early → earlier → earliest. 'Earlier' = more early."
+        },
+        {
+          "id": "early-e7",
+          "type": "cloze",
+          "sentence": "I get up {_} on school days.",
+          "options": [
+            "early",
+            "easy",
+            "each",
+            "even"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "early-e8",
+          "type": "cloze",
+          "sentence": "The bus came {_}, so we missed it!",
+          "options": [
+            "early",
+            "easy",
+            "each",
+            "even"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "early-e9",
+          "type": "swipe",
+          "sentence": "Come {early} so we can get good seats.",
+          "correct": true,
+          "explain": "Correct. Early = before the normal time."
+        },
+        {
+          "id": "early-e10",
+          "type": "swipe",
+          "sentence": "I came {early}. Sorry, the movie started an hour ago!",
+          "correct": false,
+          "explain": "If the movie started without you, you were late, not early."
+        },
+        {
+          "id": "early-e11",
+          "type": "chat",
+          "who": "Ayelet",
+          "them": "Why are you so tired?",
+          "me": "I got up very {_}, at 5! 😴",
+          "answer": "early"
+        },
+        {
+          "id": "early-e12",
+          "type": "chat",
+          "who": "Omer",
+          "them": "Is the shop open?",
+          "me": "No, we're too {_}. It opens at 9.",
+          "answer": "early"
         }
       ]
     },
@@ -8446,6 +9259,60 @@
           ],
           "answer": 0,
           "explain": "'Take it easy' means relax, don't worry."
+        },
+        {
+          "id": "easy-e8",
+          "type": "cloze",
+          "sentence": "The test was {_}. I knew every answer.",
+          "options": [
+            "easy",
+            "early",
+            "each",
+            "even"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "easy-e9",
+          "type": "cloze",
+          "sentence": "This game is {_}. Even my little brother can play.",
+          "options": [
+            "easy",
+            "each",
+            "early",
+            "expensive"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "easy-e10",
+          "type": "swipe",
+          "sentence": "English is {easy} for me. I love it!",
+          "correct": true,
+          "explain": "Correct. Easy = not difficult."
+        },
+        {
+          "id": "easy-e11",
+          "type": "swipe",
+          "sentence": "This homework is so {easy}. I can't do it!",
+          "correct": false,
+          "explain": "If you can't do it, it's difficult, not easy."
+        },
+        {
+          "id": "easy-e12",
+          "type": "chat",
+          "who": "Yuval",
+          "them": "Can you help me with math?",
+          "me": "Sure! It's {_} 😊",
+          "answer": "easy"
+        },
+        {
+          "id": "easy-e13",
+          "type": "chat",
+          "who": "Dana",
+          "them": "How was the English test?",
+          "me": "Very {_}! I finished first.",
+          "answer": "easy"
         }
       ]
     },
@@ -8540,6 +9407,60 @@
           ],
           "answer": 0,
           "explain": "'Eat out' means eat at a restaurant."
+        },
+        {
+          "id": "eat-e7",
+          "type": "cloze",
+          "sentence": "I {_} two eggs every morning.",
+          "options": [
+            "eat",
+            "each",
+            "even",
+            "early"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "eat-e8",
+          "type": "cloze",
+          "sentence": "We {_} pizza last Friday night.",
+          "options": [
+            "ate",
+            "each",
+            "early",
+            "even"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "eat-e9",
+          "type": "swipe",
+          "sentence": "My dog {eats} two times a day.",
+          "correct": true,
+          "explain": "Correct. Eat = put food in your mouth."
+        },
+        {
+          "id": "eat-e10",
+          "type": "swipe",
+          "sentence": "I {ate} a song at the party.",
+          "correct": false,
+          "explain": "You sing a song. Eat is for food."
+        },
+        {
+          "id": "eat-e11",
+          "type": "chat",
+          "who": "Neta",
+          "them": "Are you hungry? 🍔",
+          "me": "No, I {_} a big lunch.",
+          "answer": "ate"
+        },
+        {
+          "id": "eat-e12",
+          "type": "chat",
+          "who": "Aviv",
+          "them": "What do you want for dinner?",
+          "me": "Let's {_} pasta!",
+          "answer": "eat"
         }
       ]
     },
@@ -8623,6 +9544,60 @@
           ],
           "answer": 0,
           "explain": "'Enjoy yourself' means have a good time."
+        },
+        {
+          "id": "enjoy-e7",
+          "type": "cloze",
+          "sentence": "Did you {_} the movie?",
+          "options": [
+            "enjoy",
+            "even",
+            "each",
+            "eat"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "enjoy-e8",
+          "type": "cloze",
+          "sentence": "I really {_} swimming in the sea.",
+          "options": [
+            "enjoy",
+            "each",
+            "early",
+            "even"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "enjoy-e9",
+          "type": "swipe",
+          "sentence": "We {enjoyed} the trip to the zoo.",
+          "correct": true,
+          "explain": "Correct. Enjoy = have fun with something."
+        },
+        {
+          "id": "enjoy-e10",
+          "type": "swipe",
+          "sentence": "I {enjoy} my teeth every night.",
+          "correct": false,
+          "explain": "You brush your teeth. Enjoy means like something a lot."
+        },
+        {
+          "id": "enjoy-e11",
+          "type": "chat",
+          "who": "Yarden",
+          "them": "How was the beach?",
+          "me": "Great! We {_} it a lot ☀️",
+          "answer": "enjoyed"
+        },
+        {
+          "id": "enjoy-e12",
+          "type": "chat",
+          "who": "Hili",
+          "them": "Do you like reading?",
+          "me": "Yes, I {_} books about animals 📚",
+          "answer": "enjoy"
         }
       ]
     },
@@ -8710,6 +9685,60 @@
           ],
           "answer": 0,
           "explain": "'Didn't even' shows surprise that the smallest thing didn't happen."
+        },
+        {
+          "id": "even-e7",
+          "type": "cloze",
+          "sentence": "Everyone came to the party, {_} Grandma!",
+          "options": [
+            "even",
+            "each",
+            "early",
+            "easy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "even-e8",
+          "type": "cloze",
+          "sentence": "It's so hot. {_} the sea is warm!",
+          "options": [
+            "Even",
+            "Each",
+            "Early",
+            "Easy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "even-e9",
+          "type": "swipe",
+          "sentence": "He's so smart. He {even} knows Chinese!",
+          "correct": true,
+          "explain": "Correct. Even shows something is a surprise."
+        },
+        {
+          "id": "even-e10",
+          "type": "swipe",
+          "sentence": "I have {even} sisters at home.",
+          "correct": false,
+          "explain": "Even is for a surprise: 'even my dad'. You can say 'two sisters'."
+        },
+        {
+          "id": "even-e11",
+          "type": "chat",
+          "who": "Moshe",
+          "them": "Is the new teacher nice?",
+          "me": "Very! She's {_} nicer than the old one.",
+          "answer": "even"
+        },
+        {
+          "id": "even-e12",
+          "type": "chat",
+          "who": "Inbal",
+          "them": "Did everyone like the pizza?",
+          "me": "Yes! {_} my little brother ate it!",
+          "answer": "Even"
         }
       ]
     },
@@ -8796,6 +9825,60 @@
           ],
           "answer": 0,
           "explain": "We say 'Good evening' to say hello at the end of the day."
+        },
+        {
+          "id": "evening-e7",
+          "type": "cloze",
+          "sentence": "We watch TV together in the {_}.",
+          "options": [
+            "evening",
+            "early",
+            "even",
+            "each"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "evening-e8",
+          "type": "cloze",
+          "sentence": "The party starts at 7 in the {_}.",
+          "options": [
+            "evening",
+            "exercise",
+            "even",
+            "each"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "evening-e9",
+          "type": "swipe",
+          "sentence": "In the {evening}, the sun goes down.",
+          "correct": true,
+          "explain": "Correct. The evening is the end of the day."
+        },
+        {
+          "id": "evening-e10",
+          "type": "swipe",
+          "sentence": "I have {evening} for breakfast.",
+          "correct": false,
+          "explain": "Evening is a time of day. You eat breakfast in the morning."
+        },
+        {
+          "id": "evening-e11",
+          "type": "chat",
+          "who": "Avishag",
+          "them": "When is the concert?",
+          "me": "Tomorrow {_}, at 8 🎶",
+          "answer": "evening"
+        },
+        {
+          "id": "evening-e12",
+          "type": "chat",
+          "who": "Ziv",
+          "them": "Do you walk your dog in the morning?",
+          "me": "No, in the {_}, after dinner.",
+          "answer": "evening"
         }
       ]
     },
@@ -8892,6 +9975,60 @@
             }
           ],
           "explain": "People feel excited. Things that make you feel that way are exciting: 'The movie was so exciting!'"
+        },
+        {
+          "id": "excited-e7",
+          "type": "cloze",
+          "sentence": "The kids are {_} about the school trip!",
+          "options": [
+            "excited",
+            "expensive",
+            "early",
+            "easy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "excited-e8",
+          "type": "cloze",
+          "sentence": "I'm so {_}! My birthday is tomorrow!",
+          "options": [
+            "excited",
+            "expensive",
+            "each",
+            "even"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "excited-e9",
+          "type": "swipe",
+          "sentence": "We were {excited} to see the snow.",
+          "correct": true,
+          "explain": "Correct. Excited = very happy about something soon."
+        },
+        {
+          "id": "excited-e10",
+          "type": "swipe",
+          "sentence": "I'm {excited}. I have a very boring day.",
+          "correct": false,
+          "explain": "A boring day doesn't make you excited."
+        },
+        {
+          "id": "excited-e11",
+          "type": "chat",
+          "who": "Shir",
+          "them": "We're going to Eilat on Sunday! 🏖️",
+          "me": "Yay! I'm so {_}!",
+          "answer": "excited"
+        },
+        {
+          "id": "excited-e12",
+          "type": "chat",
+          "who": "Tomer",
+          "them": "Are you ready for the concert?",
+          "me": "Yes! I'm very {_} 🎤",
+          "answer": "excited"
         }
       ]
     },
@@ -8981,6 +10118,60 @@
           ],
           "answer": 0,
           "explain": "Exercise is also a thing: sport you do. 'Great exercise', no -s."
+        },
+        {
+          "id": "exercise-e7",
+          "type": "cloze",
+          "sentence": "I {_} every morning before school.",
+          "options": [
+            "exercise",
+            "expensive",
+            "excited",
+            "even"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "exercise-e8",
+          "type": "cloze",
+          "sentence": "{_} is good for your heart.",
+          "options": [
+            "Exercise",
+            "Evening",
+            "Easy",
+            "Each"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "exercise-e9",
+          "type": "swipe",
+          "sentence": "My grandpa {exercises} in the park every day.",
+          "correct": true,
+          "explain": "Correct. Exercise = do sport to be healthy."
+        },
+        {
+          "id": "exercise-e10",
+          "type": "swipe",
+          "sentence": "I {exercise} a letter to my friend.",
+          "correct": false,
+          "explain": "You write a letter. Exercise means do sport."
+        },
+        {
+          "id": "exercise-e11",
+          "type": "chat",
+          "who": "Yuli",
+          "them": "How are you so strong? 💪",
+          "me": "I {_} every day!",
+          "answer": "exercise"
+        },
+        {
+          "id": "exercise-e12",
+          "type": "chat",
+          "who": "Nadav",
+          "them": "Why are you wearing sports clothes?",
+          "me": "I'm going to {_} at the gym.",
+          "answer": "exercise"
         }
       ]
     },
@@ -9067,6 +10258,60 @@
           ],
           "answer": 0,
           "explain": "'The most expensive' = costing more than all the others."
+        },
+        {
+          "id": "expensive-e7",
+          "type": "cloze",
+          "sentence": "That phone is very {_}: 3,000 shekels!",
+          "options": [
+            "expensive",
+            "excited",
+            "early",
+            "easy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "expensive-e8",
+          "type": "cloze",
+          "sentence": "The restaurant is too {_}. Let's eat at home.",
+          "options": [
+            "expensive",
+            "excited",
+            "each",
+            "even"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "expensive-e9",
+          "type": "swipe",
+          "sentence": "Gold is very {expensive}.",
+          "correct": true,
+          "explain": "Correct. Expensive = costs a lot of money."
+        },
+        {
+          "id": "expensive-e10",
+          "type": "swipe",
+          "sentence": "This pen is so {expensive}: only 1 shekel!",
+          "correct": false,
+          "explain": "One shekel is not much money. The pen is cheap."
+        },
+        {
+          "id": "expensive-e11",
+          "type": "chat",
+          "who": "Eyal",
+          "them": "Do you want to buy those shoes?",
+          "me": "No, they're too {_} 💸",
+          "answer": "expensive"
+        },
+        {
+          "id": "expensive-e12",
+          "type": "chat",
+          "who": "Tali",
+          "them": "Why don't you have a new phone?",
+          "me": "New phones are very {_}!",
+          "answer": "expensive"
         }
       ]
     },
@@ -9152,6 +10397,60 @@
           ],
           "answer": 0,
           "explain": "Failing is part of learning: you try, fail, and try again."
+        },
+        {
+          "id": "fail-e7",
+          "type": "cloze",
+          "sentence": "If you don't study, you can {_} the test.",
+          "options": [
+            "fail",
+            "feel",
+            "fall",
+            "eat"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fail-e8",
+          "type": "cloze",
+          "sentence": "He {_} his driving test two times.",
+          "options": [
+            "failed",
+            "felt",
+            "fell",
+            "ate"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fail-e9",
+          "type": "swipe",
+          "sentence": "I didn't study, so I {failed} the test.",
+          "correct": true,
+          "explain": "Correct. Fail = not pass."
+        },
+        {
+          "id": "fail-e10",
+          "type": "swipe",
+          "sentence": "I {failed} the test with 100!",
+          "correct": false,
+          "explain": "100 is a great grade. You passed the test."
+        },
+        {
+          "id": "fail-e11",
+          "type": "chat",
+          "who": "Moran",
+          "them": "How was your driving test?",
+          "me": "Bad. I {_} 😞",
+          "answer": "failed"
+        },
+        {
+          "id": "fail-e12",
+          "type": "chat",
+          "who": "Ilai",
+          "them": "Are you worried about the test?",
+          "me": "A little. I don't want to {_}.",
+          "answer": "fail"
         }
       ]
     },
