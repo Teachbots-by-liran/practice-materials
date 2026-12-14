@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { dayKey } from "@/lib/vocab/dates";
 import { GuessMonitor } from "@/lib/vocab/guessing";
+import { emptyStats, type LessonStats } from "@/lib/vocab/lesson";
 import { markActive } from "@/lib/vocab/progress";
 import {
   applyAnswer,
@@ -41,6 +42,10 @@ interface Props {
   onProgress: (p: StudentProgress) => void;
   onExit: () => void;
   onFinish: (s: SessionSummary) => void;
+  /** The scheduler's date. In lessons it's the lesson day, so spacing counts in lessons. */
+  day?: string;
+  /** In a lesson: which round this is. The "goal" round is the lesson goal. */
+  lesson?: { id: string; round: "goal" | "more" | "game" };
 }
 
 type Feedback =
@@ -65,12 +70,14 @@ function hebrewGuess(entry: WordEntry, words: WordEntry[]): string[] {
   return [entry.he, ...picked];
 }
 
-export function Session({ list: listProp, sourceOf, progress, plan, onProgress, onExit, onFinish }: Props) {
+export function Session({ list: listProp, sourceOf, progress, plan, onProgress, onExit, onFinish, day: dayProp, lesson }: Props) {
   // The session keeps the questions it started with. Reporting a question hides it from
   // future sessions, but items already planned for this one must still find it.
   const [list] = useState(listProp);
   const src = (word: string) => sourceOf.get(word) ?? list.id;
   const today = useMemo(() => dayKey(), []);
+  /** Word scheduling uses the lesson day; answers and active days keep the real date. */
+  const day = dayProp ?? today;
   const entries = useMemo(() => new Map(list.words.map((w) => [w.word, w])), [list]);
   const questions = useMemo(() => {
     const m = new Map<string, { entry: WordEntry; q: Question }>();
@@ -119,8 +126,16 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
     onProgress(p);
   };
 
+  /** Updates this student's lesson stats (for the teacher's live dashboard). */
+  const withLesson = (p: StudentProgress, change: (s: LessonStats) => Partial<LessonStats>): StudentProgress => {
+    if (!lesson) return p;
+    const now = new Date().toISOString();
+    const cur = p.lesson?.id === lesson.id ? p.lesson : emptyStats(lesson.id, now);
+    return { ...p, lesson: { ...cur, ...change(cur), lastAt: now } };
+  };
+
   const finish = () => {
-    const p = markActive(progressRef.current, today);
+    const p = withLesson(markActive(progressRef.current, today), () => (lesson?.round === "goal" ? { goalReached: true, done: items.length, goalTotal: items.length } : {}));
     update(p);
     const s = stats.current;
     onFinish({
@@ -141,6 +156,9 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
   const advance = () => {
     setFeedback(null);
     setLockMs(monitor.current.currentLockMs);
+    if (lesson?.round === "goal" && idx + 1 < items.length) {
+      update(withLesson(progressRef.current, () => ({ done: idx + 1, goalTotal: items.length })));
+    }
     if (idx + 1 >= items.length) finish();
     else setIdx(idx + 1);
   };
@@ -156,11 +174,11 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
     const ok = r.correct && !verdict.tooFast;
 
     const p = progressRef.current;
-    const s = p.words[word] ?? newWordState(word, src(word), today);
+    const s = p.words[word] ?? newWordState(word, src(word), day);
     const next = applyAnswer(
       s,
       { questionId: qid, correct: r.correct, hinted: r.hinted, tooFast: verdict.tooFast, production: r.production, weight: FORMAT_WEIGHT[r.format] },
-      today,
+      day,
     );
 
     const st = stats.current;
@@ -190,15 +208,25 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
     setCombo(comboRef.current);
     if (verdict.message) showToast(verdict.message, true);
 
-    update({
-      ...p,
-      xp: p.xp + gain,
-      words: { ...p.words, [word]: next },
-      answers: [
-        ...p.answers,
-        { date: today, word, questionId: qid, correct: r.correct, hinted: r.hinted, tooFast: verdict.tooFast, ms: Math.round(r.ms) },
-      ],
-    });
+    update(
+      withLesson(
+        {
+          ...p,
+          xp: p.xp + gain,
+          words: { ...p.words, [word]: next },
+          answers: [
+            ...p.answers,
+            { date: today, word, questionId: qid, correct: r.correct, hinted: r.hinted, tooFast: verdict.tooFast, ms: Math.round(r.ms) },
+          ],
+        },
+        (l) => ({
+          answers: l.answers + 1,
+          correct: l.correct + (ok ? 1 : 0),
+          hints: l.hints + (r.hinted ? 1 : 0),
+          tooFast: l.tooFast + (verdict.tooFast ? 1 : 0),
+        }),
+      ),
+    );
     return { ok, tooFast: verdict.tooFast };
   };
 
@@ -286,7 +314,8 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
         dock={dock}
         onDone={() => {
           const p = progressRef.current;
-          if (!p.words[item.word]) update({ ...p, words: { ...p.words, [item.word]: newWordState(item.word, src(item.word), today) } });
+          const withWord = p.words[item.word] ? p : { ...p, words: { ...p.words, [item.word]: newWordState(item.word, src(item.word), day) } };
+          update(withLesson(withWord, (l) => ({ newWords: l.newWords.includes(item.word) ? l.newWords : [...l.newWords, item.word] })));
           advance();
         }}
       />
@@ -306,7 +335,7 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
             {...common}
             q={q}
             mode={item.mode ?? "tiles"}
-            showCue={!s || (s.introduced === today && !s.known)}
+            showCue={!s || (s.introduced === day && !s.known)}
             realWords={realWords}
           />
         );

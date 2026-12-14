@@ -8,8 +8,13 @@ import {
   createClass,
   exportSentences,
   flaggedQuestions,
+  endLesson,
   getMe,
   joinClass,
+  lessonForStudent,
+  liveLesson,
+  setLessonGoal,
+  startLesson,
   JoinError,
   saveAssignment,
   saveStudentProgress,
@@ -18,6 +23,35 @@ import {
 import { memoryStore } from "./store";
 
 const TODAY = "2026-10-20";
+
+describe("lessons", () => {
+  it("starts a lesson, gives students their goal and live status, and ends it", async () => {
+    const store = memoryStore();
+    const c = await createClass(store, "11-3");
+    const noa = await joinClass(store, { code: c.joinCode, nickname: "Noa", pin: "1234" });
+    expect((await lessonForStudent(store, noa.student.id, c.id))?.lesson).toBeNull();
+
+    await startLesson(store, c.id, 5, new Date("2026-12-14T08:00:00Z"));
+    const info = (await lessonForStudent(store, noa.student.id, c.id))!.lesson!;
+    expect(info.goalNew).toBe(5);
+    expect(info.day).toBe("2026-12-14");
+    await setLessonGoal(store, c.id, noa.student.id, 3);
+    expect((await lessonForStudent(store, noa.student.id, c.id))!.lesson!.goalNew).toBe(3);
+    expect((await getMe(store, noa.student.id, c.id, TODAY))?.config.lesson?.id).toBe(info.id);
+
+    const p = { ...emptyProgress("Noa", "band3-starter"), lesson: { id: info.id, goalTotal: 10, done: 4, goalReached: false, answers: 6, correct: 5, hints: 0, tooFast: 0, newWords: ["afraid"], lastAt: "2026-12-14T08:05:00Z" } };
+    await saveStudentProgress(store, noa.student.id, c.id, p);
+    const live = (await liveLesson(store, c.id, new Date("2026-12-14T08:06:00Z")))!;
+    expect(live.students[0]).toMatchObject({ nickname: "Noa", status: "working", goalOverride: 3 });
+    expect(live.students[0].stats?.done).toBe(4);
+
+    await endLesson(store, c.id, new Date("2026-12-14T08:40:00Z"));
+    expect((await lessonForStudent(store, noa.student.id, c.id))?.lesson).toBeNull();
+    // The next lesson continues the lesson count.
+    await startLesson(store, c.id, null, new Date("2026-12-17T08:00:00Z"));
+    expect((await lessonForStudent(store, noa.student.id, c.id))!.lesson!.day).toBe("2026-12-15");
+  });
+});
 
 describe("joining a class", () => {
   it("creates a student the first time and signs them back in with the same PIN", async () => {

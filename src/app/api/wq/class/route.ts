@@ -9,5 +9,5 @@ export async function GET(req: NextRequest) {
   const code = normalizeCode(req.nextUrl.searchParams.get("code") ?? "");
   const c = (await store.list<ClassRoom>("classes")).find((x) => x.joinCode === code && !x.archived);
   if (!c) return NextResponse.json({ error: "No class has that code." }, { status: 404 });
-  return NextResponse.json({ code: c.joinCode, name: c.name });
+  return NextResponse.json({ code: c.joinCode, name: c.name, beginner: !!c.beginner });
 }

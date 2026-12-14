@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { joinClass, type CloudSession } from "./cloud";
+import { useHebrewUI, useT } from "./lang";
 
 export function Welcome({
   canJoin,
@@ -84,7 +85,7 @@ export function JoinForm({
   onCancel,
 }: {
   /** Opened from a class link: the code is filled in and hidden. */
-  invite?: { code: string; name: string } | null;
+  invite?: { code: string; name: string; beginner?: boolean } | null;
   /** Someone else's class is signed in on this phone. */
   signedInAs?: CloudSession | null;
   onJoined: (s: CloudSession) => void;
@@ -96,6 +97,17 @@ export function JoinForm({
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const ready = code.replace(/[^a-z0-9]/gi, "").length >= 7 && nickname.trim() && /^\d{4}$/.test(pin);
+  const t = useT();
+  const hebrew = useHebrewUI();
+  /** Beginner classes see sign-in problems in Hebrew. */
+  const errorText = (r: { error: string; code?: string }) => {
+    if (!hebrew) return r.error;
+    if (r.code === "wrong-pin") return "השם הזה כבר קיים בכיתה. אם זה אתם, הקוד (PIN) לא נכון. אם לא, בחרו שם אחר.";
+    if (r.code === "locked") return "יותר מדי ניסיונות. חכו 10 דקות, או בקשו מהמורה לאפס את הקוד.";
+    if (r.code === "no-class") return "אין כיתה עם הקוד הזה. בדקו עם המורה.";
+    if (r.code === "offline") return "אין חיבור לאינטרנט. בדקו את החיבור ונסו שוב.";
+    return "משהו השתבש. נסו שוב.";
+  };
 
   const submit = async () => {
     if (!ready || busy) return;
@@ -104,7 +116,7 @@ export function JoinForm({
     const r = await joinClass(code, nickname, pin);
     setBusy(false);
     if (r.ok) onJoined(r.session);
-    else setError(r.error);
+    else setError(errorText(r));
   };
 
   return (
@@ -115,7 +127,7 @@ export function JoinForm({
             <div className="wq-logo">
               Word<span>Quest</span>
             </div>
-            <div className="wq-eyebrow">Join your class</div>
+            <div className="wq-eyebrow">{t("Join your class", "כניסה לכיתה")}</div>
             <h1 className="wq-prompt">{invite.name}</h1>
             {signedInAs && (
               <div className="wq-note-box">
@@ -145,7 +157,7 @@ export function JoinForm({
           </>
         )}
         <label className="wq-label" htmlFor="wq-nick">
-          Your name in this class
+          {t("Your name in this class", "השם שלכם בכיתה")}
         </label>
         <input
           id="wq-nick"
@@ -157,7 +169,7 @@ export function JoinForm({
           maxLength={24}
         />
         <label className="wq-label" htmlFor="wq-pin">
-          4-digit PIN
+          {t("4-digit PIN", "קוד (PIN) של 4 ספרות")}
         </label>
         <input
           id="wq-pin"
@@ -171,7 +183,10 @@ export function JoinForm({
           onKeyDown={(e) => e.key === "Enter" && submit()}
         />
         <p className="wq-cue">
-          New here? Pick any 4 digits and remember them. Next time, use the same name and PIN to get your progress back on any phone.
+          {t(
+            "New here? Pick any 4 digits and remember them. Next time, use the same name and PIN to get your progress back on any phone.",
+            "חדשים כאן? בחרו 4 ספרות וזכרו אותן. בפעם הבאה, השתמשו באותו שם ובאותו קוד כדי להמשיך מאיפה שעצרתם.",
+          )}
         </p>
         {error && (
           <div className="wq-note-box" role="alert" style={{ background: "var(--bad-soft)", color: "var(--bad)" }}>
@@ -181,10 +196,10 @@ export function JoinForm({
       </main>
       <footer className="wq-dock">
         <button className="wq-btn wq-btn-primary" disabled={!ready || busy} onClick={submit}>
-          {busy ? "Joining…" : "Join"}
+          {busy ? t("Joining…", "נכנסים…") : t("Join", "כניסה")}
         </button>
         <button className="wq-btn wq-btn-link" onClick={onCancel}>
-          {invite ? "Not now" : "Back"}
+          {invite ? t("Not now", "לא עכשיו") : t("Back", "חזרה")}
         </button>
       </footer>
     </div>

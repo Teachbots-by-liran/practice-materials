@@ -1,3 +1,5 @@
+import type { LessonStats } from "./lesson";
+
 // ── Word list content (generated once, stored as JSON) ─────────────
 
 export type PartOfSpeech =
@@ -196,4 +198,6 @@ export interface StudentProgress {
   sentences: WrittenSentence[];
   flags: QuestionFlag[];
   settings: { sound: boolean };
+  /** This student's work in the current lesson (for the teacher's live dashboard). */
+  lesson?: LessonStats;
 }

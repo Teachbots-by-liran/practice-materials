@@ -15,6 +15,16 @@ import {
   type StudyConfig,
 } from "@/lib/vocab/classroom";
 import { DEFAULT_LIST_ID, getList, WORD_LISTS } from "@/lib/vocab/lists";
+import {
+  lessonInfo,
+  liveStatus,
+  nextLessonDay,
+  strugglingReasons,
+  type Lesson,
+  type LessonInfo,
+  type LessonStats,
+  type LiveStatus,
+} from "@/lib/vocab/lesson";
 import { mergeProgress } from "@/lib/vocab/merge";
 import { streak } from "@/lib/vocab/progress";
 import type { Pace, StudentProgress, WordState } from "@/lib/vocab/types";
@@ -447,3 +457,81 @@ export async function exportSentences(store: Store, classId: string, since?: str
 }
 
 export const AVAILABLE_LISTS = WORD_LISTS.map((l) => ({ id: l.id, title: l.title, words: l.words.length }));
+
+// ── Lessons ────────────────────────────────────────────────────────
+
+/** Starts a lesson for the class. Students can practise until the teacher ends it. */
+export async function startLesson(store: Store, classId: string, newWords: number | null, now = new Date()): Promise<void> {
+  const c = await store.get<ClassRoom>("classes", classId);
+  if (!c || c.lesson) return;
+  const today = now.toISOString().slice(0, 10);
+  const lesson: Lesson = {
+    id: newId(),
+    startedAt: now.toISOString(),
+    day: nextLessonDay(c.lastLesson, today, now),
+    newWords,
+    goals: {},
+  };
+  await store.put("classes", { ...c, lesson });
+}
+
+export async function endLesson(store: Store, classId: string, now = new Date()): Promise<void> {
+  const c = await store.get<ClassRoom>("classes", classId);
+  if (!c?.lesson) return;
+  const { id, day, startedAt } = c.lesson;
+  await store.put("classes", { ...c, lesson: null, lastLesson: { id, day, startedAt, endedAt: now.toISOString() } });
+}
+
+/** The number of new words in this lesson: for the whole class (sid null) or one student. null = automatic. */
+export async function setLessonGoal(store: Store, classId: string, sid: string | null, newWords: number | null): Promise<void> {
+  const c = await store.get<ClassRoom>("classes", classId);
+  if (!c?.lesson) return;
+  const goals = { ...c.lesson.goals };
+  if (sid) {
+    if (newWords === null) delete goals[sid];
+    else goals[sid] = newWords;
+  }
+  const lesson = sid ? { ...c.lesson, goals } : { ...c.lesson, newWords };
+  await store.put("classes", { ...c, lesson });
+}
+
+/** What a student's app polls during the lesson: is it still running? */
+export async function lessonForStudent(store: Store, sid: string, cid: string): Promise<{ lesson: LessonInfo | null } | null> {
+  const [student, c] = await Promise.all([store.get<Student>("students", sid), store.get<ClassRoom>("classes", cid)]);
+  if (!student || student.classId !== cid || !c) return null;
+  return { lesson: lessonInfo(c.lesson, sid) };
+}
+
+export interface LiveStudent {
+  id: string;
+  nickname: string;
+  status: LiveStatus;
+  stats: LessonStats | null;
+  /** The teacher's new-word count for this student, if set. */
+  goalOverride: number | null;
+  struggling: string[];
+}
+
+/** The teacher's live dashboard: every student's work in the running lesson. */
+export async function liveLesson(store: Store, classId: string, now = new Date()) {
+  const c = await store.get<ClassRoom>("classes", classId);
+  if (!c) return null;
+  const [students, rows] = await Promise.all([store.list<Student>("students", classId), store.list<ProgressRow>("progress", classId)]);
+  const byStudent = new Map(rows.map((r) => [r.id, r.data]));
+  const lesson = c.lesson ?? null;
+  const list: LiveStudent[] = students
+    .map((s) => {
+      const p = byStudent.get(s.id);
+      const stats = lesson && p?.lesson?.id === lesson.id ? p.lesson : null;
+      return {
+        id: s.id,
+        nickname: s.nickname,
+        status: liveStatus(stats, now),
+        stats,
+        goalOverride: lesson?.goals[s.id] ?? null,
+        struggling: strugglingReasons(stats),
+      };
+    })
+    .sort((a, b) => a.nickname.localeCompare(b.nickname));
+  return { className: c.name, lesson, students: list, now: now.toISOString() };
+}

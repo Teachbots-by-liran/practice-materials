@@ -1,5 +1,6 @@
 // Classes, students and assignments, and how they turn into what one student practises.
 
+import { lessonInfo, type Lesson, type LessonInfo, type PastLesson } from "./lesson";
 import type { FlagReason, Pace } from "./types";
 
 export interface ClassRoom {
@@ -13,6 +14,9 @@ export interface ClassRoom {
   focusUntil: string | null;
   /** Beginner mode: Hebrew instructions, simpler question types, no placement check. */
   beginner?: boolean;
+  /** The lesson running now, started by the teacher. Students can only practise during one. */
+  lesson?: Lesson | null;
+  lastLesson?: PastLesson | null;
 }
 
 export interface Group {
@@ -94,6 +98,8 @@ export interface StudyConfig {
   hidden: string[];
   /** Beginner mode (set per class by the teacher). */
   beginner?: boolean;
+  /** The running lesson, or null between lessons. Missing = not a class (practising alone). */
+  lesson?: LessonInfo | null;
 }
 
 /** Share of the main list mastered before a challenge list unlocks. */
@@ -154,6 +160,7 @@ export function resolveConfig(args: {
     focus: focusOn ? classRoom.focusWords : [],
     hidden: [...hidden],
     beginner: !!classRoom.beginner,
+    lesson: lessonInfo(classRoom.lesson, student.id),
   };
 }
 

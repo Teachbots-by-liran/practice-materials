@@ -8,6 +8,9 @@ import {
   createClass,
   createGroup,
   deleteGroup,
+  endLesson,
+  setLessonGoal,
+  startLesson,
   removeStudent,
   resolveFlags,
   saveAssignment,
@@ -42,6 +45,34 @@ export async function archiveClassAction(f: FormData) {
   const c = await store.get<ClassRoom>("classes", str(f, "classId"));
   if (c) await store.put("classes", { ...c, archived: !c.archived });
   revalidatePath("/teacher");
+}
+
+const newWordsValue = (f: FormData) => {
+  const v = str(f, "newWords");
+  return v === "" || v === "auto" ? null : Math.max(0, Math.min(15, Number(v) || 0));
+};
+
+export async function startLessonAction(f: FormData) {
+  const store = await teacherStore();
+  const classId = str(f, "classId");
+  await startLesson(store, classId, newWordsValue(f));
+  redirect(`/teacher/class/${classId}/live`);
+}
+
+export async function endLessonAction(f: FormData) {
+  const store = await teacherStore();
+  const classId = str(f, "classId");
+  await endLesson(store, classId);
+  revalidatePath(`/teacher/class/${classId}`);
+  redirect(`/teacher/class/${classId}`);
+}
+
+/** New words in the running lesson, for the class or (with studentId) one student. */
+export async function setLessonGoalAction(f: FormData) {
+  const store = await teacherStore();
+  const classId = str(f, "classId");
+  await setLessonGoal(store, classId, str(f, "studentId") || null, newWordsValue(f));
+  revalidatePath(`/teacher/class/${classId}/live`);
 }
 
 /** Beginner mode: Hebrew instructions, simpler question types, no placement check. */

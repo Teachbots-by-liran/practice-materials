@@ -285,6 +285,8 @@ export interface SessionOptions {
   focus?: string[];
   /** Beginner classes: no word bank and no "write your own sentence". */
   simple?: boolean;
+  /** Lessons: exactly this many new words (the lesson goal), instead of the weekly budget. */
+  newCount?: number;
 }
 
 /** New words per session from extra lists: on top of the main list, not instead of it. */
@@ -299,7 +301,8 @@ export function buildSession(main: WordList, p: StudentProgress, today: string, 
   const list = combineLists(main, [...extras, ...(opts.reviewOnly ?? [])]);
   const entries = new Map(list.words.map((w) => [w.word, w]));
   const reviews = dueWords(p, list, today).slice(0, MAX_REVIEWS);
-  const budget = newWordBudget(p, main, today, opts.extraNew, list);
+  const budget: { count: number; reason: BudgetReason } =
+    opts.newCount !== undefined ? { count: opts.newCount, reason: "extra" } : newWordBudget(p, main, today, opts.extraNew, list);
   const mainFresh = pickNewWords(p, main, budget.count, today);
   const starFresh: WordEntry[] = [];
   let starLeft = extraWordCount(budget.reason);
@@ -382,7 +385,7 @@ export function buildSession(main: WordList, p: StudentProgress, today: string, 
 }
 
 /** The student's trickiest words: most misses overall, topped up with today's words. */
-export function bossItems(list: WordList, p: StudentProgress, sessionWords: string[], rng: Rng, focus: string[] = []) {
+export function bossItems(list: WordList, p: StudentProgress, sessionWords: string[], rng: Rng, focus: string[] = [], max = 4) {
   const entries = new Map(list.words.map((w) => [w.word, w]));
   const tricky = listStates(p, list)
     .filter((s) => s.lapses > 0)
@@ -393,12 +396,20 @@ export function bossItems(list: WordList, p: StudentProgress, sessionWords: stri
   const words = [...new Set([...focused, ...tricky, ...shuffle(sessionWords, rng)])];
   const out: { word: string; qid: string }[] = [];
   for (const word of words) {
-    if (out.length >= 4) break;
+    if (out.length >= max) break;
     const entry = entries.get(word);
     const q = entry && pickQuestion(entry, p.words[word], "boss", rng);
     if (q) out.push({ word, qid: q.id });
   }
   return out;
+}
+
+/** "Review game" in a lesson: a timed round on words the student has already started. */
+export function reviewGamePlan(list: WordList, p: StudentProgress, rng: Rng): SessionPlan | null {
+  const started = list.words.filter((w) => p.words[w.word]).map((w) => w.word);
+  const items = bossItems(list, p, started, rng, [], 8);
+  if (items.length < 3) return null;
+  return { items: [{ kind: "boss", items }], newWords: [], reviewWords: [], starWords: [], reason: "extra" };
 }
 
 /** A different question for a word the student just missed, a few items later. */

@@ -47,5 +47,6 @@ export function mergeProgress(a: StudentProgress, b: StudentProgress): StudentPr
       .slice(-400),
     sentences: uniqueBy([...a.sentences, ...b.sentences], (s) => `${s.word}|${s.text}`),
     flags: uniqueBy([...a.flags, ...b.flags], (f) => `${f.listId}|${f.questionId}`),
+    lesson: !a.lesson ? b.lesson : !b.lesson ? a.lesson : b.lesson.lastAt > a.lesson.lastAt ? b.lesson : a.lesson,
   };
 }

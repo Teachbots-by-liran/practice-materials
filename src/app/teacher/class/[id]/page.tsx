@@ -10,6 +10,8 @@ import { getList } from "@/lib/vocab/lists";
 import {
   archiveClassAction,
   setBeginnerAction,
+  startLessonAction,
+  endLessonAction,
   createGroupAction,
   deleteAssignmentAction,
   deleteGroupAction,
@@ -78,6 +80,54 @@ export default async function ClassPage({ params, searchParams }: { params: Prom
         </div>
         <ClassLink url={joinUrl} code={classRoom.joinCode} qrSvg={qrSvg} />
       </div>
+
+      {/* Lesson */}
+      <section className={`section-card ${classRoom.lesson ? "!border-indigo-300 !bg-indigo-50" : ""}`}>
+        {classRoom.lesson ? (
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="section-title !mb-1">Lesson running</h2>
+              <p className="text-sm text-gray-600">
+                Started at {new Date(classRoom.lesson.startedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jerusalem" })}.
+                Students can practise until you end it.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link href={`/teacher/class/${classRoom.id}/live`} className="rounded-xl bg-indigo-600 text-white text-sm font-semibold px-4 py-2.5 hover:bg-indigo-700">
+                Open live dashboard →
+              </Link>
+              <form action={endLessonAction}>
+                <input type="hidden" name="classId" value={classRoom.id} />
+                <button className="rounded-xl border border-gray-300 bg-white text-sm font-semibold px-4 py-2.5 hover:bg-gray-50">End lesson</button>
+              </form>
+            </div>
+          </div>
+        ) : (
+          <form action={startLessonAction} className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="section-title !mb-1">Lesson</h2>
+              <p className="text-sm text-gray-600">Students can practise only during a lesson. Ending it signs everyone out.</p>
+            </div>
+            <div className="flex flex-wrap items-end gap-2">
+              <input type="hidden" name="classId" value={classRoom.id} />
+              <div>
+                <label className="form-label" htmlFor="newWords">
+                  New words per student
+                </label>
+                <select id="newWords" name="newWords" defaultValue="auto" className="form-input">
+                  <option value="auto">Automatic (fits each student)</option>
+                  {[0, 3, 4, 5, 6, 8, 10].map((n) => (
+                    <option key={n} value={n}>
+                      {n === 0 ? "None: review only" : n}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <button className="rounded-xl bg-indigo-600 text-white text-sm font-semibold px-5 py-2.5 hover:bg-indigo-700">Start lesson</button>
+            </div>
+          </form>
+        )}
+      </section>
 
       {/* Numbers */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

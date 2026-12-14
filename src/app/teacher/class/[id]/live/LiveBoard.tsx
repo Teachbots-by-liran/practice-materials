@@ -1,0 +1,219 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { LiveStudent } from "@/lib/server/repo";
+import type { Lesson } from "@/lib/vocab/lesson";
+
+interface Live {
+  className: string;
+  lesson: Lesson | null;
+  students: LiveStudent[];
+  now: string;
+}
+
+type Action = (f: FormData) => Promise<void>;
+
+const POLL_MS = 5000;
+
+const STATUS = {
+  working: { label: "Working", dot: "bg-green-500", row: "" },
+  "goal-reached": { label: "Goal reached ✓", dot: "bg-indigo-500", row: "" },
+  idle: { label: "Idle", dot: "bg-amber-400", row: "bg-amber-50" },
+  "not-started": { label: "Not signed in", dot: "bg-gray-300", row: "text-gray-500" },
+} as const;
+
+const GOAL_OPTIONS = [0, 3, 4, 5, 6, 8, 10];
+
+function minutesAgo(iso: string, now: string): string {
+  const m = Math.floor((Date.parse(now) - Date.parse(iso)) / 60_000);
+  return m < 1 ? "just now" : `${m} min ago`;
+}
+
+/** Submits its form as soon as the select changes. */
+function GoalSelect({ name, value, auto }: { name: string; value: number | null; auto: string }) {
+  return (
+    <select
+      name={name}
+      defaultValue={value === null ? "auto" : String(value)}
+      key={String(value)}
+      className="form-input !py-1 !text-sm"
+      onChange={(e) => e.currentTarget.form?.requestSubmit()}
+    >
+      <option value="auto">{auto}</option>
+      {GOAL_OPTIONS.map((n) => (
+        <option key={n} value={n}>
+          {n === 0 ? "0 (review only)" : n}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+export function LiveBoard({ classId, endAction, goalAction, startAction }: { classId: string; endAction: Action; goalAction: Action; startAction: Action }) {
+  const [live, setLive] = useState<Live | null>(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let stop = false;
+    const load = async () => {
+      try {
+        const r = await fetch(`/api/teacher/live?classId=${encodeURIComponent(classId)}`, { cache: "no-store" });
+        if (!r.ok) throw new Error();
+        const body = (await r.json()) as Live;
+        if (!stop) {
+          setLive(body);
+          setError(false);
+        }
+      } catch {
+        if (!stop) setError(true);
+      }
+    };
+    load();
+    const t = setInterval(load, POLL_MS);
+    return () => {
+      stop = true;
+      clearInterval(t);
+    };
+  }, [classId]);
+
+  if (!live) return <p className="text-sm text-gray-500">{error ? "Can't load the lesson. Retrying…" : "Loading…"}</p>;
+
+  if (!live.lesson) {
+    return (
+      <section className="section-card space-y-3">
+        <p className="text-gray-700">No lesson is running for this class.</p>
+        <form action={startAction}>
+          <input type="hidden" name="classId" value={classId} />
+          <input type="hidden" name="newWords" value="auto" />
+          <button className="rounded-xl bg-indigo-600 text-white text-sm font-semibold px-5 py-2.5 hover:bg-indigo-700">Start lesson</button>
+        </form>
+      </section>
+    );
+  }
+
+  const lesson = live.lesson;
+  const counts = { working: 0, "goal-reached": 0, idle: 0, "not-started": 0 };
+  live.students.forEach((s) => counts[s.status]++);
+  const struggling = live.students.filter((s) => s.struggling.length);
+  const minutes = Math.floor((Date.parse(live.now) - Date.parse(lesson.startedAt)) / 60_000);
+
+  return (
+    <div className="space-y-5">
+      <section className="section-card flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          <span>
+            <b className="text-gray-900">{minutes} min</b> into the lesson
+          </span>
+          <span>
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500 mr-1.5" />
+            {counts.working} working
+          </span>
+          <span>
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-indigo-500 mr-1.5" />
+            {counts["goal-reached"]} reached goal
+          </span>
+          <span>
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-amber-400 mr-1.5" />
+            {counts.idle} idle
+          </span>
+          <span className="text-gray-500">{counts["not-started"]} not signed in</span>
+          {error && <span className="text-red-700">Connection problem, retrying…</span>}
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <form action={goalAction} className="flex items-center gap-2 text-sm">
+            <input type="hidden" name="classId" value={classId} />
+            <label htmlFor="class-goal" className="text-gray-600">
+              New words per student
+            </label>
+            <GoalSelect name="newWords" value={lesson.newWords} auto="Automatic" />
+          </form>
+          <form
+            action={endAction}
+            onSubmit={(e) => {
+              if (!confirm("End the lesson? Every student sees a summary and is signed out.")) e.preventDefault();
+            }}
+          >
+            <input type="hidden" name="classId" value={classId} />
+            <button className="rounded-xl bg-gray-900 text-white text-sm font-semibold px-4 py-2 hover:bg-gray-700">End lesson</button>
+          </form>
+        </div>
+      </section>
+
+      {struggling.length > 0 && (
+        <section className="section-card !border-red-200 !bg-red-50">
+          <h2 className="section-title !mb-2 !text-red-900">Go and help</h2>
+          <ul className="space-y-1 text-sm">
+            {struggling.map((s) => (
+              <li key={s.id}>
+                <b>{s.nickname}</b>: {s.struggling.join(" · ")}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="section-card !p-0 overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-left text-xs uppercase tracking-wide text-gray-500">
+              <tr className="border-b border-gray-100">
+                <th className="px-5 py-3 font-semibold">Student</th>
+                <th className="px-3 py-3 font-semibold">Status</th>
+                <th className="px-3 py-3 font-semibold w-1/4">Lesson goal</th>
+                <th className="px-3 py-3 font-semibold">Answers</th>
+                <th className="px-3 py-3 font-semibold">Correct</th>
+                <th className="px-3 py-3 font-semibold">New words</th>
+                <th className="px-3 py-3 font-semibold">Last answer</th>
+                <th className="px-3 py-3 font-semibold" title="New words for this student; applies when they start their next round">
+                  Their new words
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {live.students.map((s) => {
+                const st = STATUS[s.status];
+                const stats = s.stats;
+                const frac = stats && stats.goalTotal ? Math.min(1, stats.done / stats.goalTotal) : 0;
+                return (
+                  <tr key={s.id} className={`border-b border-gray-50 ${st.row} ${s.struggling.length ? "!bg-red-50" : ""}`}>
+                    <td className="px-5 py-2.5 font-semibold text-gray-900">{s.nickname}</td>
+                    <td className="px-3 py-2.5 whitespace-nowrap">
+                      <span className={`inline-block h-2.5 w-2.5 rounded-full mr-1.5 ${st.dot}`} />
+                      {st.label}
+                    </td>
+                    <td className="px-3 py-2.5">
+                      {stats ? (
+                        <div className="flex items-center gap-2">
+                          <div className="h-2.5 flex-1 rounded-full bg-gray-100 overflow-hidden">
+                            <div className={`h-full rounded-full ${stats.goalReached ? "bg-indigo-500" : "bg-green-500"}`} style={{ width: `${(stats.goalReached ? 1 : frac) * 100}%` }} />
+                          </div>
+                          <span className="tabular-nums text-xs text-gray-500 w-10 text-right">{stats.goalReached ? "✓" : `${Math.round(frac * 100)}%`}</span>
+                        </div>
+                      ) : (
+                        "–"
+                      )}
+                    </td>
+                    <td className="px-3 py-2.5 tabular-nums">{stats?.answers ?? "–"}</td>
+                    <td className="px-3 py-2.5 tabular-nums">{stats && stats.answers ? `${Math.round((stats.correct / stats.answers) * 100)}%` : "–"}</td>
+                    <td className="px-3 py-2.5 tabular-nums">{stats ? stats.newWords.length : "–"}</td>
+                    <td className="px-3 py-2.5 text-gray-600 whitespace-nowrap">{stats ? minutesAgo(stats.lastAt, live.now) : "–"}</td>
+                    <td className="px-3 py-2.5">
+                      <form action={goalAction}>
+                        <input type="hidden" name="classId" value={classId} />
+                        <input type="hidden" name="studentId" value={s.id} />
+                        <GoalSelect name="newWords" value={s.goalOverride} auto="Class setting" />
+                      </form>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <p className="text-xs text-gray-500">
+        Updates every 5 seconds. &quot;Idle&quot; = no answer for 3 minutes. Changing new words applies when a student starts their next round.
+      </p>
+    </div>
+  );
+}

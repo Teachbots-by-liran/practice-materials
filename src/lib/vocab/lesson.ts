@@ -1,0 +1,101 @@
+// Lessons: the app is used in class, during a lesson the teacher starts and ends.
+//
+// Spacing counts in lessons, not calendar days. Each lesson has a "lesson day": the
+// scheduler's date, one day later than the previous lesson's. A word due "in 2 days"
+// comes back two lessons later, and holidays don't pile up reviews.
+
+import { addDays } from "./dates";
+import type { Pace } from "./types";
+
+/** A running lesson, stored on the class. */
+export interface Lesson {
+  id: string;
+  startedAt: string; // ISO time
+  /** The scheduler's date for this lesson. */
+  day: string;
+  /** New words per student, set by the teacher. null = automatic per student. */
+  newWords: number | null;
+  /** Per-student overrides of the number of new words. */
+  goals: Record<string, number>;
+}
+
+/** The last lesson that ended, so the next one continues the lesson count. */
+export interface PastLesson {
+  id: string;
+  day: string;
+  startedAt: string;
+  endedAt: string;
+}
+
+/** What a student's app knows about the running lesson. */
+export interface LessonInfo {
+  id: string;
+  day: string;
+  startedAt: string;
+  /** New words for this student, set by the teacher. null = the app decides. */
+  goalNew: number | null;
+}
+
+/** One student's work in the current lesson, saved with their progress for the live dashboard. */
+export interface LessonStats {
+  id: string;
+  /** Items in the lesson-goal round, and how many are done. */
+  goalTotal: number;
+  done: number;
+  goalReached: boolean;
+  answers: number;
+  correct: number;
+  hints: number;
+  tooFast: number;
+  newWords: string[];
+  /** Last answer or step, ISO time. */
+  lastAt: string;
+}
+
+/** A lesson started within this many hours of the previous one counts as the same lesson day. */
+const SAME_LESSON_HOURS = 3;
+
+export function nextLessonDay(prev: PastLesson | null | undefined, today: string, now: Date): string {
+  if (!prev) return today;
+  const hoursSince = (now.getTime() - new Date(prev.startedAt).getTime()) / 3_600_000;
+  return hoursSince < SAME_LESSON_HOURS ? prev.day : addDays(prev.day, 1);
+}
+
+export function lessonInfo(lesson: Lesson | null | undefined, studentId: string): LessonInfo | null {
+  if (!lesson) return null;
+  return { id: lesson.id, day: lesson.day, startedAt: lesson.startedAt, goalNew: lesson.goals[studentId] ?? lesson.newWords };
+}
+
+/** New words for a lesson when the teacher hasn't set a number: fewer for beginners and when it's hard going. */
+export function autoNewWords(opts: { beginner: boolean; pace: Pace; accuracy: number | null; unseen: number }): number {
+  let n = opts.beginner ? 5 : 6;
+  if (opts.pace === "steady") n -= 2;
+  if (opts.pace === "boost") n += 2;
+  if (opts.accuracy !== null && opts.accuracy < 0.6) n = Math.min(n, 3);
+  return Math.max(0, Math.min(n, opts.unseen));
+}
+
+export function emptyStats(id: string, now: string): LessonStats {
+  return { id, goalTotal: 0, done: 0, goalReached: false, answers: 0, correct: 0, hints: 0, tooFast: 0, newWords: [], lastAt: now };
+}
+
+export type LiveStatus = "not-started" | "working" | "idle" | "goal-reached";
+
+/** No answer for this long counts as idle. */
+export const IDLE_MS = 3 * 60_000;
+
+export function liveStatus(stats: LessonStats | null, now: Date): LiveStatus {
+  if (!stats) return "not-started";
+  if (now.getTime() - new Date(stats.lastAt).getTime() > IDLE_MS) return "idle";
+  return stats.goalReached ? "goal-reached" : "working";
+}
+
+/** Reasons to go and help a student, from this lesson's answers. */
+export function strugglingReasons(stats: LessonStats | null): string[] {
+  if (!stats) return [];
+  const out: string[] = [];
+  if (stats.answers >= 6 && stats.correct / stats.answers < 0.6) out.push(`low accuracy (${Math.round((stats.correct / stats.answers) * 100)}%)`);
+  if (stats.tooFast >= 3) out.push(`guessing (${stats.tooFast} too-fast answers)`);
+  if (stats.hints >= 4) out.push(`${stats.hints} hints`);
+  return out;
+}

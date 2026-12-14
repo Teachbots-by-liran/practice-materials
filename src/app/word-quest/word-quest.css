@@ -317,3 +317,9 @@
 .wq-he-ui :is(.wq-quick, .wq-toast, .wq-lock-note, .wq-quick-he) { text-align: center; }
 .wq-quick-he { font-family: var(--he); font-size: 20px; font-weight: 500; color: var(--ink); margin-top: 4px; unicode-bidi: plaintext; }
 .wq .wq-opt-he { font-family: var(--he); font-size: 20px; font-weight: 500; text-align: right; }
+
+/* ── Lessons ── */
+.wq-waiting { justify-content: center; align-items: center; text-align: center; gap: 16px; }
+.wq-waiting .wq-prompt, .wq-waiting .wq-sub { text-align: center; }
+.wq-pulse { width: 64px; height: 64px; border-radius: 50%; background: var(--brand); opacity: .85; animation: wq-pulse 1.6s ease-in-out infinite; }
+@keyframes wq-pulse { 50% { transform: scale(.7); opacity: .4; } }

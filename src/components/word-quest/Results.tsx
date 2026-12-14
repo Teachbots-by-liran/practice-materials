@@ -5,6 +5,7 @@ import type { StudentProgress, WordList } from "@/lib/vocab/types";
 import { confetti, playSound } from "./fx";
 import { StreakPanel, WeekPanel } from "./Home";
 import { useT } from "./lang";
+import { CoursePanel } from "./Lesson";
 import type { SessionSummary } from "./Session";
 
 export function Results({
@@ -13,12 +14,15 @@ export function Results({
   list,
   today,
   onHome,
+  lessonMode = false,
 }: {
   summary: SessionSummary;
   progress: StudentProgress;
   list: WordList;
   today: string;
   onHome: () => void;
+  /** In a lesson: course progress instead of the weekly goal and streak. */
+  lessonMode?: boolean;
 }) {
   const fx = useRef<HTMLCanvasElement>(null);
   const acc = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
@@ -53,8 +57,14 @@ export function Results({
           </div>
         </div>
 
-        <WeekPanel progress={progress} list={list} today={today} />
-        <StreakPanel progress={progress} today={today} bump />
+        {lessonMode ? (
+          <CoursePanel progress={progress} list={list} day={today} />
+        ) : (
+          <>
+            <WeekPanel progress={progress} list={list} today={today} />
+            <StreakPanel progress={progress} today={today} bump />
+          </>
+        )}
 
         {summary.newlyMastered.length > 0 && (
           <div>
