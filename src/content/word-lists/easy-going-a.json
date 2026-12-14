@@ -305,6 +305,7 @@
       "word": "afraid",
       "pos": "adjective",
       "he": "מפחד",
+      "emoji": "😨",
       "definition": "feeling scared",
       "family": [],
       "meet": {
@@ -453,6 +454,7 @@
       "word": "afternoon",
       "pos": "noun",
       "he": "אחר הצהריים",
+      "emoji": "🌇",
       "definition": "the time of day between 12 o'clock and the evening",
       "family": [],
       "meet": {
@@ -593,6 +595,7 @@
       "word": "again",
       "pos": "adverb",
       "he": "שוב",
+      "emoji": "🔁",
       "definition": "one more time",
       "family": [],
       "meet": {
@@ -731,6 +734,7 @@
       "word": "age",
       "pos": "noun",
       "he": "גיל",
+      "emoji": "🎂",
       "definition": "how old someone or something is",
       "family": [],
       "meet": {
@@ -877,6 +881,7 @@
       "word": "agree",
       "pos": "verb",
       "he": "להסכים",
+      "emoji": "🤝",
       "definition": "to think the same as someone, or to say yes to something",
       "family": [],
       "meet": {
@@ -1017,6 +1022,7 @@
       "word": "alike",
       "pos": "adjective",
       "he": "דומים",
+      "emoji": "👯",
       "definition": "almost the same",
       "family": [],
       "meet": {
@@ -1156,6 +1162,7 @@
       "word": "a little",
       "pos": "determiner",
       "he": "קצת",
+      "emoji": "🤏",
       "definition": "not much; some",
       "family": [],
       "meet": {
@@ -1306,6 +1313,7 @@
       "word": "alone",
       "pos": "adjective",
       "he": "לבד",
+      "emoji": "🧍",
       "definition": "without other people",
       "family": [],
       "meet": {
@@ -1726,6 +1734,7 @@
       "word": "angry",
       "pos": "adjective",
       "he": "כועס",
+      "emoji": "😠",
       "definition": "feeling very upset because something bad happened",
       "family": [],
       "meet": {
@@ -2172,6 +2181,7 @@
       "word": "ask",
       "pos": "verb",
       "he": "1. לשאול 2. לבקש",
+      "emoji": "🙋",
       "definition": "to say something to get an answer; also, to say that you want something",
       "family": [],
       "senses": [
@@ -2361,6 +2371,7 @@
       "word": "athlete",
       "pos": "noun",
       "he": "ספורטאי/ת",
+      "emoji": "🏃",
       "definition": "a person who is very good at sport and trains a lot",
       "family": [],
       "meet": {
@@ -2502,6 +2513,7 @@
       "word": "basketball",
       "pos": "noun",
       "he": "כדורסל",
+      "emoji": "🏀",
       "definition": "a ball game: you throw the ball up, into a high net",
       "family": [],
       "meet": {
@@ -2645,6 +2657,7 @@
       "word": "beautiful",
       "pos": "adjective",
       "he": "יפה",
+      "emoji": "🌸",
       "definition": "very nice to look at or listen to",
       "family": [],
       "meet": {
@@ -2801,6 +2814,7 @@
       "word": "be born",
       "pos": "phrase",
       "he": "להיוולד",
+      "emoji": "👶",
       "definition": "to start your life, to come out of your mother's body",
       "family": [],
       "forms": [
@@ -3240,6 +3254,7 @@
       "word": "best",
       "pos": "adjective",
       "he": "הטוב ביותר",
+      "emoji": "🥇",
       "definition": "better than all the others",
       "family": [],
       "meet": {
@@ -3380,6 +3395,7 @@
       "word": "bicycle",
       "pos": "noun",
       "he": "אופניים",
+      "emoji": "🚲",
       "definition": "a bike: you ride it with your feet",
       "family": [],
       "meet": {
@@ -3527,6 +3543,7 @@
       "word": "blame",
       "pos": "verb",
       "he": "להאשים",
+      "emoji": "👉",
       "definition": "to say that someone did something bad",
       "family": [],
       "meet": {
@@ -3663,6 +3680,7 @@
       "word": "bored",
       "pos": "adjective",
       "he": "משועמם",
+      "emoji": "🥱",
       "definition": "not happy because nothing fun is happening",
       "family": [],
       "meet": {
@@ -3810,6 +3828,7 @@
       "word": "bossy",
       "pos": "adjective",
       "he": "שתלטני",
+      "emoji": "📢",
       "definition": "always telling other people what to do",
       "family": [],
       "meet": {
@@ -3951,6 +3970,7 @@
       "word": "bread",
       "pos": "noun",
       "he": "לחם",
+      "emoji": "🍞",
       "definition": "a food for sandwiches and toast",
       "family": [],
       "meet": {
@@ -4094,6 +4114,7 @@
       "word": "break",
       "pos": "verb",
       "he": "לשבור",
+      "emoji": "🔨",
       "definition": "to make something go into pieces or stop working",
       "family": [],
       "forms": [
@@ -4249,6 +4270,7 @@
       "word": "breakfast",
       "pos": "noun",
       "he": "ארוחת בוקר",
+      "emoji": "🥞",
       "definition": "the first meal of the day, in the morning",
       "family": [],
       "meet": {
@@ -4532,6 +4554,7 @@
       "word": "brush",
       "pos": "verb",
       "he": "לצחצח (שיניים)",
+      "emoji": "🪥",
       "definition": "to clean your teeth (or tidy your hair) with a brush",
       "family": [],
       "meet": {
@@ -4672,6 +4695,7 @@
       "word": "buy",
       "pos": "verb",
       "he": "לקנות",
+      "emoji": "🛒",
       "definition": "to get something by paying money for it",
       "family": [],
       "forms": [
@@ -4818,6 +4842,7 @@
       "word": "call",
       "pos": "verb",
       "he": "1. לקרוא (ל...) 2. לטלפן",
+      "emoji": "📞",
       "definition": "to give someone or something a name; also, to phone someone",
       "family": [],
       "senses": [
@@ -5013,6 +5038,7 @@
       "word": "camp",
       "pos": "noun",
       "he": "מחנה",
+      "emoji": "🏕️",
       "definition": "a place where kids sleep in tents in summer",
       "family": [],
       "meet": {
@@ -5153,6 +5179,7 @@
       "word": "card",
       "pos": "noun",
       "he": "1. קלף 2. כרטיס",
+      "emoji": "🃏",
       "definition": "a small piece of paper for a game or a birthday",
       "family": [],
       "meet": {
@@ -5307,6 +5334,7 @@
       "word": "care",
       "pos": "verb",
       "he": "אכפת",
+      "emoji": "❤️",
       "definition": "to feel that something or someone is important to you",
       "family": [],
       "meet": {
@@ -5446,6 +5474,7 @@
       "word": "champion",
       "pos": "noun",
       "he": "אלוף בספורט",
+      "emoji": "🏆",
       "definition": "the person or team that wins a competition",
       "family": [],
       "meet": {
@@ -5587,6 +5616,7 @@
       "word": "change",
       "pos": "verb",
       "he": "לשנות",
+      "emoji": "🔄",
       "definition": "to make something different, or to become different",
       "family": [],
       "meet": {
@@ -5738,6 +5768,7 @@
       "word": "channel",
       "pos": "noun",
       "he": "ערוץ",
+      "emoji": "📺",
       "definition": "a TV station, or a group of videos on YouTube",
       "family": [],
       "meet": {
@@ -5879,6 +5910,7 @@
       "word": "cheer up",
       "pos": "phrase",
       "he": "לעודד",
+      "emoji": "😊",
       "definition": "to become happier, or to make someone feel happier",
       "family": [],
       "forms": [
@@ -6024,6 +6056,7 @@
       "word": "clean",
       "pos": "verb",
       "he": "1. לנקות 2. נקי",
+      "emoji": "🧹",
       "definition": "to make something not dirty; also, not dirty",
       "family": [],
       "meet": {
@@ -6180,6 +6213,7 @@
       "word": "close",
       "pos": "verb",
       "he": "לסגור",
+      "emoji": "🚪",
       "definition": "to make something not open",
       "family": [],
       "meet": {
@@ -6321,6 +6355,7 @@
       "word": "closet",
       "pos": "noun",
       "he": "ארון בגדים",
+      "emoji": "👗",
       "definition": "a big box in your room for your clothes",
       "family": [],
       "meet": {
@@ -6466,6 +6501,7 @@
       "word": "clothes",
       "pos": "noun",
       "he": "בגדים",
+      "emoji": "👕",
       "definition": "the things you wear, like shirts and dresses",
       "family": [],
       "meet": {
@@ -6604,6 +6640,7 @@
       "word": "club",
       "pos": "noun",
       "he": "מועדון",
+      "emoji": "👥",
       "definition": "a group of people who meet to do something they enjoy, or the place where they meet",
       "family": [],
       "meet": {
@@ -6746,6 +6783,7 @@
       "word": "coach",
       "pos": "noun",
       "he": "מאמן בספורט",
+      "emoji": "📣",
       "definition": "a person who trains a sports team or a player",
       "family": [],
       "meet": {
@@ -6887,6 +6925,7 @@
       "word": "comb",
       "pos": "verb",
       "he": "לסרק (שיער)",
+      "emoji": "💇",
       "definition": "to make your hair tidy with a comb",
       "family": [],
       "meet": {
@@ -7032,6 +7071,7 @@
       "word": "come true",
       "pos": "phrase",
       "he": "להתגשם",
+      "emoji": "🌠",
       "definition": "to really happen (for a dream or a wish)",
       "family": [],
       "forms": [
@@ -7176,6 +7216,7 @@
       "word": "competition",
       "pos": "noun",
       "he": "תחרות",
+      "emoji": "🏅",
       "definition": "a game or race: people try to win",
       "family": [],
       "meet": {
@@ -7320,6 +7361,7 @@
       "word": "computer games",
       "pos": "noun",
       "he": "משחקי מחשב",
+      "emoji": "🎮",
       "definition": "games that you play on a computer",
       "family": [],
       "meet": {
@@ -7461,6 +7503,7 @@
       "word": "cook",
       "pos": "verb",
       "he": "לבשל",
+      "emoji": "🍳",
       "definition": "to make hot food",
       "family": [],
       "meet": {
@@ -7738,6 +7781,7 @@
       "word": "crazy",
       "pos": "adjective",
       "he": "משוגע",
+      "emoji": "🤪",
       "definition": "not normal at all; or loving something very much",
       "family": [],
       "meet": {
@@ -7884,6 +7928,7 @@
       "word": "cry",
       "pos": "verb",
       "he": "לבכות",
+      "emoji": "😢",
       "definition": "to have water come from your eyes when you're sad",
       "family": [],
       "meet": {
@@ -8020,6 +8065,7 @@
       "word": "dance",
       "pos": "verb",
       "he": "לרקוד",
+      "emoji": "💃",
       "definition": "to move your body to music",
       "family": [],
       "meet": {
@@ -8162,6 +8208,7 @@
       "word": "decide",
       "pos": "verb",
       "he": "להחליט",
+      "emoji": "🤔",
       "definition": "to choose what to do after thinking about it",
       "family": [
         {
@@ -8457,6 +8504,7 @@
       "word": "disappointed",
       "pos": "adjective",
       "he": "מאוכזב",
+      "emoji": "😞",
       "definition": "sad because something was not as good as you hoped",
       "family": [],
       "meet": {
@@ -8753,6 +8801,7 @@
       "word": "driver",
       "pos": "noun",
       "he": "נהג/ת",
+      "emoji": "🚗",
       "definition": "a person who drives a car or a bus",
       "family": [],
       "meet": {
@@ -9029,6 +9078,7 @@
       "word": "early",
       "pos": "adverb",
       "he": "מוקדם",
+      "emoji": "⏰",
       "definition": "before the normal time",
       "family": [],
       "meet": {
@@ -9166,6 +9216,7 @@
       "word": "easy",
       "pos": "adjective",
       "he": "קל",
+      "emoji": "👌",
       "definition": "not difficult",
       "family": [
         {
@@ -9320,6 +9371,7 @@
       "word": "eat",
       "pos": "verb",
       "he": "לאכול",
+      "emoji": "🍽️",
       "definition": "to put food in your mouth",
       "family": [],
       "forms": [
@@ -9468,6 +9520,7 @@
       "word": "enjoy",
       "pos": "verb",
       "he": "ליהנות",
+      "emoji": "😄",
       "definition": "to like doing something and have a good time",
       "family": [],
       "meet": {
@@ -9746,6 +9799,7 @@
       "word": "evening",
       "pos": "noun",
       "he": "ערב",
+      "emoji": "🌆",
       "definition": "the end of the day, between the afternoon and the night",
       "family": [],
       "meet": {
@@ -9886,6 +9940,7 @@
       "word": "excited",
       "pos": "adjective",
       "he": "נרגש",
+      "emoji": "🤩",
       "definition": "very happy because something good is going to happen",
       "family": [],
       "meet": {
@@ -10036,6 +10091,7 @@
       "word": "exercise",
       "pos": "verb",
       "he": "להתעמל",
+      "emoji": "🏋️",
       "definition": "to move your body to stay healthy and strong",
       "family": [],
       "meet": {
@@ -10179,6 +10235,7 @@
       "word": "expensive",
       "pos": "adjective",
       "he": "יקר (בכסף)",
+      "emoji": "💰",
       "definition": "costing a lot of money",
       "family": [],
       "meet": {
@@ -10319,6 +10376,7 @@
       "word": "fail",
       "pos": "verb",
       "he": "להיכשל",
+      "emoji": "❌",
       "definition": "to not pass, for example a test",
       "family": [],
       "meet": {
@@ -10458,6 +10516,7 @@
       "word": "fair",
       "pos": "noun",
       "he": "יריד",
+      "emoji": "🎡",
       "definition": "a fun day outside with games, food and things to buy",
       "family": [],
       "meet": {
@@ -10755,6 +10814,7 @@
       "word": "fall asleep",
       "pos": "phrase",
       "he": "להירדם",
+      "emoji": "😴",
       "definition": "to start to sleep",
       "family": [],
       "forms": [
@@ -10898,6 +10958,7 @@
       "word": "famous",
       "pos": "adjective",
       "he": "מפורסם",
+      "emoji": "⭐",
       "definition": "known by many people",
       "family": [],
       "meet": {
@@ -11040,6 +11101,7 @@
       "word": "fast food",
       "pos": "noun",
       "he": "אוכל מהיר",
+      "emoji": "🍔",
       "definition": "food like burgers and fries; they make it fast",
       "family": [],
       "meet": {
@@ -11335,6 +11397,7 @@
       "word": "feet",
       "pos": "noun",
       "he": "רגליים",
+      "emoji": "🦶",
       "definition": "the parts at the end of your legs that you stand on (one foot, two feet)",
       "family": [],
       "forms": [
@@ -11628,6 +11691,7 @@
       "word": "find",
       "pos": "verb",
       "he": "למצוא",
+      "emoji": "🔍",
       "definition": "to see or get something you were looking for",
       "family": [],
       "forms": [
@@ -11773,6 +11837,7 @@
       "word": "fire",
       "pos": "noun",
       "he": "אש",
+      "emoji": "🔥",
       "definition": "something very hot and red; it can burn",
       "family": [],
       "meet": {
@@ -11914,6 +11979,7 @@
       "word": "first",
       "pos": "adjective",
       "he": "ראשון",
+      "emoji": "1️⃣",
       "definition": "before all the others; number 1",
       "family": [],
       "meet": {
@@ -12191,6 +12257,7 @@
       "word": "fortune teller",
       "pos": "noun",
       "he": "מגדת עתידות",
+      "emoji": "🔮",
       "definition": "a person who says they can tell you what will happen in your future",
       "family": [],
       "meet": {
@@ -12331,6 +12398,7 @@
       "word": "friendly",
       "pos": "adjective",
       "he": "ידידותי",
+      "emoji": "🙂",
       "definition": "kind and nice to other people",
       "family": [],
       "meet": {
@@ -12475,6 +12543,7 @@
       "word": "fruit",
       "pos": "noun",
       "he": "פירות",
+      "emoji": "🍎",
       "definition": "food like apples, bananas and oranges that grows on trees or plants",
       "family": [],
       "meet": {
@@ -12618,6 +12687,7 @@
       "word": "future",
       "pos": "noun",
       "he": "עתיד",
+      "emoji": "🚀",
       "definition": "the time that will come after now",
       "family": [],
       "meet": {
@@ -12755,6 +12825,7 @@
       "word": "garden",
       "pos": "noun",
       "he": "גינה",
+      "emoji": "🌻",
       "definition": "a place next to a house with flowers and trees",
       "family": [],
       "meet": {
@@ -12897,6 +12968,7 @@
       "word": "get",
       "pos": "verb",
       "he": "לקבל",
+      "emoji": "🎁",
       "definition": "to have something new; or to buy or bring something",
       "family": [],
       "forms": [
@@ -13052,6 +13124,7 @@
       "word": "get along",
       "pos": "phrase",
       "he": "להסתדר (עם...)",
+      "emoji": "👫",
       "definition": "to be friends with someone and not be angry",
       "family": [],
       "forms": [
@@ -13198,6 +13271,7 @@
       "word": "get out of",
       "pos": "phrase",
       "he": "לצאת מ...",
+      "emoji": "🚪",
       "definition": "to leave a car, a room or another place",
       "family": [],
       "forms": [
@@ -13339,6 +13413,7 @@
       "word": "get up",
       "pos": "phrase",
       "he": "לקום (משינה)",
+      "emoji": "🛏️",
       "definition": "to get out of bed in the morning",
       "family": [],
       "forms": [
@@ -13483,6 +13558,7 @@
       "word": "give up",
       "pos": "phrase",
       "he": "לוותר",
+      "emoji": "🏳️",
       "definition": "to stop trying to do something",
       "family": [],
       "forms": [
@@ -13631,6 +13707,7 @@
       "word": "glad",
       "pos": "adjective",
       "he": "שמח",
+      "emoji": "😀",
       "definition": "happy about something",
       "family": [],
       "meet": {
@@ -13778,6 +13855,7 @@
       "word": "glasses",
       "pos": "noun",
       "he": "1. משקפיים 2. כוסות",
+      "emoji": "👓",
       "definition": "things you wear in front of your eyes to see better; also, more than one drinking glass",
       "family": [],
       "senses": [
@@ -13979,6 +14057,7 @@
       "word": "go on",
       "pos": "phrase",
       "he": "להמשיך",
+      "emoji": "▶️",
       "definition": "to not stop doing something",
       "family": [],
       "forms": [
@@ -14126,6 +14205,7 @@
       "word": "go out",
       "pos": "phrase",
       "he": "1. לצאת 2. לצאת לבלות",
+      "emoji": "🎉",
       "definition": "to leave the house, often to have fun with friends",
       "family": [],
       "forms": [
@@ -14272,6 +14352,7 @@
       "word": "gold medal",
       "pos": "noun",
       "he": "מדליית זהב",
+      "emoji": "🥇",
       "definition": "the prize for number 1 in a sport",
       "family": [],
       "meet": {
@@ -14413,6 +14494,7 @@
       "word": "grade",
       "pos": "noun",
       "he": "1. כיתה 2. ציון",
+      "emoji": "💯",
       "definition": "a year of school (like grade 7); also, the number you get on a test",
       "family": [],
       "senses": [
@@ -14596,6 +14678,7 @@
       "word": "gymnastics",
       "pos": "noun",
       "he": "התעמלות",
+      "emoji": "🤸",
       "definition": "a sport: you jump and move your body in the air",
       "family": [],
       "meet": {
@@ -14738,6 +14821,7 @@
       "word": "hair",
       "pos": "noun",
       "he": "שיער",
+      "emoji": "💇‍♀️",
       "definition": "it grows on your head; it can be long or short",
       "family": [],
       "meet": {
@@ -15007,6 +15091,7 @@
       "word": "hate",
       "pos": "verb",
       "he": "לשנוא",
+      "emoji": "😖",
       "definition": "to really not like something or someone",
       "family": [],
       "meet": {
@@ -15146,6 +15231,7 @@
       "word": "have fun",
       "pos": "phrase",
       "he": "לכייף, ליהנות",
+      "emoji": "🥳",
       "definition": "to enjoy yourself and have a good time",
       "family": [],
       "forms": [
@@ -15448,6 +15534,7 @@
       "word": "healthy",
       "pos": "adjective",
       "he": "בריא",
+      "emoji": "🥗",
       "definition": "good for your body, or not sick",
       "family": [],
       "meet": {
@@ -15592,6 +15679,7 @@
       "word": "high",
       "pos": "adjective",
       "he": "גבוה",
+      "emoji": "⛰️",
       "definition": "far up from the floor; or a big number",
       "family": [],
       "meet": {
@@ -15743,6 +15831,7 @@
       "word": "high jump",
       "pos": "noun",
       "he": "קפיצה לגובה",
+      "emoji": "⬆️",
       "definition": "a sport: you jump over a long stick, very high",
       "family": [],
       "forms": [
@@ -15887,6 +15976,7 @@
       "word": "high school",
       "pos": "noun",
       "he": "בית ספר תיכון",
+      "emoji": "🏫",
       "definition": "the school for older students, usually from grade 9 or 10 to 12",
       "family": [],
       "meet": {
@@ -16027,6 +16117,7 @@
       "word": "hiking",
       "pos": "noun",
       "he": "הליכה ברגל בטבע",
+      "emoji": "🥾",
       "definition": "walking a long way outside, for fun",
       "family": [],
       "meet": {
@@ -16171,6 +16262,7 @@
       "word": "hope",
       "pos": "verb",
       "he": "לקוות",
+      "emoji": "🤞",
       "definition": "to want something to happen and believe it could",
       "family": [],
       "meet": {
@@ -16312,6 +16404,7 @@
       "word": "hotel",
       "pos": "noun",
       "he": "בית מלון",
+      "emoji": "🏨",
       "definition": "a building where you pay to stay and sleep when you travel",
       "family": [],
       "meet": {
@@ -16453,6 +16546,7 @@
       "word": "hour",
       "pos": "noun",
       "he": "שעה",
+      "emoji": "🕐",
       "definition": "60 minutes",
       "family": [],
       "meet": {
@@ -16592,6 +16686,7 @@
       "word": "hug",
       "pos": "noun",
       "he": "1. חיבוק 2. לחבק",
+      "emoji": "🤗",
       "definition": "putting your arms around someone to show love; also (verb), to do this",
       "family": [],
       "meet": {
@@ -16743,6 +16838,7 @@
       "word": "hungry",
       "pos": "adjective",
       "he": "רעב",
+      "emoji": "😋",
       "definition": "wanting or needing food",
       "family": [],
       "meet": {
@@ -16883,6 +16979,7 @@
       "word": "hurt",
       "pos": "verb",
       "he": "1. לפגוע 2. לכאוב",
+      "emoji": "🤕",
       "definition": "to feel bad in your body; or to make someone feel bad",
       "family": [],
       "senses": [
@@ -17077,6 +17174,7 @@
       "word": "idea",
       "pos": "noun",
       "he": "רעיון",
+      "emoji": "💡",
       "definition": "something you think of; a plan",
       "family": [],
       "meet": {
@@ -17354,6 +17452,7 @@
       "word": "important",
       "pos": "adjective",
       "he": "חשוב",
+      "emoji": "❗",
       "definition": "something you need to think about a lot",
       "family": [],
       "meet": {
@@ -17494,6 +17593,7 @@
       "word": "interesting",
       "pos": "adjective",
       "he": "מעניין",
+      "emoji": "🧐",
       "definition": "making you want to know or learn more",
       "family": [],
       "meet": {
@@ -17648,6 +17748,7 @@
       "word": "invite",
       "pos": "verb",
       "he": "להזמין",
+      "emoji": "💌",
       "definition": "to ask someone to come to your party or home",
       "family": [],
       "meet": {
@@ -17789,6 +17890,7 @@
       "word": "job",
       "pos": "noun",
       "he": "1. תפקיד 2. עבודה",
+      "emoji": "💼",
       "definition": "the work you do for money; also, work you have to do",
       "family": [],
       "meet": {
@@ -18080,6 +18182,7 @@
       "word": "keep",
       "pos": "verb",
       "he": "1. להחזיק 2. לשמור",
+      "emoji": "📦",
       "definition": "to have something and not give it back; also, to make something stay the same",
       "family": [],
       "forms": [
@@ -18384,6 +18487,7 @@
       "word": "know",
       "pos": "verb",
       "he": "1. לדעת 2. להכיר",
+      "emoji": "🧠",
       "definition": "to have something in your head; also, to have met a person",
       "family": [],
       "senses": [
@@ -18571,6 +18675,7 @@
       "word": "last",
       "pos": "adjective",
       "he": "שעבר",
+      "emoji": "🔚",
       "definition": "the one before this one (last week, last year)",
       "family": [],
       "meet": {
@@ -18721,6 +18826,7 @@
       "word": "late",
       "pos": "adjective",
       "he": "מאוחר",
+      "emoji": "🐢",
       "definition": "after the normal time",
       "family": [],
       "meet": {
@@ -18854,6 +18960,7 @@
       "word": "laugh",
       "pos": "verb",
       "he": "לצחוק",
+      "emoji": "😂",
       "definition": "to say 'ha ha' when something is funny",
       "family": [],
       "meet": {
@@ -18993,6 +19100,7 @@
       "word": "leave",
       "pos": "verb",
       "he": "1. לעזוב 2. להשאיר 3. לשכוח חפץ במקום מסוים",
+      "emoji": "👋",
       "definition": "to go away from a place; also, to let something stay somewhere (or forget it there)",
       "family": [],
       "senses": [
@@ -19179,6 +19287,7 @@
       "word": "let",
       "pos": "verb",
       "he": "1. לתת ל... 2. להרשות",
+      "emoji": "👍",
       "definition": "to say yes: someone can do something",
       "family": [],
       "forms": [
@@ -19319,6 +19428,7 @@
       "word": "list",
       "pos": "noun",
       "he": "רשימה",
+      "emoji": "📝",
       "definition": "some things you write, one under the other",
       "family": [],
       "meet": {
@@ -19459,6 +19569,7 @@
       "word": "lonely",
       "pos": "adjective",
       "he": "בודד",
+      "emoji": "😔",
       "definition": "sad because you are alone and have no friends with you",
       "family": [],
       "meet": {
@@ -19602,6 +19713,7 @@
       "word": "look",
       "pos": "verb",
       "he": "1. להסתכל 2. להיראות",
+      "emoji": "👀",
       "definition": "to use your eyes to see; also: 'you look happy'",
       "family": [],
       "senses": [
@@ -19979,6 +20091,7 @@
       "word": "loud",
       "pos": "adjective",
       "he": "רם, חזק",
+      "emoji": "🔊",
       "definition": "making a lot of noise",
       "family": [],
       "meet": {
@@ -20118,6 +20231,7 @@
       "word": "low",
       "pos": "adjective",
       "he": "נמוך",
+      "emoji": "⬇️",
       "definition": "not high; near the floor, or a small number",
       "family": [],
       "meet": {
@@ -20258,6 +20372,7 @@
       "word": "luck",
       "pos": "noun",
       "he": "מזל",
+      "emoji": "🍀",
       "definition": "good things that come to you, but not because you worked",
       "family": [],
       "meet": {
@@ -20391,6 +20506,7 @@
       "word": "make",
       "pos": "verb",
       "he": "לעשות",
+      "emoji": "🛠️",
       "definition": "to build or cook something new",
       "family": [],
       "forms": [
@@ -20547,6 +20663,7 @@
       "word": "make friends",
       "pos": "phrase",
       "he": "לרכוש חברים, להתחבר",
+      "emoji": "🤝",
       "definition": "to find new friends",
       "family": [],
       "forms": [
@@ -20691,6 +20808,7 @@
       "word": "make fun of",
       "pos": "phrase",
       "he": "לצחוק על, ללעוג ל...",
+      "emoji": "😝",
       "definition": "to laugh at someone to make them feel bad",
       "family": [],
       "forms": [
@@ -20835,6 +20953,7 @@
       "word": "meaning",
       "pos": "noun",
       "he": "פירוש",
+      "emoji": "📖",
       "definition": "what a word or sentence says or shows",
       "family": [],
       "meet": {
@@ -20978,6 +21097,7 @@
       "word": "meet",
       "pos": "verb",
       "he": "1. לפגוש 2. להיפגש",
+      "emoji": "🙌",
       "definition": "to see and talk to someone, or to come together at a planned time",
       "family": [
         {
@@ -21130,6 +21250,7 @@
       "word": "might",
       "pos": "modal verb",
       "he": "עלול",
+      "emoji": "🤷",
       "definition": "maybe; we're not sure",
       "family": [],
       "meet": {

@@ -99,6 +99,8 @@ export interface WordEntry {
   word: string;
   pos: PartOfSpeech;
   he: string;
+  /** A picture for concrete words (🍞 bread), shown to beginners with the word. */
+  emoji?: string;
   definition: string;
   family: FamilyForm[];
   /** Irregular forms accepted as answers: broke, bought, was born, gave up. */

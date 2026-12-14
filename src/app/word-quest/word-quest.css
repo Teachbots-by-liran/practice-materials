@@ -365,3 +365,6 @@
 .wq-match-btn.done { border-color: var(--good); background: var(--good-soft); color: var(--good); opacity: .55; }
 .wq-spell-boxes { text-align: center; font-size: 26px; background: none; border: 0; }
 .wq-spell-boxes .wq-boxes i { background: var(--surface); border: 2px solid var(--line); width: 1.3em; height: 1.6em; }
+
+.wq-emoji { font-size: 52px; line-height: 1; }
+@media (min-width: 1024px) and (min-height: 600px) { .wq-emoji { font-size: 64px; } }

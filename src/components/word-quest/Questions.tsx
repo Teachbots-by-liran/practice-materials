@@ -65,7 +65,12 @@ export function MeetScreen({
       <>
         <div className="wq-eyebrow">{star ? t("⭐ Extra word · guess first", "⭐ מילה נוספת · נחשו קודם") : t("New word · guess first", "מילה חדשה · נחשו קודם")}</div>
         <div className="wq-word-row">
-          <h1 className="wq-big-word">{entry.word}</h1>
+          {entry.emoji && (
+          <span className="wq-emoji" aria-hidden="true">
+            {entry.emoji}
+          </span>
+        )}
+        <h1 className="wq-big-word">{entry.word}</h1>
           <span className="wq-pos">{entry.pos}</span>
         </div>
         <p className="wq-sentence">
@@ -99,6 +104,11 @@ export function MeetScreen({
     <>
       <div className="wq-eyebrow">{guessedRight ? t("Good guess!", "ניחוש טוב!") : t("Nice try. Guessing still helps you remember.", "ניסיון יפה. גם ניחוש עוזר לזכור.")}</div>
       <div className="wq-word-row">
+        {entry.emoji && (
+          <span className="wq-emoji" aria-hidden="true">
+            {entry.emoji}
+          </span>
+        )}
         <h1 className="wq-big-word">{entry.word}</h1>
         <span className="wq-pos">{entry.pos}</span>
         {typeof window !== "undefined" && "speechSynthesis" in window && (
@@ -783,6 +793,7 @@ export function MatchScreen({
                 tryPair(original, he);
               }}
             >
+              {entries[original].emoji && <span aria-hidden="true">{entries[original].emoji} </span>}
               {item}
             </button>
           ))}
@@ -847,7 +858,7 @@ export function SpellScreen({ entry, onAnswer, dock }: { entry: WordEntry; onAns
       <div className="wq-eyebrow">{t("Spell it", "איך כותבים באנגלית?")}</div>
       <h2 className="wq-prompt">{t("Build the English word for:", "בנו את המילה באנגלית:")}</h2>
       <p className="wq-sentence wq-he-prompt" dir="rtl" lang="he">
-        {entry.he}
+        {entry.emoji ? `${entry.he} ${entry.emoji}` : entry.he}
       </p>
       <p className="wq-sentence wq-spell-boxes">
         <Boxes answer={answer} typed={fillPattern(answer, typed)} ghostFirst={hinted} />
