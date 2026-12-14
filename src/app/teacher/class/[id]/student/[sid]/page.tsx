@@ -38,6 +38,14 @@ export default async function StudentPage({
           ← {d.classRoom.name}
         </Link>
         <h1 className="text-2xl font-bold text-gray-900 mt-1">{student.nickname}</h1>
+        <p className="text-sm text-gray-700">
+          PIN:{" "}
+          {student.pin ? (
+            <b className="font-mono">{student.pin}</b>
+          ) : (
+            <span className="text-gray-500">not known yet (it appears after their next sign-in, or reset it below)</span>
+          )}
+        </p>
         <p className="text-sm text-gray-500">
           Main list: {getList(config.mainListId)?.title}
           {config.extras.length > 0 && ` · extras: ${config.extras.map((e) => `${getList(e.listId)?.title} (${e.role})`).join(", ")}`}

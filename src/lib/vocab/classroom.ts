@@ -26,6 +26,8 @@ export interface Student {
   classId: string;
   nickname: string;
   pinHash: string;
+  /** The PIN itself, shown only in the teacher portal (students forget theirs). Filled in at the next sign-in for older accounts. */
+  pin?: string;
   groupId: string | null;
   createdAt: string;
   lastSeen: string | null;

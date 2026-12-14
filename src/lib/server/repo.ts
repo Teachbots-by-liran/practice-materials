@@ -76,7 +76,7 @@ export async function joinClass(
         `Someone in this class already uses the name “${existing.nickname}”. If that's you, your PIN is wrong. If not, pick another name.`,
       );
     }
-    const student = { ...existing, failedLogins: 0, lockedUntil: null, lastSeen: iso };
+    const student = { ...existing, pin, failedLogins: 0, lockedUntil: null, lastSeen: iso };
     await store.put("students", student);
     return { token: studentToken(student.id, classRoom.id), student, classRoom, created: false };
   }
@@ -86,6 +86,7 @@ export async function joinClass(
     classId: classRoom.id,
     nickname,
     pinHash: hashPin(pin),
+    pin,
     groupId: null,
     createdAt: iso,
     lastSeen: iso,
@@ -185,6 +186,7 @@ export async function updateStudent(
   if (changes.weeklyGoal !== undefined) next.weeklyGoal = changes.weeklyGoal;
   if (changes.pin) {
     next.pinHash = hashPin(changes.pin);
+    next.pin = changes.pin;
     next.failedLogins = 0;
     next.lockedUntil = null;
   }
@@ -201,6 +203,8 @@ export async function removeStudent(store: Store, sid: string): Promise<void> {
 export interface StudentSummary {
   id: string;
   nickname: string;
+  /** Teacher portal only. Unknown for older accounts until the student signs in again. */
+  pin: string | null;
   groupId: string | null;
   lastSeen: string | null;
   activeDays7: number;
@@ -245,6 +249,7 @@ export function summarize(student: Student, p: StudentProgress | null, config: S
   const s: StudentSummary = {
     id: student.id,
     nickname: student.nickname,
+    pin: student.pin ?? null,
     groupId: student.groupId,
     lastSeen: student.lastSeen,
     activeDays7,

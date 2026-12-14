@@ -32,6 +32,24 @@ describe("joining a class", () => {
     expect(again.student.id).toBe(first.student.id);
   });
 
+  it("keeps the PIN for the teacher: at joining, at the next sign-in of an older account, and after a reset", async () => {
+    const store = memoryStore();
+    const c = await createClass(store, "11-3");
+    const first = await joinClass(store, { code: c.joinCode, nickname: "Noa", pin: "1234" });
+    expect((await store.get<Student>("students", first.student.id))?.pin).toBe("1234");
+
+    // An account from before PINs were kept: filled in when the student signs in.
+    const older = { ...(await store.get<Student>("students", first.student.id))! };
+    delete older.pin;
+    await store.put("students", older);
+    await joinClass(store, { code: c.joinCode, nickname: "Noa", pin: "1234" });
+    expect((await store.get<Student>("students", first.student.id))?.pin).toBe("1234");
+
+    await updateStudent(store, first.student.id, { pin: "5678" });
+    const o = await classOverview(store, c.id, TODAY);
+    expect(o?.students[0].pin).toBe("5678");
+  });
+
   it("rejects a wrong PIN for a taken name and locks after 5 tries", async () => {
     const store = memoryStore();
     const c = await createClass(store, "11-3");

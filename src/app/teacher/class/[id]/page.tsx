@@ -115,6 +115,9 @@ export default async function ClassPage({ params, searchParams }: { params: Prom
               <thead className="text-left text-xs uppercase tracking-wide text-gray-500">
                 <tr className="border-b border-gray-100">
                   <th className="px-6 py-3 font-semibold">Student</th>
+                  <th className="px-3 py-3 font-semibold" title="Shown after the student's next sign-in for older accounts">
+                    PIN
+                  </th>
                   <th className="px-3 py-3 font-semibold">Group</th>
                   <th className="px-3 py-3 font-semibold">Last practice</th>
                   <th className="px-3 py-3 font-semibold">Days (7)</th>
@@ -136,6 +139,7 @@ export default async function ClassPage({ params, searchParams }: { params: Prom
                       </Link>
                       {s.pace && <span className="ml-2 text-xs text-indigo-700 bg-indigo-50 rounded px-1.5">{s.pace}</span>}
                     </td>
+                    <td className="px-3 py-2.5 font-mono tabular-nums">{s.pin ?? <span className="text-gray-400">–</span>}</td>
                     <td className="px-3 py-2.5 text-gray-600">{groups.find((g) => g.id === s.groupId)?.name ?? "–"}</td>
                     <td className="px-3 py-2.5 text-gray-600">{lastSeenText(s.lastSeen, today)}</td>
                     <td className="px-3 py-2.5 tabular-nums">{s.activeDays7}</td>
