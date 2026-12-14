@@ -113,7 +113,7 @@ export function LessonHome(props: LessonHomeProps) {
 
   return (
     <div className="wq-app">
-      <main className="wq-stage">
+      <main className="wq-stage wq-centered">
         <div className="wq-home-head">
           <div className="wq-logo">
             Word<span>Quest</span>
@@ -123,6 +123,7 @@ export function LessonHome(props: LessonHomeProps) {
           </span>
         </div>
 
+        <div className="wq-lesson-grid">
         {reached ? (
           <div className="wq-panel wq-today">
             <h2>{t("Lesson goal reached! 🎉", "הגעתם למטרה של השיעור! 🎉")}</h2>
@@ -153,6 +154,7 @@ export function LessonHome(props: LessonHomeProps) {
           </div>
         )}
 
+        <div className="wq-lesson-side">
         <CoursePanel progress={progress} list={list} day={day} />
 
         <div className="wq-panel">
@@ -168,6 +170,8 @@ export function LessonHome(props: LessonHomeProps) {
           <button className="wq-btn-link" style={{ textAlign: "start" }} onClick={props.onSignOut}>
             {t(`Not ${session.nickname}? Sign out`, `לא ⁨${session.nickname}⁩? התנתקות`)}
           </button>
+        </div>
+        </div>
         </div>
       </main>
       <footer className="wq-dock">
@@ -209,7 +213,7 @@ export function LessonEnd({ stats, onDone }: { stats: LessonStats | null; onDone
   const acc = stats && stats.answers ? Math.round((stats.correct / stats.answers) * 100) : null;
   return (
     <div className="wq-app">
-      <main className="wq-stage">
+      <main className="wq-stage wq-centered">
         <div className="wq-eyebrow">{t("The lesson is over", "השיעור הסתיים")}</div>
         <h1 className="wq-big-word" style={{ fontSize: 40 }}>
           {t("Well done!", "כל הכבוד!")}

@@ -37,7 +37,7 @@ export function Results({
 
   return (
     <div className="wq-app">
-      <main className="wq-stage">
+      <main className="wq-stage wq-centered">
         <div className="wq-eyebrow">{t("Session complete", "התרגול הסתיים")}</div>
         <h1 className="wq-big-word" style={{ fontSize: 40 }}>
           {acc >= 80 ? t("Brilliant work!", "עבודה מצוינת!") : acc >= 50 ? t("Solid session!", "תרגול טוב!") : t("Every session counts!", "כל תרגול עוזר!")}

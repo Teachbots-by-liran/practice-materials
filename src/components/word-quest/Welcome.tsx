@@ -121,7 +121,7 @@ export function JoinForm({
 
   return (
     <div className="wq-app">
-      <main className="wq-stage">
+      <main className="wq-stage wq-centered wq-narrow">
         {invite ? (
           <>
             <div className="wq-logo">

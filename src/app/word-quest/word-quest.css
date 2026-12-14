@@ -323,3 +323,33 @@
 .wq-waiting .wq-prompt, .wq-waiting .wq-sub { text-align: center; }
 .wq-pulse { width: 64px; height: 64px; border-radius: 50%; background: var(--brand); opacity: .85; animation: wq-pulse 1.6s ease-in-out infinite; }
 @keyframes wq-pulse { 50% { transform: scale(.7); opacity: .4; } }
+
+/* ── Computer room (the main way the app is used): a wide card, content in a centered
+   column, mouse-sized buttons, and simple screens centered on the page. ── */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .wq-app { width: min(1120px, 100%); height: min(840px, 100%); padding: 22px 56px 30px; }
+  .wq-top { width: 100%; max-width: 880px; margin-inline: auto; }
+  .wq-stage > *, .wq-dock { width: 100%; max-width: 880px; margin-inline: auto; }
+  .wq-dock { justify-items: center; }
+  .wq-dock > * { width: 100%; }
+  .wq-dock > .wq-btn, .wq-dock > .wq-btn-link { width: min(440px, 100%); }
+  .wq-dock > .wq-row { max-width: 640px; }
+  .wq-sheet { padding-inline: max(56px, calc((100% - 880px) / 2)); }
+  .wq-sheet .wq-btn { width: min(440px, 100%); justify-self: center; }
+  .wq-sheet .wq-row { max-width: 640px; width: 100%; justify-self: center; }
+  .wq-sheet .wq-row .wq-btn { width: auto; }
+
+  /* Screens with little on them sit in the middle of the card. */
+  .wq-centered > :first-child { margin-top: auto; }
+  .wq-centered > :last-child { margin-bottom: auto; }
+
+  /* Lesson home: today's goal beside course progress. */
+  .wq-lesson-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; }
+  .wq-lesson-grid .wq-today { min-height: 100%; align-content: center; padding: 28px; }
+  .wq-lesson-grid .wq-today h2 { font-size: 28px; }
+  .wq-lesson-grid .wq-today p { font-size: 18px; }
+  .wq-lesson-side { display: grid; gap: 18px; }
+  .wq-he-ui .wq-lesson-grid { direction: rtl; }
+  .wq-narrow > * { max-width: 520px; }
+}
+.wq-lesson-grid, .wq-lesson-side { display: grid; gap: 14px; }
