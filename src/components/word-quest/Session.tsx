@@ -51,6 +51,20 @@ const NICE = ["Nice!", "Spot on!", "You got it!", "Great recall!", "Yes!"];
 const NICE_HE = ["יפה!", "בדיוק!", "צדקתם!", "כל הכבוד!", "נכון!"];
 const MAX_RETRIES_PER_WORD = 2;
 
+/** The word's Hebrew meaning plus two other words' meanings, for beginners' first guess. */
+function hebrewGuess(entry: WordEntry, words: WordEntry[]): string[] {
+  const others = words.filter((w) => w.word !== entry.word && w.he && w.he !== entry.he);
+  // Stable per word, so the options don't change if the screen re-renders.
+  let seed = [...entry.word].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const picked: string[] = [];
+  while (picked.length < 2 && picked.length < others.length) {
+    seed = (seed * 1103515245 + 12345) >>> 0;
+    const he = others[seed % others.length].he;
+    if (!picked.includes(he)) picked.push(he);
+  }
+  return [entry.he, ...picked];
+}
+
 export function Session({ list: listProp, sourceOf, progress, plan, onProgress, onExit, onFinish }: Props) {
   // The session keeps the questions it started with. Reporting a question hides it from
   // future sessions, but items already planned for this one must still find it.
@@ -268,6 +282,7 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
       <MeetScreen
         entry={entry}
         star={plan.starWords.includes(entry.word)}
+        heGuess={hebrew ? hebrewGuess(entry, list.words) : undefined}
         dock={dock}
         onDone={() => {
           const p = progressRef.current;

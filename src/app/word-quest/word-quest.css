@@ -316,3 +316,4 @@
 }
 .wq-he-ui :is(.wq-quick, .wq-toast, .wq-lock-note, .wq-quick-he) { text-align: center; }
 .wq-quick-he { font-family: var(--he); font-size: 20px; font-weight: 500; color: var(--ink); margin-top: 4px; unicode-bidi: plaintext; }
+.wq .wq-opt-he { font-family: var(--he); font-size: 20px; font-weight: 500; text-align: right; }

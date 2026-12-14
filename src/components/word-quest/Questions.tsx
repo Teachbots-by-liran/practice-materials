@@ -37,11 +37,25 @@ function LockNote({ locked }: { locked: boolean }) {
 
 // ── Meet ───────────────────────────────────────────────────────────
 
-export function MeetScreen({ entry, star, onDone, dock }: { entry: WordEntry; star?: boolean; onDone: (guessedRight: boolean) => void; dock: Dock }) {
+export function MeetScreen({
+  entry,
+  star,
+  heGuess,
+  onDone,
+  dock,
+}: {
+  entry: WordEntry;
+  star?: boolean;
+  /** Beginner classes guess from Hebrew meanings: the right one first, then other words' meanings. */
+  heGuess?: string[];
+  onDone: (guessedRight: boolean) => void;
+  dock: Dock;
+}) {
   const [phase, setPhase] = useState<"guess" | "learn">("guess");
   const [picked, setPicked] = useState<number | null>(null);
-  const options = useShuffled(entry.meet.options, entry.word);
-  const guessedRight = picked === entry.meet.answer;
+  const guess = heGuess ? { options: heGuess, answer: 0 } : entry.meet;
+  const options = useShuffled(guess.options, entry.word);
+  const guessedRight = picked === guess.answer;
   const markedWord = entry.meet.sentence.match(/\{([^}]+)\}/)?.[1] ?? entry.word;
   const t = useT();
   const hebrew = useHebrewUI();
@@ -63,7 +77,9 @@ export function MeetScreen({ entry, star, onDone, dock }: { entry: WordEntry; st
             {options.map(({ item, original }) => (
               <button
                 key={original}
-                className={`wq-opt ${picked !== null && original === entry.meet.answer ? "right" : ""} ${picked === original && original !== entry.meet.answer ? "picked" : ""}`}
+                className={`wq-opt ${heGuess ? "wq-opt-he" : ""} ${picked !== null && original === guess.answer ? "right" : ""} ${picked === original && original !== guess.answer ? "picked" : ""}`}
+                dir={heGuess ? "rtl" : undefined}
+                lang={heGuess ? "he" : undefined}
                 disabled={picked !== null}
                 onClick={() => {
                   setPicked(original);
