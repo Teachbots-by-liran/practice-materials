@@ -62,9 +62,9 @@ export async function startLessonAction(f: FormData) {
 export async function endLessonAction(f: FormData) {
   const store = await teacherStore();
   const classId = str(f, "classId");
-  await endLesson(store, classId);
+  const lessonId = await endLesson(store, classId);
   revalidatePath(`/teacher/class/${classId}`);
-  redirect(`/teacher/class/${classId}`);
+  redirect(lessonId ? `/teacher/class/${classId}/lesson/${lessonId}` : `/teacher/class/${classId}`);
 }
 
 /** New words in the running lesson, for the class or (with studentId) one student. */

@@ -12,7 +12,9 @@ import {
   getMe,
   joinClass,
   lessonForStudent,
+  lessonReport,
   liveLesson,
+  pastLessons,
   setLessonGoal,
   startLesson,
   JoinError,
@@ -45,8 +47,24 @@ describe("lessons", () => {
     expect(live.students[0]).toMatchObject({ nickname: "Noa", status: "working", goalOverride: 3 });
     expect(live.students[0].stats?.done).toBe(4);
 
-    await endLesson(store, c.id, new Date("2026-12-14T08:40:00Z"));
+    // Two students miss "afraid": it shows up on the board.
+    const dan = await joinClass(store, { code: c.joinCode, nickname: "Dan", pin: "1234" });
+    const miss = (word: string) => ({ date: "2026-12-14", word, questionId: `${word}-e1`, correct: false, hinted: false, tooFast: false, ms: 3000 });
+    await saveStudentProgress(store, noa.student.id, c.id, { ...p, answers: [miss("afraid")] });
+    await saveStudentProgress(store, dan.student.id, c.id, { ...emptyProgress("Dan", "band3-starter"), lesson: { ...p.lesson, lastAt: "2026-12-14T08:05:30Z" }, answers: [miss("afraid")] });
+    const board = (await liveLesson(store, c.id, new Date("2026-12-14T08:06:00Z")))!.board;
+    expect(board[0]).toMatchObject({ word: "afraid", students: 2 });
+
+    const lid = await endLesson(store, c.id, new Date("2026-12-14T08:40:00Z"));
+    expect(lid).toBe(info.id);
     expect((await lessonForStudent(store, noa.student.id, c.id))?.lesson).toBeNull();
+    // The report: present students and hardest words; saved for good a few minutes later.
+    const r1 = (await lessonReport(store, lid!, new Date("2026-12-14T08:41:00Z")))!;
+    expect(r1.report.students.filter((s) => s.stats)).toHaveLength(2);
+    expect(r1.report.hardest[0].word).toBe("afraid");
+    expect(r1.record.snapshot).toBeNull();
+    await lessonReport(store, lid!, new Date("2026-12-14T08:50:00Z"));
+    expect((await pastLessons(store, c.id))[0].snapshot?.students).toHaveLength(2);
     // The next lesson continues the lesson count.
     await startLesson(store, c.id, null, new Date("2026-12-17T08:00:00Z"));
     expect((await lessonForStudent(store, noa.student.id, c.id))!.lesson!.day).toBe("2026-12-15");

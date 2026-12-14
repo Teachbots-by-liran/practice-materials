@@ -2,7 +2,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
-import { AVAILABLE_LISTS, classOverview } from "@/lib/server/repo";
+import { AVAILABLE_LISTS, classOverview, pastLessons } from "@/lib/server/repo";
 import { getStore } from "@/lib/server/store";
 import type { Assignment, Group } from "@/lib/vocab/classroom";
 import { dayKey } from "@/lib/vocab/dates";
@@ -47,7 +47,7 @@ export default async function ClassPage({ params, searchParams }: { params: Prom
   const store = getStore();
   if (!store) return <p>Classes aren&apos;t set up.</p>;
   const today = dayKey();
-  const o = await classOverview(store, id, today);
+  const [o, lessons] = await Promise.all([classOverview(store, id, today), pastLessons(store, id)]);
   if (!o) notFound();
   const { classRoom, students, groups, assignments, hardest } = o;
   const names = new Map(students.map((s) => [s.id, s.nickname]));
@@ -128,6 +128,30 @@ export default async function ClassPage({ params, searchParams }: { params: Prom
           </form>
         )}
       </section>
+
+      {/* Past lessons */}
+      {lessons.length > 0 && (
+        <section className="section-card">
+          <h2 className="section-title">Past lessons</h2>
+          <ul className="divide-y divide-gray-100 text-sm">
+            {lessons.slice(0, 12).map((l) => {
+              const present = l.snapshot?.students.filter((s) => s.stats).length;
+              return (
+                <li key={l.id}>
+                  <Link href={`/teacher/class/${classRoom.id}/lesson/${l.id}`} className="flex justify-between gap-4 py-2 hover:text-indigo-700">
+                    <span className="font-semibold">
+                      {new Date(l.startedAt).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Jerusalem" })}
+                      {" · "}
+                      {new Date(l.startedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jerusalem" })}
+                    </span>
+                    <span className="text-gray-500">{present === undefined ? "Report →" : `${present} students · Report →`}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       {/* Numbers */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

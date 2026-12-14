@@ -8,7 +8,7 @@ import fs from "fs";
 import path from "path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-export type Collection = "classes" | "groups" | "students" | "progress" | "assignments" | "flags" | "hidden";
+export type Collection = "classes" | "groups" | "students" | "progress" | "assignments" | "flags" | "hidden" | "lessons";
 
 export interface Row {
   id: string;

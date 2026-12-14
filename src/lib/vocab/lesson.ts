@@ -27,6 +27,37 @@ export interface PastLesson {
   endedAt: string;
 }
 
+/** A lesson that ended, with the report the teacher sees. */
+export interface LessonRecord {
+  id: string;
+  classId: string;
+  day: string;
+  startedAt: string;
+  endedAt: string;
+  /** Saved a few minutes after the lesson, once every student's last answers have synced. */
+  snapshot: LessonReport | null;
+}
+
+export interface LessonReport {
+  students: { id: string; nickname: string; stats: LessonStats | null }[];
+  /** Words the class got wrong most often in this lesson. */
+  hardest: WordTrouble[];
+}
+
+export interface WordTrouble {
+  word: string;
+  he: string;
+  /** Wrong answers, and how many different students made them. */
+  wrong: number;
+  students: number;
+  tries: number;
+}
+
+/** The lesson's date in Israel (answers are saved with the student's local date). */
+export function lessonDate(startedAt: string): string {
+  return new Date(startedAt).toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
+}
+
 /** What a student's app knows about the running lesson. */
 export interface LessonInfo {
   id: string;

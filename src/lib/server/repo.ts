@@ -20,10 +20,14 @@ import {
   liveStatus,
   nextLessonDay,
   strugglingReasons,
+  lessonDate,
   type Lesson,
   type LessonInfo,
+  type LessonRecord,
+  type LessonReport,
   type LessonStats,
   type LiveStatus,
+  type WordTrouble,
 } from "@/lib/vocab/lesson";
 import { mergeProgress } from "@/lib/vocab/merge";
 import { streak } from "@/lib/vocab/progress";
@@ -475,11 +479,16 @@ export async function startLesson(store: Store, classId: string, newWords: numbe
   await store.put("classes", { ...c, lesson });
 }
 
-export async function endLesson(store: Store, classId: string, now = new Date()): Promise<void> {
+/** Ends the running lesson and returns its id (for the report), or null if none was running. */
+export async function endLesson(store: Store, classId: string, now = new Date()): Promise<string | null> {
   const c = await store.get<ClassRoom>("classes", classId);
-  if (!c?.lesson) return;
+  if (!c?.lesson) return null;
   const { id, day, startedAt } = c.lesson;
-  await store.put("classes", { ...c, lesson: null, lastLesson: { id, day, startedAt, endedAt: now.toISOString() } });
+  const endedAt = now.toISOString();
+  await store.put("classes", { ...c, lesson: null, lastLesson: { id, day, startedAt, endedAt } });
+  const record: LessonRecord = { id, classId, day, startedAt, endedAt, snapshot: null };
+  await store.put("lessons", record);
+  return id;
 }
 
 /** The number of new words in this lesson: for the whole class (sid null) or one student. null = automatic. */
@@ -533,5 +542,65 @@ export async function liveLesson(store: Store, classId: string, now = new Date()
       };
     })
     .sort((a, b) => a.nickname.localeCompare(b.nickname));
-  return { className: c.name, lesson, students: list, now: now.toISOString() };
+  // "Explain on the board": words at least 2 students in this lesson are getting wrong.
+  const present = lesson ? students.filter((s) => byStudent.get(s.id)?.lesson?.id === lesson.id).map((s) => byStudent.get(s.id) ?? null) : [];
+  const board = lesson ? troubleWords(present, lessonDate(lesson.startedAt)) : [];
+  return { className: c.name, lesson, students: list, board, now: now.toISOString() };
+}
+
+// ── Lesson reports and the class's trouble words ───────────────────
+
+/** Words many students are getting wrong: from answers on the lesson's date. */
+export function troubleWords(progress: (StudentProgress | null)[], date: string, min = 2): WordTrouble[] {
+  const byWord = new Map<string, { wrong: number; tries: number; students: Set<number> }>();
+  progress.forEach((p, i) => {
+    for (const a of p?.answers ?? []) {
+      if (a.date !== date) continue;
+      const w = byWord.get(a.word) ?? { wrong: 0, tries: 0, students: new Set<number>() };
+      w.tries++;
+      if (!a.correct) {
+        w.wrong++;
+        w.students.add(i);
+      }
+      byWord.set(a.word, w);
+    }
+  });
+  const heOf = new Map(WORD_LISTS.flatMap((l) => l.words.map((w) => [w.word, w.he] as const)));
+  return [...byWord.entries()]
+    .filter(([, w]) => w.students.size >= min)
+    .map(([word, w]) => ({ word, he: heOf.get(word) ?? "", wrong: w.wrong, students: w.students.size, tries: w.tries }))
+    .sort((a, b) => b.students - a.students || b.wrong - a.wrong)
+    .slice(0, 8);
+}
+
+/** The report's numbers, from the students' saved progress. */
+async function buildReport(store: Store, record: LessonRecord): Promise<LessonReport> {
+  const [students, rows] = await Promise.all([store.list<Student>("students", record.classId), store.list<ProgressRow>("progress", record.classId)]);
+  const byStudent = new Map(rows.map((r) => [r.id, r.data]));
+  const list = students
+    .map((s) => {
+      const p = byStudent.get(s.id);
+      return { id: s.id, nickname: s.nickname, stats: p?.lesson?.id === record.id ? p.lesson : null };
+    })
+    .sort((a, b) => a.nickname.localeCompare(b.nickname));
+  const present = list.filter((s) => s.stats).map((s) => byStudent.get(s.id) ?? null);
+  return { students: list, hardest: troubleWords(present, lessonDate(record.startedAt), 1) };
+}
+
+/** Saves the report this long after the lesson ends (students' last answers sync within seconds). */
+const SNAPSHOT_AFTER_MS = 3 * 60_000;
+
+export async function lessonReport(store: Store, lessonId: string, now = new Date()) {
+  const record = await store.get<LessonRecord>("lessons", lessonId);
+  if (!record) return null;
+  if (record.snapshot) return { record, report: record.snapshot };
+  const report = await buildReport(store, record);
+  if (now.getTime() - new Date(record.endedAt).getTime() > SNAPSHOT_AFTER_MS) {
+    await store.put("lessons", { ...record, snapshot: report });
+  }
+  return { record, report };
+}
+
+export async function pastLessons(store: Store, classId: string): Promise<LessonRecord[]> {
+  return (await store.list<LessonRecord>("lessons", classId)).sort((a, b) => b.startedAt.localeCompare(a.startedAt));
 }

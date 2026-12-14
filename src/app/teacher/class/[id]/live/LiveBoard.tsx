@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import type { LiveStudent } from "@/lib/server/repo";
-import type { Lesson } from "@/lib/vocab/lesson";
+import type { Lesson, WordTrouble } from "@/lib/vocab/lesson";
 
 interface Live {
   className: string;
   lesson: Lesson | null;
   students: LiveStudent[];
+  board: WordTrouble[];
   now: string;
 }
 
@@ -137,6 +138,30 @@ export function LiveBoard({ classId, endAction, goalAction, startAction }: { cla
             <button className="rounded-xl bg-gray-900 text-white text-sm font-semibold px-4 py-2 hover:bg-gray-700">End lesson</button>
           </form>
         </div>
+      </section>
+
+      <section className="section-card">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="section-title !mb-2">Explain on the board</h2>
+          <span className="text-xs text-gray-500">Words at least 2 students got wrong in this lesson</span>
+        </div>
+        {live.board.length ? (
+          <ul className="flex flex-wrap gap-3">
+            {live.board.map((w) => (
+              <li key={w.word} className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2.5">
+                <div className="text-lg font-bold text-gray-900">{w.word}</div>
+                <div className="text-sm text-gray-700" dir="rtl" lang="he">
+                  {w.he}
+                </div>
+                <div className="text-xs text-gray-500 mt-0.5">
+                  {w.students} students · {w.wrong} wrong of {w.tries}
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-gray-500">Nothing yet. Words show up here when several students miss them.</p>
+        )}
       </section>
 
       {struggling.length > 0 && (
