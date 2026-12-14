@@ -717,3 +717,168 @@ export function WriteScreen({ entry, onDone, dock }: { entry: WordEntry; onDone:
     </>
   );
 }
+
+// ── Beginners: matching game ───────────────────────────────────────
+
+/** Match each English word to its Hebrew meaning. Click one, then the other (either order). */
+export function MatchScreen({
+  entries,
+  onDone,
+}: {
+  entries: WordEntry[];
+  onDone: (results: { word: string; correct: boolean }[], ms: number) => void;
+}) {
+  const t = useT();
+  const key = entries.map((e) => e.word).join("|");
+  const english = useShuffled(entries.map((e) => e.word), `${key}:en`);
+  const hebrew = useShuffled(entries.map((e) => e.he), `${key}:he`);
+  const [en, setEn] = useState<number | null>(null);
+  const [he, setHe] = useState<number | null>(null);
+  const [matched, setMatched] = useState<number[]>([]);
+  const [wrong, setWrong] = useState<[number, number] | null>(null);
+  const missed = useRef(new Set<number>());
+  const { elapsed } = useLockAndTimer(0);
+
+  const tryPair = (a: number | null, b: number | null) => {
+    if (a === null || b === null) return;
+    if (a === b) {
+      const next = [...matched, a];
+      setMatched(next);
+      setEn(null);
+      setHe(null);
+      if (next.length === entries.length) {
+        setTimeout(() => onDone(entries.map((e, i) => ({ word: e.word, correct: !missed.current.has(i) })), elapsed()), 400);
+      }
+    } else {
+      missed.current.add(a);
+      setWrong([a, b]);
+      setTimeout(() => {
+        setWrong(null);
+        setEn(null);
+        setHe(null);
+      }, 600);
+    }
+  };
+
+  const cls = (side: "en" | "he", i: number) => {
+    if (matched.includes(i)) return "done";
+    if (wrong && wrong[side === "en" ? 0 : 1] === i) return "wrong";
+    return (side === "en" ? en : he) === i ? "picked" : "";
+  };
+
+  return (
+    <>
+      <div className="wq-eyebrow">{t("Matching game", "משחק התאמה")}</div>
+      <h2 className="wq-prompt">{t("Match each word to its meaning", "התאימו כל מילה לפירוש שלה")}</h2>
+      <p className="wq-sub">{t("Click a word, then its meaning.", "לחצו על מילה, ואז על הפירוש שלה.")}</p>
+      <div className="wq-match">
+        <div className="wq-match-col">
+          {english.map(({ item, original }) => (
+            <button
+              key={original}
+              className={`wq-match-btn ${cls("en", original)}`}
+              disabled={matched.includes(original) || !!wrong}
+              onClick={() => {
+                setEn(original);
+                tryPair(original, he);
+              }}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+        <div className="wq-match-col">
+          {hebrew.map(({ item, original }) => (
+            <button
+              key={original}
+              dir="rtl"
+              lang="he"
+              className={`wq-match-btn wq-match-he ${cls("he", original)}`}
+              disabled={matched.includes(original) || !!wrong}
+              onClick={() => {
+                setHe(original);
+                tryPair(en, original);
+              }}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── Beginners: Hebrew → English with letter tiles ──────────────────
+
+export function SpellScreen({ entry, onAnswer, dock }: { entry: WordEntry; onAnswer: (r: AnswerResult) => void; dock: Dock }) {
+  const t = useT();
+  const answer = entry.word.toLowerCase();
+  const answerLetters = answer.replace(/[^a-z]/g, "");
+  const [typed, setTyped] = useState("");
+  const [used, setUsed] = useState<number[]>([]);
+  const [hinted, setHinted] = useState(false);
+  const [result, setResult] = useState<"ok" | "no" | null>(null);
+  const { elapsed } = useLockAndTimer(0);
+  const tiles = useMemo(() => {
+    const letters = [...answerLetters];
+    for (let i = 0; i < 2; i++) letters.push(DECOY_LETTERS[Math.floor(Math.random() * DECOY_LETTERS.length)]);
+    for (let i = letters.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [letters[i], letters[j]] = [letters[j], letters[i]];
+    }
+    return letters;
+  }, [answerLetters]);
+
+  const tap = (i: number) => {
+    if (result || used.includes(i)) return;
+    const next = typed + tiles[i];
+    setUsed([...used, i]);
+    setTyped(next);
+    if (next.length === answerLetters.length) {
+      const correct = next === answerLetters;
+      setResult(correct ? "ok" : "no");
+      onAnswer({ correct, hinted, ms: elapsed(), chars: 0, format: "tiles", production: true, correctText: entry.word });
+    }
+  };
+
+  return (
+    <>
+      <div className="wq-eyebrow">{t("Spell it", "איך כותבים באנגלית?")}</div>
+      <h2 className="wq-prompt">{t("Build the English word for:", "בנו את המילה באנגלית:")}</h2>
+      <p className="wq-sentence wq-he-prompt" dir="rtl" lang="he">
+        {entry.he}
+      </p>
+      <p className="wq-sentence wq-spell-boxes">
+        <Boxes answer={answer} typed={fillPattern(answer, typed)} ghostFirst={hinted} />
+      </p>
+      {dock(
+        <>
+          <div className="wq-tiles">
+            {tiles.map((l, i) => (
+              <button key={i} className={`wq-tile ${used.includes(i) ? "used" : ""}`} onClick={() => tap(i)} aria-label={l}>
+                {l}
+              </button>
+            ))}
+          </div>
+          <div className="wq-row">
+            <button className="wq-btn wq-btn-ghost" disabled={hinted || !!result || typed.length > 0} onClick={() => setHinted(true)}>
+              {t("💡 First letter", "💡 האות הראשונה")}
+            </button>
+            <button
+              className="wq-btn wq-btn-ghost"
+              disabled={!used.length || !!result}
+              onClick={() => {
+                setUsed(used.slice(0, -1));
+                setTyped(typed.slice(0, -1));
+              }}
+              aria-label="Delete last letter"
+            >
+              {t("⌫ Undo", "⌫ מחיקה")}
+            </button>
+          </div>
+        </>,
+      )}
+    </>
+  );
+}

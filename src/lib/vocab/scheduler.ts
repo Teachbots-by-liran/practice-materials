@@ -183,6 +183,10 @@ export type SessionItem =
   | { kind: "q"; word: string; qid: string; mode?: "typed" | "tiles"; retry?: boolean }
   | { kind: "bank"; items: { word: string; qid: string }[]; distractors: string[] }
   | { kind: "write"; word: string }
+  /** Beginners: match English words to their Hebrew meanings. */
+  | { kind: "match"; words: string[] }
+  /** Beginners: see the Hebrew meaning, build the English word from letter tiles. */
+  | { kind: "spell"; word: string }
   | { kind: "boss"; items: { word: string; qid: string }[] };
 
 export type BudgetReason = "normal" | "catch-up" | "struggling" | "goal-met" | "list-done" | "extra";
@@ -339,14 +343,55 @@ export function buildSession(main: WordList, p: StudentProgress, today: string, 
   };
 
   const queue = [...reviews];
-  for (const w of fresh) {
-    items.push({ kind: "meet", word: w.word });
-    const r = queue.shift();
-    if (r) ask(r.word, "review");
-    ask(w.word, "recognize");
+  if (opts.simple && fresh.length) {
+    // Beginners: every new word about 8 times, in rounds over all of today's words, so
+    // the other new words come in between two encounters with the same word.
+    // meet → meaning → gap → matching → true/false → Hebrew-to-English tiles → chat tiles → boss.
+    const words = fresh.map((w) => w.word);
+    const review = () => {
+      const r = queue.shift();
+      if (r) ask(r.word, "review");
+    };
+    const askType = (word: string, type: QuestionType): boolean => {
+      const pool = (entries.get(word)?.questions ?? []).filter((q) => q.type === type && q.level !== "advanced" && !used.has(q.id));
+      if (!pool.length) return false;
+      const q = pool[Math.floor(rng() * pool.length)];
+      used.add(q.id);
+      items.push({ kind: "q", word, qid: q.id });
+      return true;
+    };
+    // Meet each word, and check the previous one's meaning in between: meet 1, meet 2, check 1, meet 3, check 2…
+    const check = (w: string) => {
+      if (!askType(w, "meaning")) ask(w, "recognize");
+    };
+    words.forEach((w, i) => {
+      items.push({ kind: "meet", word: w });
+      if (i > 0) check(words[i - 1]);
+      review();
+    });
+    check(words[words.length - 1]);
+    for (const w of words) {
+      askType(w, "cloze");
+      review();
+    }
+    items.push(...matchItems(words, list, p, rng));
+    for (const w of words) {
+      askType(w, "swipe");
+      review();
+    }
+    for (const w of words) items.push({ kind: "spell", word: w });
+    for (const r of queue) ask(r.word, "review");
+    for (const w of words) ask(w, "produce", "tiles");
+  } else {
+    for (const w of fresh) {
+      items.push({ kind: "meet", word: w.word });
+      const r = queue.shift();
+      if (r) ask(r.word, "review");
+      ask(w.word, "recognize");
+    }
+    for (const r of queue) ask(r.word, "review");
+    for (const w of fresh) ask(w.word, "produce", "tiles");
   }
-  for (const r of queue) ask(r.word, "review");
-  for (const w of fresh) ask(w.word, "produce", "tiles");
 
   // Word bank: three gaps from this session's words, plus two decoys.
   const sessionWords = [...reviews.map((r) => r.word), ...fresh.map((w) => w.word)];
@@ -382,6 +427,21 @@ export function buildSession(main: WordList, p: StudentProgress, today: string, 
     starWords: starFresh.map((w) => w.word),
     reason: budget.reason,
   };
+}
+
+/** Matching games for today's new words: up to 5 pairs each, topped up with words met before. */
+function matchItems(words: string[], list: WordList, p: StudentProgress, rng: Rng): SessionItem[] {
+  const met = shuffle(
+    list.words.map((w) => w.word).filter((w) => p.words[w] && !words.includes(w)),
+    rng,
+  );
+  const out: SessionItem[] = [];
+  for (let i = 0; i < words.length; i += 5) {
+    const group = words.slice(i, i + 5);
+    while (group.length < 4 && met.length) group.push(met.shift()!);
+    if (group.length >= 3) out.push({ kind: "match", words: group });
+  }
+  return out;
 }
 
 /** The student's trickiest words: most misses overall, topped up with today's words. */

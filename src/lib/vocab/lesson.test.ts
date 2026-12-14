@@ -34,6 +34,30 @@ describe("lessons", () => {
     expect(game.items[0].kind).toBe("boss");
   });
 
+  it("gives beginners about 8 spread-out encounters with each new word", () => {
+    const list = getList("easy-going-a")!;
+    const p = emptyProgress("Noa", list.id);
+    const plan = buildSession(list, p, "2026-12-14", seededRng(3), { newCount: 5, simple: true });
+    const positions = (word: string) =>
+      plan.items.flatMap((it, i) => {
+        if (it.kind === "meet" || it.kind === "spell" || it.kind === "q") return it.word === word ? [i] : [];
+        if (it.kind === "match") return it.words.includes(word) ? [i] : [];
+        if (it.kind === "boss") return it.items.some((x) => x.word === word) ? [i] : [];
+        return [];
+      });
+    expect(plan.items.filter((i) => i.kind === "match")).toHaveLength(1);
+    expect(plan.items.filter((i) => i.kind === "spell")).toHaveLength(5);
+    for (const w of plan.newWords) {
+      const at = positions(w);
+      expect(at.length).toBeGreaterThanOrEqual(7);
+      // Never twice in a row: other words come in between. (The matching game and boss
+      // round practise several words at once, so they're left out of this check.)
+      const single = at.filter((pos) => plan.items[pos].kind !== "match" && plan.items[pos].kind !== "boss");
+      const before = single;
+      before.slice(1).forEach((pos, k) => expect(pos - before[k]).toBeGreaterThan(1));
+    }
+  });
+
   it("tells the teacher who is idle, done or struggling", () => {
     const now = new Date("2026-12-14T08:10:00Z");
     const s = { ...emptyStats("L", "2026-12-14T08:09:00Z"), answers: 10, correct: 4, tooFast: 3 };

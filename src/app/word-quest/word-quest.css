@@ -353,3 +353,15 @@
   .wq-narrow > * { max-width: 520px; }
 }
 .wq-lesson-grid, .wq-lesson-side { display: grid; gap: 14px; }
+
+/* ── Beginners: matching game and spelling ── */
+.wq-match { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wq-match-col { display: grid; gap: 10px; align-content: start; }
+.wq-match-btn { min-height: 54px; border-radius: 14px; background: var(--surface); border: 2px solid var(--line); border-bottom-width: 4px; font-weight: 700; font-size: 18px; padding: 8px 14px; transition: background .15s, border-color .15s, opacity .3s; }
+.wq-match-btn.wq-match-he { font-family: var(--he); font-weight: 500; font-size: 20px; }
+.wq-match-btn:hover:not(:disabled) { border-color: var(--brand); }
+.wq-match-btn.picked { border-color: var(--brand); background: var(--sunk); }
+.wq-match-btn.wrong { border-color: var(--bad); background: var(--bad-soft); animation: wq-shake .3s; }
+.wq-match-btn.done { border-color: var(--good); background: var(--good-soft); color: var(--good); opacity: .55; }
+.wq-spell-boxes { text-align: center; font-size: 26px; background: none; border: 0; }
+.wq-spell-boxes .wq-boxes i { background: var(--surface); border: 2px solid var(--line); width: 1.3em; height: 1.6em; }

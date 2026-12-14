@@ -19,7 +19,7 @@ import type { AnswerResult } from "./answer";
 import { Boss, type BossQ } from "./Boss";
 import { buzz, confetti, playSound } from "./fx";
 import { useHebrewUI } from "./lang";
-import { BankScreen, ChoiceScreen, MeetScreen, PickScreen, ProduceScreen, SwipeScreen, WriteScreen } from "./Questions";
+import { BankScreen, ChoiceScreen, MatchScreen, MeetScreen, PickScreen, ProduceScreen, SpellScreen, SwipeScreen, WriteScreen } from "./Questions";
 
 export interface SessionSummary {
   xp: number;
@@ -372,6 +372,26 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
         }}
       />
     );
+  } else if (item?.kind === "match") {
+    const matchEntries = item.words.map((w) => entries.get(w)).filter((e): e is WordEntry => !!e);
+    screen = (
+      <MatchScreen
+        entries={matchEntries}
+        onDone={(results, ms) => {
+          // A word counts as right when it was matched without a mistake.
+          results.forEach((res) =>
+            record(res.word, `match:${res.word}`, { correct: res.correct, hinted: false, ms: ms / results.length, chars: 0, format: "meaning", production: false }),
+          );
+          results.filter((x) => !x.correct).forEach((x) => scheduleRetry(x.word));
+          const right = results.filter((x) => x.correct).length;
+          setFeedback({ kind: "quick", text: `${right}/${results.length}!` });
+          setTimeout(advance, 900);
+        }}
+      />
+    );
+  } else if (item?.kind === "spell") {
+    const entry = entries.get(item.word);
+    if (entry) screen = <SpellScreen entry={entry} dock={dock} onAnswer={onQuestionAnswer(entry.word, `spell:${entry.word}`)} />;
   } else if (item?.kind === "write") {
     const entry = entries.get(item.word)!;
     screen = (
