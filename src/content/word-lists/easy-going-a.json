@@ -17587,6 +17587,60 @@
             }
           ],
           "explain": "Things are interesting. People are interested: 'I'm interested in football'."
+        },
+        {
+          "id": "interesting-e7",
+          "type": "cloze",
+          "sentence": "This book is so {_}! I can't stop reading.",
+          "options": [
+            "interesting",
+            "low",
+            "lonely",
+            "loud"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "interesting-e8",
+          "type": "cloze",
+          "sentence": "The class trip was very {_}.",
+          "options": [
+            "interesting",
+            "lonely",
+            "low",
+            "last"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "interesting-e9",
+          "type": "swipe",
+          "sentence": "The museum was {interesting}. We learned a lot.",
+          "correct": true,
+          "explain": "Correct. Interesting = you want to know more."
+        },
+        {
+          "id": "interesting-e10",
+          "type": "swipe",
+          "sentence": "The movie was so {interesting} that I fell asleep.",
+          "correct": false,
+          "explain": "If you fell asleep, the movie was boring, not interesting."
+        },
+        {
+          "id": "interesting-e11",
+          "type": "chat",
+          "who": "Tamir",
+          "them": "Did you like the science class?",
+          "me": "I loved it! So {_} 🔬",
+          "answer": "interesting"
+        },
+        {
+          "id": "interesting-e12",
+          "type": "chat",
+          "who": "Sarit",
+          "them": "What's the book about?",
+          "me": "Animals in Africa. It's very {_}!",
+          "answer": "interesting"
         }
       ]
     },
@@ -17674,6 +17728,60 @@
           ],
           "answer": 0,
           "explain": "You get an invitation when someone invites you."
+        },
+        {
+          "id": "invite-e7",
+          "type": "cloze",
+          "sentence": "Can I {_} my friends to the party?",
+          "options": [
+            "invite",
+            "keep",
+            "kill",
+            "laugh"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "invite-e8",
+          "type": "cloze",
+          "sentence": "She {_} the whole class to her birthday.",
+          "options": [
+            "invited",
+            "laughed",
+            "kept",
+            "looked"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "invite-e9",
+          "type": "swipe",
+          "sentence": "We {invited} Grandma to dinner on Friday.",
+          "correct": true,
+          "explain": "Correct. Invite = ask someone to come."
+        },
+        {
+          "id": "invite-e10",
+          "type": "swipe",
+          "sentence": "I {invited} the floor after the party.",
+          "correct": false,
+          "explain": "You clean the floor. Invite means ask someone to come."
+        },
+        {
+          "id": "invite-e11",
+          "type": "chat",
+          "who": "Noam",
+          "them": "Are you going to Dana's party?",
+          "me": "Yes! She {_} me 🎉",
+          "answer": "invited"
+        },
+        {
+          "id": "invite-e12",
+          "type": "chat",
+          "who": "Leah",
+          "them": "Who's coming to your birthday?",
+          "me": "I want to {_} all my friends!",
+          "answer": "invite"
         }
       ]
     },
@@ -17772,6 +17880,60 @@
           ],
           "answer": 0,
           "explain": "'You did a great job' means you did it very well."
+        },
+        {
+          "id": "job-e8",
+          "type": "cloze",
+          "sentence": "My mom has a new {_} at the hospital.",
+          "options": [
+            "job",
+            "joke",
+            "list",
+            "luck"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "job-e9",
+          "type": "cloze",
+          "sentence": "Good {_}! You did it!",
+          "options": [
+            "job",
+            "list",
+            "meaning",
+            "hour"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "job-e10",
+          "type": "swipe",
+          "sentence": "My dad's {job} is to fix cars.",
+          "correct": true,
+          "explain": "Correct. A job is the work you do."
+        },
+        {
+          "id": "job-e11",
+          "type": "swipe",
+          "sentence": "I eat my {job} with a fork.",
+          "correct": false,
+          "explain": "A job is work. You eat food with a fork."
+        },
+        {
+          "id": "job-e12",
+          "type": "chat",
+          "who": "Ayelet",
+          "them": "What does your mom do?",
+          "me": "She's a doctor. She loves her {_} 🩺",
+          "answer": "job"
+        },
+        {
+          "id": "job-e13",
+          "type": "chat",
+          "who": "Shimon",
+          "them": "I cleaned the whole house!",
+          "me": "Great {_}! Thank you 😊",
+          "answer": "job"
         }
       ]
     },
@@ -17857,6 +18019,60 @@
           ],
           "answer": 0,
           "explain": "'I've just finished' means I finished a moment ago."
+        },
+        {
+          "id": "just-e7",
+          "type": "cloze",
+          "sentence": "I'm not hungry. I {_} ate.",
+          "options": [
+            "just",
+            "last",
+            "late",
+            "low"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "just-e8",
+          "type": "cloze",
+          "sentence": "It's {_} a game. Don't be sad.",
+          "options": [
+            "just",
+            "last",
+            "late",
+            "loud"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "just-e9",
+          "type": "swipe",
+          "sentence": "I {just} want some water, please.",
+          "correct": true,
+          "explain": "Correct. Just = only."
+        },
+        {
+          "id": "just-e10",
+          "type": "swipe",
+          "sentence": "I have a {just} dog at home.",
+          "correct": false,
+          "explain": "Just means only, or a short time ago. It's not a word for a dog."
+        },
+        {
+          "id": "just-e11",
+          "type": "chat",
+          "who": "Hagit",
+          "them": "Where are you? 🙂",
+          "me": "I {_} got home!",
+          "answer": "just"
+        },
+        {
+          "id": "just-e12",
+          "type": "chat",
+          "who": "Moshik",
+          "them": "Do you want pizza and fries?",
+          "me": "No thanks, {_} pizza.",
+          "answer": "just"
         }
       ]
     },
@@ -17964,6 +18180,60 @@
             }
           ],
           "explain": "Keep quiet, keep money, keep something clean. A video you send to a friend."
+        },
+        {
+          "id": "keep-e8",
+          "type": "cloze",
+          "sentence": "Can you {_} a secret?",
+          "options": [
+            "keep",
+            "kill",
+            "laugh",
+            "look"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "keep-e9",
+          "type": "cloze",
+          "sentence": "{_} your room clean, please.",
+          "options": [
+            "Keep",
+            "Kill",
+            "Laugh",
+            "Lose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "keep-e10",
+          "type": "swipe",
+          "sentence": "I {keep} my money in a box.",
+          "correct": true,
+          "explain": "Correct. Keep = have it in a place."
+        },
+        {
+          "id": "keep-e11",
+          "type": "swipe",
+          "sentence": "I {kept} to the beach on Saturday.",
+          "correct": false,
+          "explain": "Keep means have something. You went to the beach."
+        },
+        {
+          "id": "keep-e12",
+          "type": "chat",
+          "who": "Ella",
+          "them": "Can I have your old bike?",
+          "me": "No, sorry. I want to {_} it.",
+          "answer": "keep"
+        },
+        {
+          "id": "keep-e13",
+          "type": "chat",
+          "who": "Amichai",
+          "them": "Where are the photos?",
+          "me": "I {_} them in my room 📷",
+          "answer": "keep"
         }
       ]
     },
@@ -18053,6 +18323,60 @@
           ],
           "answer": 0,
           "explain": "'My feet are killing me' is a funny way to say they hurt a lot."
+        },
+        {
+          "id": "kill-e7",
+          "type": "cloze",
+          "sentence": "Bugs can {_} plants in the garden.",
+          "options": [
+            "kill",
+            "invite",
+            "know",
+            "laugh"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "kill-e8",
+          "type": "cloze",
+          "sentence": "Too much sun can {_} a plant.",
+          "options": [
+            "kill",
+            "laugh",
+            "invite",
+            "look"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "kill-e9",
+          "type": "swipe",
+          "sentence": "The cat {killed} a mouse.",
+          "correct": true,
+          "explain": "Correct. Kill = make a person or animal stop living."
+        },
+        {
+          "id": "kill-e10",
+          "type": "swipe",
+          "sentence": "I {killed} a cake for my brother's birthday.",
+          "correct": false,
+          "explain": "You make a cake. Kill means make something stop living."
+        },
+        {
+          "id": "kill-e11",
+          "type": "chat",
+          "who": "Yosi",
+          "them": "There's a big bug in my room!",
+          "me": "Don't {_} it! Take it outside.",
+          "answer": "kill"
+        },
+        {
+          "id": "kill-e12",
+          "type": "chat",
+          "who": "Galit",
+          "them": "Why are you sad?",
+          "me": "A big dog {_} our chicken 😢",
+          "answer": "killed"
         }
       ]
     },
@@ -18186,6 +18510,60 @@
           ],
           "answer": 0,
           "explain": "After 'don't', say know: I don't know."
+        },
+        {
+          "id": "know-e10",
+          "type": "cloze",
+          "sentence": "Do you {_} the answer?",
+          "options": [
+            "know",
+            "keep",
+            "kill",
+            "laugh"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "know-e11",
+          "type": "cloze",
+          "sentence": "I {_} Dan. He lives next to me.",
+          "options": [
+            "know",
+            "keep",
+            "kill",
+            "lose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "know-e12",
+          "type": "swipe",
+          "sentence": "I {know} all the words in this song!",
+          "correct": true,
+          "explain": "Correct. Know = have it in your head."
+        },
+        {
+          "id": "know-e13",
+          "type": "swipe",
+          "sentence": "I {know} my bike to school every day.",
+          "correct": false,
+          "explain": "Know means have in your head. You ride a bike."
+        },
+        {
+          "id": "know-e14",
+          "type": "chat",
+          "who": "Ronit",
+          "them": "What time is it?",
+          "me": "I don't {_}. Maybe 3?",
+          "answer": "know"
+        },
+        {
+          "id": "know-e15",
+          "type": "chat",
+          "who": "Yair",
+          "them": "Who is the new teacher?",
+          "me": "I don't {_} her yet.",
+          "answer": "know"
         }
       ]
     },
@@ -18282,6 +18660,60 @@
             }
           ],
           "explain": "Last can mean 'the one before now' or 'at the end'. For the future, say 'See you next week!'"
+        },
+        {
+          "id": "last-e7",
+          "type": "cloze",
+          "sentence": "This is the {_} day of school. Summer is here!",
+          "options": [
+            "last",
+            "late",
+            "loud",
+            "low"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "last-e8",
+          "type": "cloze",
+          "sentence": "We went to Eilat {_} summer.",
+          "options": [
+            "last",
+            "late",
+            "loud",
+            "lonely"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "last-e9",
+          "type": "swipe",
+          "sentence": "I was {last}. Everybody was faster than me.",
+          "correct": true,
+          "explain": "Correct. Last = at the end, after everyone."
+        },
+        {
+          "id": "last-e10",
+          "type": "swipe",
+          "sentence": "I was {last} because I came before everyone.",
+          "correct": false,
+          "explain": "If you came before everyone, you were first, not last."
+        },
+        {
+          "id": "last-e11",
+          "type": "chat",
+          "who": "Sarah",
+          "them": "When did you see Noa?",
+          "me": "I saw her {_} week.",
+          "answer": "last"
+        },
+        {
+          "id": "last-e12",
+          "type": "chat",
+          "who": "Matan",
+          "them": "Is this your first time in Haifa?",
+          "me": "No, I was here {_} year!",
+          "answer": "last"
         }
       ]
     },
@@ -18361,6 +18793,60 @@
           ],
           "answer": 0,
           "explain": "'Better late than never' means it's good that it happened, even if it's late."
+        },
+        {
+          "id": "late-e7",
+          "type": "cloze",
+          "sentence": "Hurry! We're {_} for school!",
+          "options": [
+            "late",
+            "last",
+            "loud",
+            "low"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "late-e8",
+          "type": "cloze",
+          "sentence": "I went to bed {_} last night.",
+          "options": [
+            "late",
+            "last",
+            "low",
+            "lonely"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "late-e9",
+          "type": "swipe",
+          "sentence": "The bus was {late}, so I waited 20 minutes.",
+          "correct": true,
+          "explain": "Correct. Late = after the right time."
+        },
+        {
+          "id": "late-e10",
+          "type": "swipe",
+          "sentence": "I came {late}, at 7, and the class starts at 8.",
+          "correct": false,
+          "explain": "If you came before the class started, you were early."
+        },
+        {
+          "id": "late-e11",
+          "type": "chat",
+          "who": "Netanel",
+          "them": "Where are you? The movie is starting!",
+          "me": "Sorry, I'm {_}! Two minutes 🏃",
+          "answer": "late"
+        },
+        {
+          "id": "late-e12",
+          "type": "chat",
+          "who": "Galia",
+          "them": "Why is your mom angry?",
+          "me": "I came home {_} last night 😬",
+          "answer": "late"
         }
       ]
     },
@@ -18446,6 +18932,60 @@
           ],
           "answer": 0,
           "explain": "'Laugh at someone' is not nice."
+        },
+        {
+          "id": "laugh-e7",
+          "type": "cloze",
+          "sentence": "The clown made all the kids {_}.",
+          "options": [
+            "laugh",
+            "list",
+            "let",
+            "lose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "laugh-e8",
+          "type": "cloze",
+          "sentence": "We {_} a lot at the funny movie.",
+          "options": [
+            "laughed",
+            "lost",
+            "left",
+            "kept"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "laugh-e9",
+          "type": "swipe",
+          "sentence": "My little sister {laughs} at everything!",
+          "correct": true,
+          "explain": "Correct. Laugh = say 'ha ha' when something is funny."
+        },
+        {
+          "id": "laugh-e10",
+          "type": "swipe",
+          "sentence": "The movie was so sad, everyone {laughed}.",
+          "correct": false,
+          "explain": "At a sad movie, people cry. They laugh at funny things."
+        },
+        {
+          "id": "laugh-e11",
+          "type": "chat",
+          "who": "Rina",
+          "them": "Why are you so happy?",
+          "me": "My friend told a funny story. I {_} a lot!",
+          "answer": "laughed"
+        },
+        {
+          "id": "laugh-e12",
+          "type": "chat",
+          "who": "Pnina",
+          "them": "Is your dad funny?",
+          "me": "Yes! He always makes me {_} 😂",
+          "answer": "laugh"
         }
       ]
     },
@@ -18578,6 +19118,60 @@
           ],
           "answer": 0,
           "explain": "'Leave me alone' means 'go away, please'."
+        },
+        {
+          "id": "leave-e10",
+          "type": "cloze",
+          "sentence": "We {_} at 8 for school.",
+          "options": [
+            "leave",
+            "let",
+            "laugh",
+            "look"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "leave-e11",
+          "type": "cloze",
+          "sentence": "Don't {_} your bag on the floor.",
+          "options": [
+            "leave",
+            "laugh",
+            "list",
+            "let"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "leave-e12",
+          "type": "swipe",
+          "sentence": "I {left} my phone at home!",
+          "correct": true,
+          "explain": "Correct. Leave = not take it with you."
+        },
+        {
+          "id": "leave-e13",
+          "type": "swipe",
+          "sentence": "I {leave} pizza for dinner. It was good.",
+          "correct": false,
+          "explain": "Leave means go away or not take something. You eat pizza."
+        },
+        {
+          "id": "leave-e14",
+          "type": "chat",
+          "who": "Anat",
+          "them": "Is Dan still at the party?",
+          "me": "No, he {_} an hour ago.",
+          "answer": "left"
+        },
+        {
+          "id": "leave-e15",
+          "type": "chat",
+          "who": "Itay",
+          "them": "When does the bus go?",
+          "me": "It {_} at 4 o'clock.",
+          "answer": "leaves"
         }
       ]
     },
@@ -18664,6 +19258,60 @@
           ],
           "answer": 0,
           "explain": "'Let's' = let us. 'Let's go!' = we all go together."
+        },
+        {
+          "id": "let-e7",
+          "type": "cloze",
+          "sentence": "{_} me help you!",
+          "options": [
+            "Let",
+            "Leave",
+            "Look",
+            "Laugh"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "let-e8",
+          "type": "cloze",
+          "sentence": "Mom doesn't {_} me play at night.",
+          "options": [
+            "let",
+            "leave",
+            "look",
+            "lose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "let-e9",
+          "type": "swipe",
+          "sentence": "Dad {lets} us stay up late on Friday.",
+          "correct": true,
+          "explain": "Correct. Let = say yes, you can."
+        },
+        {
+          "id": "let-e10",
+          "type": "swipe",
+          "sentence": "I {let} a glass of juice.",
+          "correct": false,
+          "explain": "Let means say yes to something. You drink a glass of juice."
+        },
+        {
+          "id": "let-e11",
+          "type": "chat",
+          "who": "Noa",
+          "them": "Can you come to the party?",
+          "me": "Yes! My parents {_} me go 🎉",
+          "answer": "let"
+        },
+        {
+          "id": "let-e12",
+          "type": "chat",
+          "who": "Gil",
+          "them": "Can I play with your new game?",
+          "me": "Sure, I'll {_} you play!",
+          "answer": "let"
         }
       ]
     },
@@ -18750,6 +19398,60 @@
           ],
           "answer": 0,
           "explain": "A wish list is a list of things you'd love to do or have."
+        },
+        {
+          "id": "list-e7",
+          "type": "cloze",
+          "sentence": "Write a {_} of things to buy.",
+          "options": [
+            "list",
+            "luck",
+            "late",
+            "last"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "list-e8",
+          "type": "cloze",
+          "sentence": "My name is first on the {_}.",
+          "options": [
+            "list",
+            "luck",
+            "loud",
+            "low"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "list-e9",
+          "type": "swipe",
+          "sentence": "I made a {list} of my friends for the party.",
+          "correct": true,
+          "explain": "Correct. A list is things you write, one under the other."
+        },
+        {
+          "id": "list-e10",
+          "type": "swipe",
+          "sentence": "I sit on a {list} at school.",
+          "correct": false,
+          "explain": "A list is things you write down. You sit on a chair."
+        },
+        {
+          "id": "list-e11",
+          "type": "chat",
+          "who": "Mira",
+          "them": "What do we need from the store?",
+          "me": "Look at the {_} on the fridge 📝",
+          "answer": "list"
+        },
+        {
+          "id": "list-e12",
+          "type": "chat",
+          "who": "Tomer",
+          "them": "Are you on the team?",
+          "me": "Yes! My name is on the {_}!",
+          "answer": "list"
         }
       ]
     },
@@ -18839,6 +19541,60 @@
           ],
           "answer": 0,
           "explain": "Alone = without people. Lonely = sad because you're alone."
+        },
+        {
+          "id": "lonely-e7",
+          "type": "cloze",
+          "sentence": "Grandpa lives alone. He feels {_}.",
+          "options": [
+            "lonely",
+            "loud",
+            "last",
+            "late"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lonely-e8",
+          "type": "cloze",
+          "sentence": "On my first day at the new school, I was {_}.",
+          "options": [
+            "lonely",
+            "luck",
+            "last",
+            "list"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lonely-e9",
+          "type": "swipe",
+          "sentence": "The new boy feels {lonely}. Let's talk to him.",
+          "correct": true,
+          "explain": "Correct. Lonely = sad because you're alone."
+        },
+        {
+          "id": "lonely-e10",
+          "type": "swipe",
+          "sentence": "I'm {lonely}! I have so many friends here.",
+          "correct": false,
+          "explain": "If you have many friends with you, you're not lonely."
+        },
+        {
+          "id": "lonely-e11",
+          "type": "chat",
+          "who": "Batel",
+          "them": "How is your grandma?",
+          "me": "She's OK, but a little {_}. Let's visit her!",
+          "answer": "lonely"
+        },
+        {
+          "id": "lonely-e12",
+          "type": "chat",
+          "who": "Ori",
+          "them": "Why do you want a dog?",
+          "me": "I'm {_} at home after school 🐶",
+          "answer": "lonely"
         }
       ]
     },
@@ -18968,6 +19724,60 @@
           ],
           "answer": 0,
           "explain": "'Look after' means take care of."
+        },
+        {
+          "id": "look-e10",
+          "type": "cloze",
+          "sentence": "{_} at the sky! It's so beautiful!",
+          "options": [
+            "Look",
+            "Leave",
+            "Lose",
+            "Let"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "look-e11",
+          "type": "cloze",
+          "sentence": "You {_} tired. Go to sleep.",
+          "options": [
+            "look",
+            "lose",
+            "leave",
+            "let"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "look-e12",
+          "type": "swipe",
+          "sentence": "Your new shoes {look} great!",
+          "correct": true,
+          "explain": "Correct. 'They look great' = they're nice to look at."
+        },
+        {
+          "id": "look-e13",
+          "type": "swipe",
+          "sentence": "I {look} music with my ears.",
+          "correct": false,
+          "explain": "You hear or listen to music. You look with your eyes."
+        },
+        {
+          "id": "look-e14",
+          "type": "chat",
+          "who": "Hen",
+          "them": "Why are you standing at the window?",
+          "me": "I'm {_} at the rain 🌧️",
+          "answer": "looking"
+        },
+        {
+          "id": "look-e15",
+          "type": "chat",
+          "who": "Dafi",
+          "them": "Do you like my new hat? 👒",
+          "me": "Yes! You {_} great!",
+          "answer": "look"
         }
       ]
     },
@@ -19108,6 +19918,60 @@
             }
           ],
           "explain": "You lose a game or your keys. A bus that left without you: 'I missed the bus'."
+        },
+        {
+          "id": "lose-e10",
+          "type": "cloze",
+          "sentence": "Don't {_} your keys again!",
+          "options": [
+            "lose",
+            "let",
+            "laugh",
+            "look"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lose-e11",
+          "type": "cloze",
+          "sentence": "Our team {_} the game 2 to 0.",
+          "options": [
+            "lost",
+            "laughed",
+            "let",
+            "looked"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lose-e12",
+          "type": "swipe",
+          "sentence": "I always {lose} my pens at school.",
+          "correct": true,
+          "explain": "Correct. Lose = not find something."
+        },
+        {
+          "id": "lose-e13",
+          "type": "swipe",
+          "sentence": "We {lost} the game. We're the champions!",
+          "correct": false,
+          "explain": "If you lose, you're not the champions."
+        },
+        {
+          "id": "lose-e14",
+          "type": "chat",
+          "who": "Shai",
+          "them": "Why are you sad?",
+          "me": "We {_} the game today 😞",
+          "answer": "lost"
+        },
+        {
+          "id": "lose-e15",
+          "type": "chat",
+          "who": "Yael",
+          "them": "Where's your hat?",
+          "me": "I don't know. I always {_} things!",
+          "answer": "lose"
         }
       ]
     },
@@ -19193,6 +20057,60 @@
           ],
           "answer": 0,
           "explain": "'Read out loud' means read so other people can hear."
+        },
+        {
+          "id": "loud-e7",
+          "type": "cloze",
+          "sentence": "The music is too {_}! I can't hear you.",
+          "options": [
+            "loud",
+            "last",
+            "lonely",
+            "late"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "loud-e8",
+          "type": "cloze",
+          "sentence": "Please don't be {_}. The baby is sleeping.",
+          "options": [
+            "loud",
+            "last",
+            "list",
+            "lonely"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "loud-e9",
+          "type": "swipe",
+          "sentence": "The concert was so {loud}! My ears hurt!",
+          "correct": true,
+          "explain": "Correct. Loud = a lot of noise."
+        },
+        {
+          "id": "loud-e10",
+          "type": "swipe",
+          "sentence": "Shh! Be {loud}. Dad is sleeping.",
+          "correct": false,
+          "explain": "When someone is sleeping, be quiet, not loud."
+        },
+        {
+          "id": "loud-e11",
+          "type": "chat",
+          "who": "Lior",
+          "them": "Why are you closing the window?",
+          "me": "The street is so {_}!",
+          "answer": "loud"
+        },
+        {
+          "id": "loud-e12",
+          "type": "chat",
+          "who": "Hadar",
+          "them": "Can you hear me?",
+          "me": "Yes, you're very {_} 😂",
+          "answer": "loud"
         }
       ]
     },
@@ -19279,6 +20197,60 @@
           ],
           "answer": 0,
           "explain": "A low voice is quiet."
+        },
+        {
+          "id": "low-e7",
+          "type": "cloze",
+          "sentence": "The table is very {_}. It's for little kids.",
+          "options": [
+            "low",
+            "loud",
+            "lonely",
+            "late"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "low-e8",
+          "type": "cloze",
+          "sentence": "The price is very {_}: only 5 shekels!",
+          "options": [
+            "low",
+            "loud",
+            "lonely",
+            "late"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "low-e9",
+          "type": "swipe",
+          "sentence": "The bird is flying {low} over the sea.",
+          "correct": true,
+          "explain": "Correct. Low = not high, near the ground."
+        },
+        {
+          "id": "low-e10",
+          "type": "swipe",
+          "sentence": "The mountain is very {low}. It's so high!",
+          "correct": false,
+          "explain": "If it's so high, it's not low."
+        },
+        {
+          "id": "low-e11",
+          "type": "chat",
+          "who": "Avi",
+          "them": "Why didn't you buy the shoes?",
+          "me": "The price was {_}, but I didn't like them.",
+          "answer": "low"
+        },
+        {
+          "id": "low-e12",
+          "type": "chat",
+          "who": "Reut",
+          "them": "How was your grade?",
+          "me": "{_}. Only 50 😞",
+          "answer": "Low"
         }
       ]
     },
@@ -19358,6 +20330,60 @@
           ],
           "answer": 0,
           "explain": "'By luck' means it just happened, you didn't work for it."
+        },
+        {
+          "id": "luck-e7",
+          "type": "cloze",
+          "sentence": "Good {_} on your test!",
+          "options": [
+            "luck",
+            "list",
+            "last",
+            "look"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "luck-e8",
+          "type": "cloze",
+          "sentence": "I found 50 shekels! What {_}!",
+          "options": [
+            "luck",
+            "list",
+            "look",
+            "last"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "luck-e9",
+          "type": "swipe",
+          "sentence": "We had good {luck}: it didn't rain at all.",
+          "correct": true,
+          "explain": "Correct. Luck = good things just happen."
+        },
+        {
+          "id": "luck-e10",
+          "type": "swipe",
+          "sentence": "I put {luck} in my coffee.",
+          "correct": false,
+          "explain": "Luck is good things that just happen. You put milk in coffee."
+        },
+        {
+          "id": "luck-e11",
+          "type": "chat",
+          "who": "Gali",
+          "them": "My game starts in 5 minutes!",
+          "me": "Good {_}! ⚽",
+          "answer": "luck"
+        },
+        {
+          "id": "luck-e12",
+          "type": "chat",
+          "who": "Yaron",
+          "them": "How did you win?",
+          "me": "Just {_}, I think 😅",
+          "answer": "luck"
         }
       ]
     },
@@ -19460,6 +20486,60 @@
             }
           ],
           "explain": "We make noise, make mistakes, make someone happy. But we do homework, not make it."
+        },
+        {
+          "id": "make-e7",
+          "type": "cloze",
+          "sentence": "Let's {_} a cake for Mom!",
+          "options": [
+            "make",
+            "meet",
+            "might",
+            "mean"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "make-e8",
+          "type": "cloze",
+          "sentence": "My grandma {_} the best cookies.",
+          "options": [
+            "makes",
+            "meets",
+            "means",
+            "looks"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "make-e9",
+          "type": "swipe",
+          "sentence": "I {made} a card for my teacher.",
+          "correct": true,
+          "explain": "Correct. Make = build or cook something new."
+        },
+        {
+          "id": "make-e10",
+          "type": "swipe",
+          "sentence": "I {made} my friend at the park yesterday.",
+          "correct": false,
+          "explain": "You meet a friend. Make means build or cook something new."
+        },
+        {
+          "id": "make-e11",
+          "type": "chat",
+          "who": "Inbal",
+          "them": "What's that smell? 😋",
+          "me": "I'm {_} pancakes!",
+          "answer": "making"
+        },
+        {
+          "id": "make-e12",
+          "type": "chat",
+          "who": "Tzvika",
+          "them": "Who drew this picture?",
+          "me": "I {_} it in art class!",
+          "answer": "made"
         }
       ]
     },
@@ -19550,6 +20630,60 @@
           ],
           "answer": 0,
           "explain": "After he, she or it: makes friends."
+        },
+        {
+          "id": "make friends-e7",
+          "type": "cloze",
+          "sentence": "It's easy to {_} at summer camp.",
+          "options": [
+            "make friends",
+            "make fun of",
+            "meet",
+            "might"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "make friends-e8",
+          "type": "cloze",
+          "sentence": "My little brother {_} everywhere he goes.",
+          "options": [
+            "makes friends",
+            "makes fun of",
+            "meets",
+            "means"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "make friends-e9",
+          "type": "swipe",
+          "sentence": "At my new school, I {made friends} fast.",
+          "correct": true,
+          "explain": "Correct. Make friends = find new friends."
+        },
+        {
+          "id": "make friends-e10",
+          "type": "swipe",
+          "sentence": "I {made friends} a big sandwich.",
+          "correct": false,
+          "explain": "Make friends means find new friends. You make a sandwich."
+        },
+        {
+          "id": "make friends-e11",
+          "type": "chat",
+          "who": "Ruthie",
+          "them": "How was your first day at school?",
+          "me": "Great! I {_} with two girls 😊",
+          "answer": "made friends"
+        },
+        {
+          "id": "make friends-e12",
+          "type": "chat",
+          "who": "Neri",
+          "them": "Is it hard in a new city?",
+          "me": "A little. It's hard to {_}.",
+          "answer": "make friends"
         }
       ]
     },
@@ -19640,6 +20774,60 @@
           ],
           "answer": 0,
           "explain": "Making fun of yourself (in a nice way) can be funny and friendly."
+        },
+        {
+          "id": "make fun of-e7",
+          "type": "cloze",
+          "sentence": "It's not nice to {_} people.",
+          "options": [
+            "make fun of",
+            "make friends",
+            "meet",
+            "look"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "make fun of-e8",
+          "type": "cloze",
+          "sentence": "They {_} his old shoes. He was sad.",
+          "options": [
+            "made fun of",
+            "made friends",
+            "met",
+            "meant"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "make fun of-e9",
+          "type": "swipe",
+          "sentence": "Don't {make fun of} her. She's new here.",
+          "correct": true,
+          "explain": "Correct. Make fun of = laugh at someone to make them feel bad."
+        },
+        {
+          "id": "make fun of-e10",
+          "type": "swipe",
+          "sentence": "We {made fun of} the beach. What a great day!",
+          "correct": false,
+          "explain": "Make fun of means laugh at someone, not nicely. You had fun at the beach."
+        },
+        {
+          "id": "make fun of-e11",
+          "type": "chat",
+          "who": "Sigal",
+          "them": "Why is Ben crying?",
+          "me": "Some kids {_} him 😠",
+          "answer": "made fun of"
+        },
+        {
+          "id": "make fun of-e12",
+          "type": "chat",
+          "who": "Avraham",
+          "them": "Why don't you sing in class?",
+          "me": "Because they {_} me!",
+          "answer": "make fun of"
         }
       ]
     },
@@ -19729,6 +20917,60 @@
           ],
           "answer": 0,
           "explain": "Grade has two meanings: a school year, or a test number."
+        },
+        {
+          "id": "meaning-e7",
+          "type": "cloze",
+          "sentence": "What is the {_} of 'happy'?",
+          "options": [
+            "meaning",
+            "might",
+            "meet",
+            "list"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "meaning-e8",
+          "type": "cloze",
+          "sentence": "Look in the dictionary to find the {_}.",
+          "options": [
+            "meaning",
+            "luck",
+            "low",
+            "job"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "meaning-e9",
+          "type": "swipe",
+          "sentence": "The {meaning} of 'big' is 'very large'.",
+          "correct": true,
+          "explain": "Correct. The meaning is what a word says."
+        },
+        {
+          "id": "meaning-e10",
+          "type": "swipe",
+          "sentence": "I ate the {meaning} for lunch.",
+          "correct": false,
+          "explain": "A meaning is what a word says. You eat food."
+        },
+        {
+          "id": "meaning-e11",
+          "type": "chat",
+          "who": "Ilan",
+          "them": "What does 'tall' mean?",
+          "me": "I don't know the {_}. Let's ask!",
+          "answer": "meaning"
+        },
+        {
+          "id": "meaning-e12",
+          "type": "chat",
+          "who": "Ayala",
+          "them": "This word has two meanings!",
+          "me": "Yes! Each {_} is different.",
+          "answer": "meaning"
         }
       ]
     },
@@ -19827,6 +21069,60 @@
           ],
           "answer": 0,
           "explain": "Meet can also mean come together as a group."
+        },
+        {
+          "id": "meet-e8",
+          "type": "cloze",
+          "sentence": "Nice to {_} you!",
+          "options": [
+            "meet",
+            "make",
+            "might",
+            "mean"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "meet-e9",
+          "type": "cloze",
+          "sentence": "Let's {_} at the park at 5.",
+          "options": [
+            "meet",
+            "make",
+            "might",
+            "lose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "meet-e10",
+          "type": "swipe",
+          "sentence": "I {met} my best friend at camp.",
+          "correct": true,
+          "explain": "Correct. Meet = see someone, often for the first time."
+        },
+        {
+          "id": "meet-e11",
+          "type": "swipe",
+          "sentence": "I {met} a cake for Mom.",
+          "correct": false,
+          "explain": "You make a cake. Meet means see a person."
+        },
+        {
+          "id": "meet-e12",
+          "type": "chat",
+          "who": "Lihi",
+          "them": "Where do you want to see each other?",
+          "me": "Let's {_} at the mall!",
+          "answer": "meet"
+        },
+        {
+          "id": "meet-e13",
+          "type": "chat",
+          "who": "Doron",
+          "them": "Do you know my brother?",
+          "me": "No, I never {_} him.",
+          "answer": "met"
         }
       ]
     },
@@ -19914,6 +21210,60 @@
           ],
           "answer": 0,
           "explain": "'He might be angry' = maybe he's angry."
+        },
+        {
+          "id": "might-e7",
+          "type": "cloze",
+          "sentence": "Take a coat. It {_} rain.",
+          "options": [
+            "might",
+            "make",
+            "meet",
+            "mean"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "might-e8",
+          "type": "cloze",
+          "sentence": "I {_} come to the party. I don't know yet.",
+          "options": [
+            "might",
+            "make",
+            "meet",
+            "must"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "might-e9",
+          "type": "swipe",
+          "sentence": "We {might} go to the beach if it's sunny.",
+          "correct": true,
+          "explain": "Correct. Might = maybe."
+        },
+        {
+          "id": "might-e10",
+          "type": "swipe",
+          "sentence": "I {might} a sandwich every day.",
+          "correct": false,
+          "explain": "Might needs a verb after it: 'I might eat'. It means maybe."
+        },
+        {
+          "id": "might-e11",
+          "type": "chat",
+          "who": "Orit",
+          "them": "Are you coming tomorrow?",
+          "me": "I {_}. I'm not sure yet.",
+          "answer": "might"
+        },
+        {
+          "id": "might-e12",
+          "type": "chat",
+          "who": "Aharon",
+          "them": "Will it be cold tonight?",
+          "me": "It {_} be. Take a jacket!",
+          "answer": "might"
         }
       ]
     }
