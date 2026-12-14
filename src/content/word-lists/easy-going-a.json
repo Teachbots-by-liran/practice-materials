@@ -14065,6 +14065,60 @@
           ],
           "answer": 0,
           "explain": "'What's going on?' means 'What's happening?'"
+        },
+        {
+          "id": "go on-e7",
+          "type": "cloze",
+          "sentence": "Please {_}. I'm listening.",
+          "options": [
+            "go on",
+            "go out",
+            "get up",
+            "give up"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "go on-e8",
+          "type": "cloze",
+          "sentence": "The rain {_} all day.",
+          "options": [
+            "went on",
+            "went out",
+            "got up",
+            "gave up"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "go on-e9",
+          "type": "swipe",
+          "sentence": "The teacher stopped, then {went on} with the lesson.",
+          "correct": true,
+          "explain": "Correct. Go on = don't stop."
+        },
+        {
+          "id": "go on-e10",
+          "type": "swipe",
+          "sentence": "I {go on} my shoes before school.",
+          "correct": false,
+          "explain": "You put on shoes. Go on means don't stop."
+        },
+        {
+          "id": "go on-e11",
+          "type": "chat",
+          "who": "Tair",
+          "them": "Should I tell you the end of the story?",
+          "me": "Yes, {_}! What happened?",
+          "answer": "go on"
+        },
+        {
+          "id": "go on-e12",
+          "type": "chat",
+          "who": "Raphael",
+          "them": "Is the party over?",
+          "me": "No, it {_} until 12!",
+          "answer": "goes on"
         }
       ]
     },
@@ -14157,6 +14211,60 @@
           ],
           "answer": 0,
           "explain": "When lights go out, they stop working."
+        },
+        {
+          "id": "go out-e7",
+          "type": "cloze",
+          "sentence": "Let's {_} for pizza tonight!",
+          "options": [
+            "go out",
+            "go on",
+            "give up",
+            "get up"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "go out-e8",
+          "type": "cloze",
+          "sentence": "We {_} with friends every Thursday.",
+          "options": [
+            "go out",
+            "get up",
+            "give up",
+            "get along"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "go out-e9",
+          "type": "swipe",
+          "sentence": "On Friday night, we {go out} to the beach.",
+          "correct": true,
+          "explain": "Correct. Go out = leave home to have fun."
+        },
+        {
+          "id": "go out-e10",
+          "type": "swipe",
+          "sentence": "I {went out} the car with soap and water.",
+          "correct": false,
+          "explain": "You wash a car. Go out means leave home to have fun."
+        },
+        {
+          "id": "go out-e11",
+          "type": "chat",
+          "who": "Edna",
+          "them": "Do you want to stay home tonight?",
+          "me": "No! Let's {_} 🎉",
+          "answer": "go out"
+        },
+        {
+          "id": "go out-e12",
+          "type": "chat",
+          "who": "Rafi",
+          "them": "Where were you last night?",
+          "me": "I {_} with my friends to the mall.",
+          "answer": "went out"
         }
       ]
     },
@@ -14244,6 +14352,60 @@
           ],
           "answer": 0,
           "explain": "Number 1 gets a gold medal."
+        },
+        {
+          "id": "gold medal-e7",
+          "type": "cloze",
+          "sentence": "She won the {_} in swimming!",
+          "options": [
+            "gold medal",
+            "grade",
+            "garden",
+            "hair"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "gold medal-e8",
+          "type": "cloze",
+          "sentence": "Number 1 gets a {_}.",
+          "options": [
+            "gold medal",
+            "hotel",
+            "garden",
+            "hair"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "gold medal-e9",
+          "type": "swipe",
+          "sentence": "He was the best, so he got the {gold medal}.",
+          "correct": true,
+          "explain": "Correct. The gold medal is for number 1."
+        },
+        {
+          "id": "gold medal-e10",
+          "type": "swipe",
+          "sentence": "I came last and got the {gold medal}.",
+          "correct": false,
+          "explain": "The gold medal is for number 1, not the last."
+        },
+        {
+          "id": "gold medal-e11",
+          "type": "chat",
+          "who": "Ofira",
+          "them": "Did your team win the game?",
+          "me": "Yes! We got the {_} 🥇",
+          "answer": "gold medal"
+        },
+        {
+          "id": "gold medal-e12",
+          "type": "chat",
+          "who": "Itzhak",
+          "them": "What's in the box?",
+          "me": "My {_} from the sports day!",
+          "answer": "gold medal"
         }
       ]
     },
@@ -14373,6 +14535,60 @@
           ],
           "answer": 0,
           "explain": "Grade is also something teachers do: they grade tests."
+        },
+        {
+          "id": "grade-e10",
+          "type": "cloze",
+          "sentence": "My sister is in fourth {_}.",
+          "options": [
+            "grade",
+            "garden",
+            "glasses",
+            "hair"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "grade-e11",
+          "type": "cloze",
+          "sentence": "I got a good {_} on my English test!",
+          "options": [
+            "grade",
+            "garden",
+            "hour",
+            "hotel"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "grade-e12",
+          "type": "swipe",
+          "sentence": "I'm in eighth {grade} this year.",
+          "correct": true,
+          "explain": "Correct. A grade is a school year."
+        },
+        {
+          "id": "grade-e13",
+          "type": "swipe",
+          "sentence": "I drank a {grade} of milk.",
+          "correct": false,
+          "explain": "A grade is a school year or a test number. You drink a glass of milk."
+        },
+        {
+          "id": "grade-e14",
+          "type": "chat",
+          "who": "Michal",
+          "them": "What did you get on the test?",
+          "me": "A great {_}: 95! 🎉",
+          "answer": "grade"
+        },
+        {
+          "id": "grade-e15",
+          "type": "chat",
+          "who": "Yehuda",
+          "them": "Which class are you in?",
+          "me": "I'm in seventh {_}.",
+          "answer": "grade"
         }
       ]
     },
@@ -14461,6 +14677,60 @@
           ],
           "answer": 0,
           "explain": "Gymnastics is one sport: we say 'gymnastics is'."
+        },
+        {
+          "id": "gymnastics-e7",
+          "type": "cloze",
+          "sentence": "My sister loves {_}. She can stand on her hands!",
+          "options": [
+            "gymnastics",
+            "glasses",
+            "gardens",
+            "grades"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "gymnastics-e8",
+          "type": "cloze",
+          "sentence": "You need to be strong for {_}.",
+          "options": [
+            "gymnastics",
+            "glasses",
+            "hair",
+            "hotels"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "gymnastics-e9",
+          "type": "swipe",
+          "sentence": "In {gymnastics}, you jump and turn in the air.",
+          "correct": true,
+          "explain": "Correct. Gymnastics is a sport where you move your body."
+        },
+        {
+          "id": "gymnastics-e10",
+          "type": "swipe",
+          "sentence": "I eat {gymnastics} with a spoon.",
+          "correct": false,
+          "explain": "Gymnastics is a sport, not food."
+        },
+        {
+          "id": "gymnastics-e11",
+          "type": "chat",
+          "who": "Noga",
+          "them": "Why are you so strong?",
+          "me": "I train in {_} after school 🤸",
+          "answer": "gymnastics"
+        },
+        {
+          "id": "gymnastics-e12",
+          "type": "chat",
+          "who": "Erez",
+          "them": "What sport does your sister do?",
+          "me": "She does {_}. She's amazing!",
+          "answer": "gymnastics"
         }
       ]
     },
@@ -14543,6 +14813,60 @@
           ],
           "answer": 0,
           "explain": "Long hair = all the hair on your head (no -s). 'A hair' = one."
+        },
+        {
+          "id": "hair-e7",
+          "type": "cloze",
+          "sentence": "I wash my {_} every night.",
+          "options": [
+            "hair",
+            "hour",
+            "hotel",
+            "grade"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hair-e8",
+          "type": "cloze",
+          "sentence": "Mom cut my {_} short for the summer.",
+          "options": [
+            "hair",
+            "hour",
+            "hope",
+            "hotel"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hair-e9",
+          "type": "swipe",
+          "sentence": "My dad has no {hair} on his head.",
+          "correct": true,
+          "explain": "Correct. Hair grows on your head."
+        },
+        {
+          "id": "hair-e10",
+          "type": "swipe",
+          "sentence": "I eat {hair} for breakfast.",
+          "correct": false,
+          "explain": "Hair grows on your head. It's not food."
+        },
+        {
+          "id": "hair-e11",
+          "type": "chat",
+          "who": "Mirit",
+          "them": "You look different today!",
+          "me": "I cut my {_} 💇",
+          "answer": "hair"
+        },
+        {
+          "id": "hair-e12",
+          "type": "chat",
+          "who": "Golan",
+          "them": "Why are you late?",
+          "me": "Sorry! I was drying my {_}.",
+          "answer": "hair"
         }
       ]
     },
@@ -14622,6 +14946,60 @@
           ],
           "answer": 0,
           "explain": "'Bad things happen' = sometimes bad things come, and it's OK."
+        },
+        {
+          "id": "happen-e7",
+          "type": "cloze",
+          "sentence": "What {_} to your arm?",
+          "options": [
+            "happened",
+            "hated",
+            "hoped",
+            "hugged"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "happen-e8",
+          "type": "cloze",
+          "sentence": "When did it {_}?",
+          "options": [
+            "happen",
+            "hate",
+            "hope",
+            "hug"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "happen-e9",
+          "type": "swipe",
+          "sentence": "Something funny {happened} in class today.",
+          "correct": true,
+          "explain": "Correct. 'What happened?' asks about something that was."
+        },
+        {
+          "id": "happen-e10",
+          "type": "swipe",
+          "sentence": "I {happen} my friends every day.",
+          "correct": false,
+          "explain": "Happen is for things that are or were. You meet or see friends."
+        },
+        {
+          "id": "happen-e11",
+          "type": "chat",
+          "who": "Nurit",
+          "them": "Why is everyone running? 😮",
+          "me": "I don't know what {_}!",
+          "answer": "happened"
+        },
+        {
+          "id": "happen-e12",
+          "type": "chat",
+          "who": "Shira",
+          "them": "What will we do if it rains?",
+          "me": "Don't worry. It won't {_}.",
+          "answer": "happen"
         }
       ]
     },
@@ -14707,6 +15085,60 @@
           ],
           "answer": 0,
           "explain": "'I hate to say this, but…' is a nice way to say something bad."
+        },
+        {
+          "id": "hate-e7",
+          "type": "cloze",
+          "sentence": "I {_} getting up early!",
+          "options": [
+            "hate",
+            "hope",
+            "hug",
+            "happen"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hate-e8",
+          "type": "cloze",
+          "sentence": "My cat {_} water.",
+          "options": [
+            "hates",
+            "hopes",
+            "happens",
+            "hugs"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hate-e9",
+          "type": "swipe",
+          "sentence": "My brother {hates} vegetables. He never eats them.",
+          "correct": true,
+          "explain": "Correct. Hate = not like at all."
+        },
+        {
+          "id": "hate-e10",
+          "type": "swipe",
+          "sentence": "I {hate} chocolate. I eat it every day!",
+          "correct": false,
+          "explain": "If you eat it every day, you love it. You don't hate it."
+        },
+        {
+          "id": "hate-e11",
+          "type": "chat",
+          "who": "Batya",
+          "them": "Do you want to go to the dentist with me? 😬",
+          "me": "No way! I {_} the dentist!",
+          "answer": "hate"
+        },
+        {
+          "id": "hate-e12",
+          "type": "chat",
+          "who": "Uri",
+          "them": "Do you like winter?",
+          "me": "No, I {_} the cold 🥶",
+          "answer": "hate"
         }
       ]
     },
@@ -14809,6 +15241,60 @@
             }
           ],
           "explain": "We 'have fun' at a party. 'Make fun of' someone is laughing at them, so 'made fun at the party' is wrong."
+        },
+        {
+          "id": "have fun-e7",
+          "type": "cloze",
+          "sentence": "Did you {_} at the party?",
+          "options": [
+            "have fun",
+            "have to",
+            "hate",
+            "hope"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "have fun-e8",
+          "type": "cloze",
+          "sentence": "We always {_} at the beach.",
+          "options": [
+            "have fun",
+            "have to",
+            "hurt",
+            "happen"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "have fun-e9",
+          "type": "swipe",
+          "sentence": "The kids {had fun} at the water park.",
+          "correct": true,
+          "explain": "Correct. Have fun = enjoy, have a good time."
+        },
+        {
+          "id": "have fun-e10",
+          "type": "swipe",
+          "sentence": "I {had fun} because the day was so boring.",
+          "correct": false,
+          "explain": "A boring day isn't fun."
+        },
+        {
+          "id": "have fun-e11",
+          "type": "chat",
+          "who": "Hani",
+          "them": "How was the trip?",
+          "me": "We {_}! It was great 😄",
+          "answer": "had fun"
+        },
+        {
+          "id": "have fun-e12",
+          "type": "chat",
+          "who": "Dor",
+          "them": "I'm going to the concert tonight!",
+          "me": "Great! {_} tonight!",
+          "answer": "Have fun"
         }
       ]
     },
@@ -14901,6 +15387,60 @@
           ],
           "answer": 0,
           "explain": "'Don't have to' = you don't need to (but you can if you want)."
+        },
+        {
+          "id": "have to-e7",
+          "type": "cloze",
+          "sentence": "I {_} go to school tomorrow.",
+          "options": [
+            "have to",
+            "have fun",
+            "hate",
+            "hope"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "have to-e8",
+          "type": "cloze",
+          "sentence": "You {_} wear a hat in the sun.",
+          "options": [
+            "have to",
+            "have fun",
+            "hug",
+            "hate"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "have to-e9",
+          "type": "swipe",
+          "sentence": "I'm sick, so I {have to} stay home.",
+          "correct": true,
+          "explain": "Correct. Have to = must."
+        },
+        {
+          "id": "have to-e10",
+          "type": "swipe",
+          "sentence": "I {have to} a dog and a cat.",
+          "correct": false,
+          "explain": "Have to needs a verb after it: 'I have to go'. For pets, say 'I have a dog'."
+        },
+        {
+          "id": "have to-e11",
+          "type": "chat",
+          "who": "Ziva",
+          "them": "Can you play now?",
+          "me": "No, I {_} help my mom 😕",
+          "answer": "have to"
+        },
+        {
+          "id": "have to-e12",
+          "type": "chat",
+          "who": "Amiram",
+          "them": "Why are you running?",
+          "me": "I {_} be at school at 8! 🏃",
+          "answer": "have to"
         }
       ]
     },
@@ -14991,6 +15531,60 @@
           ],
           "answer": 0,
           "explain": "Sleep is good for your body, so it's healthy."
+        },
+        {
+          "id": "healthy-e7",
+          "type": "cloze",
+          "sentence": "Vegetables are {_} food.",
+          "options": [
+            "healthy",
+            "hungry",
+            "high",
+            "happen"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "healthy-e8",
+          "type": "cloze",
+          "sentence": "Eat fruit and sleep well to stay {_}.",
+          "options": [
+            "healthy",
+            "hungry",
+            "high",
+            "hate"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "healthy-e9",
+          "type": "swipe",
+          "sentence": "Water is {healthy}. Drink a lot!",
+          "correct": true,
+          "explain": "Correct. Healthy = good for your body."
+        },
+        {
+          "id": "healthy-e10",
+          "type": "swipe",
+          "sentence": "Eating fast food every day is {healthy}.",
+          "correct": false,
+          "explain": "Fast food every day is not good for your body."
+        },
+        {
+          "id": "healthy-e11",
+          "type": "chat",
+          "who": "Gil",
+          "them": "Why do you eat so many apples? 🍎",
+          "me": "Because they're {_}!",
+          "answer": "healthy"
+        },
+        {
+          "id": "healthy-e12",
+          "type": "chat",
+          "who": "Sima",
+          "them": "How's your grandpa?",
+          "me": "He's great and {_}, thanks!",
+          "answer": "healthy"
         }
       ]
     },
@@ -15088,6 +15682,60 @@
             }
           ],
           "explain": "For people, we say tall, not high. High is for mountains, planes and numbers."
+        },
+        {
+          "id": "high-e7",
+          "type": "cloze",
+          "sentence": "The plane is flying very {_}.",
+          "options": [
+            "high",
+            "hungry",
+            "healthy",
+            "hour"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "high-e8",
+          "type": "cloze",
+          "sentence": "Mount Hermon is very {_}.",
+          "options": [
+            "high",
+            "hungry",
+            "healthy",
+            "hate"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "high-e9",
+          "type": "swipe",
+          "sentence": "The cat jumped on a {high} wall.",
+          "correct": true,
+          "explain": "Correct. High = far up."
+        },
+        {
+          "id": "high-e10",
+          "type": "swipe",
+          "sentence": "My grade was very {high}: only 30.",
+          "correct": false,
+          "explain": "30 is a low grade, not a high one."
+        },
+        {
+          "id": "high-e11",
+          "type": "chat",
+          "who": "Elad",
+          "them": "Can you get the ball from the tree?",
+          "me": "No, it's too {_} 😕",
+          "answer": "high"
+        },
+        {
+          "id": "high-e12",
+          "type": "chat",
+          "who": "Yaffa",
+          "them": "Was the price OK?",
+          "me": "No, it was very {_} 💸",
+          "answer": "high"
         }
       ]
     },
@@ -15178,6 +15826,60 @@
           ],
           "answer": 0,
           "explain": "In the high jump, athletes jump up and over on their back."
+        },
+        {
+          "id": "high jump-e7",
+          "type": "cloze",
+          "sentence": "He won the {_} at the sports day.",
+          "options": [
+            "high jump",
+            "high school",
+            "hotel",
+            "hour"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "high jump-e8",
+          "type": "cloze",
+          "sentence": "In the {_}, you jump over a long stick.",
+          "options": [
+            "high jump",
+            "hotel",
+            "hiking",
+            "hair"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "high jump-e9",
+          "type": "swipe",
+          "sentence": "She jumped so high in the {high jump}!",
+          "correct": true,
+          "explain": "Correct. In the high jump, you jump up very high."
+        },
+        {
+          "id": "high jump-e10",
+          "type": "swipe",
+          "sentence": "I cooked pasta in the {high jump}.",
+          "correct": false,
+          "explain": "The high jump is a sport where you jump, not a place to cook."
+        },
+        {
+          "id": "high jump-e11",
+          "type": "chat",
+          "who": "Avner",
+          "them": "What's your favorite sport at school?",
+          "me": "The {_}! I love jumping.",
+          "answer": "high jump"
+        },
+        {
+          "id": "high jump-e12",
+          "type": "chat",
+          "who": "Lea",
+          "them": "Why are you so happy?",
+          "me": "I was first in the {_}! 🥇",
+          "answer": "high jump"
         }
       ]
     },
@@ -15264,6 +15966,60 @@
           ],
           "answer": 0,
           "explain": "'In high school' means when they were 15 to 18, at school."
+        },
+        {
+          "id": "high school-e7",
+          "type": "cloze",
+          "sentence": "After grade 9, I'm going to {_}.",
+          "options": [
+            "high school",
+            "high jump",
+            "hotel",
+            "hiking"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "high school-e8",
+          "type": "cloze",
+          "sentence": "Kids are 15 to 18 in {_}.",
+          "options": [
+            "high school",
+            "high jump",
+            "hiking",
+            "hair"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "high school-e9",
+          "type": "swipe",
+          "sentence": "My mom met my dad in {high school}.",
+          "correct": true,
+          "explain": "Correct. High school is the school for kids 15 to 18."
+        },
+        {
+          "id": "high school-e10",
+          "type": "swipe",
+          "sentence": "My baby sister is 2. She's in {high school}.",
+          "correct": false,
+          "explain": "A 2-year-old is too young for high school."
+        },
+        {
+          "id": "high school-e11",
+          "type": "chat",
+          "who": "Nava",
+          "them": "How old is your cousin?",
+          "me": "17. She's in {_}.",
+          "answer": "high school"
+        },
+        {
+          "id": "high school-e12",
+          "type": "chat",
+          "who": "Barak",
+          "them": "Which school will you go to next year?",
+          "me": "The {_} near my home 🏫",
+          "answer": "high school"
         }
       ]
     },
@@ -15354,6 +16110,60 @@
           ],
           "answer": 0,
           "explain": "We say 'go hiking', like 'go swimming'."
+        },
+        {
+          "id": "hiking-e7",
+          "type": "cloze",
+          "sentence": "{_} is fun, but you need good shoes.",
+          "options": [
+            "Hiking",
+            "Hotel",
+            "Hour",
+            "Hair"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hiking-e8",
+          "type": "cloze",
+          "sentence": "Let's go {_} in the Galilee!",
+          "options": [
+            "hiking",
+            "hoping",
+            "hugging",
+            "hating"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hiking-e9",
+          "type": "swipe",
+          "sentence": "We went {hiking} for five hours. I'm tired!",
+          "correct": true,
+          "explain": "Correct. Hiking = walking a long way outside."
+        },
+        {
+          "id": "hiking-e10",
+          "type": "swipe",
+          "sentence": "I go {hiking} in my bed at night.",
+          "correct": false,
+          "explain": "You go hiking outside, not in bed."
+        },
+        {
+          "id": "hiking-e11",
+          "type": "chat",
+          "who": "Rivka",
+          "them": "What are you doing on Saturday?",
+          "me": "We're going {_} with my family 🥾",
+          "answer": "hiking"
+        },
+        {
+          "id": "hiking-e12",
+          "type": "chat",
+          "who": "Omer",
+          "them": "Where were you all day?",
+          "me": "I went {_} in the north!",
+          "answer": "hiking"
         }
       ]
     },
@@ -15441,6 +16251,60 @@
           ],
           "answer": 0,
           "explain": "Hope can also be a noun: the feeling that good things can happen."
+        },
+        {
+          "id": "hope-e7",
+          "type": "cloze",
+          "sentence": "I {_} you have a great birthday!",
+          "options": [
+            "hope",
+            "hate",
+            "happen",
+            "hug"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hope-e8",
+          "type": "cloze",
+          "sentence": "We {_} it doesn't rain tomorrow.",
+          "options": [
+            "hope",
+            "hate",
+            "hug",
+            "hurt"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hope-e9",
+          "type": "swipe",
+          "sentence": "I {hope} I get a dog for my birthday!",
+          "correct": true,
+          "explain": "Correct. Hope = want something to happen."
+        },
+        {
+          "id": "hope-e10",
+          "type": "swipe",
+          "sentence": "I {hope} my dinner. It was good.",
+          "correct": false,
+          "explain": "Hope means want something to happen. You eat dinner."
+        },
+        {
+          "id": "hope-e11",
+          "type": "chat",
+          "who": "Anat",
+          "them": "The test is tomorrow 😬",
+          "me": "I {_} it's easy!",
+          "answer": "hope"
+        },
+        {
+          "id": "hope-e12",
+          "type": "chat",
+          "who": "Gideon",
+          "them": "Will your team win?",
+          "me": "I {_} so! 🤞",
+          "answer": "hope"
         }
       ]
     },
@@ -15528,6 +16392,60 @@
           ],
           "answer": 0,
           "explain": "'Check into a hotel' means arrive and get your room."
+        },
+        {
+          "id": "hotel-e7",
+          "type": "cloze",
+          "sentence": "The {_} has a big pool and a restaurant.",
+          "options": [
+            "hotel",
+            "hour",
+            "hair",
+            "hiking"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hotel-e8",
+          "type": "cloze",
+          "sentence": "We stayed at a {_} for three nights.",
+          "options": [
+            "hotel",
+            "hour",
+            "high jump",
+            "hope"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hotel-e9",
+          "type": "swipe",
+          "sentence": "Our {hotel} room was next to the sea.",
+          "correct": true,
+          "explain": "Correct. A hotel is a place to sleep on a trip."
+        },
+        {
+          "id": "hotel-e10",
+          "type": "swipe",
+          "sentence": "I put my {hotel} on my head because it's sunny.",
+          "correct": false,
+          "explain": "A hotel is a place to sleep on a trip. On your head, you wear a hat."
+        },
+        {
+          "id": "hotel-e11",
+          "type": "chat",
+          "who": "Yosef",
+          "them": "Where are you sleeping in Tel Aviv?",
+          "me": "In a {_} near the beach 🏨",
+          "answer": "hotel"
+        },
+        {
+          "id": "hotel-e12",
+          "type": "chat",
+          "who": "Dina",
+          "them": "How was the trip?",
+          "me": "Great! The {_} was so nice.",
+          "answer": "hotel"
         }
       ]
     },
@@ -15613,6 +16531,60 @@
           ],
           "answer": 0,
           "explain": "24 hours a day means it never closes."
+        },
+        {
+          "id": "hour-e7",
+          "type": "cloze",
+          "sentence": "The movie is two {_} long.",
+          "options": [
+            "hours",
+            "hotels",
+            "hairs",
+            "hugs"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hour-e8",
+          "type": "cloze",
+          "sentence": "I'll be back in an {_}.",
+          "options": [
+            "hour",
+            "hotel",
+            "idea",
+            "high jump"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hour-e9",
+          "type": "swipe",
+          "sentence": "There are 60 minutes in an {hour}.",
+          "correct": true,
+          "explain": "Correct. An hour = 60 minutes."
+        },
+        {
+          "id": "hour-e10",
+          "type": "swipe",
+          "sentence": "An {hour} is 10 minutes.",
+          "correct": false,
+          "explain": "An hour is 60 minutes."
+        },
+        {
+          "id": "hour-e11",
+          "type": "chat",
+          "who": "Ruti",
+          "them": "When does the bus come?",
+          "me": "In half an {_} 🚌",
+          "answer": "hour"
+        },
+        {
+          "id": "hour-e12",
+          "type": "chat",
+          "who": "Itamar",
+          "them": "How long is the lesson?",
+          "me": "One {_}.",
+          "answer": "hour"
         }
       ]
     },
@@ -15710,6 +16682,60 @@
           ],
           "answer": 0,
           "explain": "'Give someone a hug' means hug them."
+        },
+        {
+          "id": "hug-e8",
+          "type": "cloze",
+          "sentence": "Give Grandma a big {_}!",
+          "options": [
+            "hug",
+            "hour",
+            "hotel",
+            "hope"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hug-e9",
+          "type": "cloze",
+          "sentence": "My little brother {_} his teddy bear every night.",
+          "options": [
+            "hugs",
+            "hopes",
+            "happens",
+            "has to"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hug-e10",
+          "type": "swipe",
+          "sentence": "Mom gave me a big {hug} at the airport.",
+          "correct": true,
+          "explain": "Correct. A hug is when you hold someone in your arms."
+        },
+        {
+          "id": "hug-e11",
+          "type": "swipe",
+          "sentence": "I {hugged} my soup with a spoon.",
+          "correct": false,
+          "explain": "You eat soup with a spoon. You hug a person."
+        },
+        {
+          "id": "hug-e12",
+          "type": "chat",
+          "who": "Shulamit",
+          "them": "I'm sad today 😢",
+          "me": "Come here, I'll give you a {_} 🤗",
+          "answer": "hug"
+        },
+        {
+          "id": "hug-e13",
+          "type": "chat",
+          "who": "Elior",
+          "them": "What did you do when you saw your grandpa?",
+          "me": "I {_} him! 🤗",
+          "answer": "hugged"
         }
       ]
     },
@@ -15796,6 +16822,60 @@
           ],
           "answer": 0,
           "explain": "'Go to bed hungry' means not have enough food."
+        },
+        {
+          "id": "hungry-e7",
+          "type": "cloze",
+          "sentence": "I didn't eat breakfast. I'm so {_}!",
+          "options": [
+            "hungry",
+            "healthy",
+            "high",
+            "hope"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hungry-e8",
+          "type": "cloze",
+          "sentence": "The baby is crying. Maybe she's {_}.",
+          "options": [
+            "hungry",
+            "high",
+            "hour",
+            "hotel"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hungry-e9",
+          "type": "swipe",
+          "sentence": "After the game, I was {hungry}. I ate a sandwich.",
+          "correct": true,
+          "explain": "Correct. Hungry = you want to eat."
+        },
+        {
+          "id": "hungry-e10",
+          "type": "swipe",
+          "sentence": "I'm not {hungry}. Can I have three pizzas? 🍕",
+          "correct": false,
+          "explain": "If you want three pizzas, you're very hungry!"
+        },
+        {
+          "id": "hungry-e11",
+          "type": "chat",
+          "who": "Arnon",
+          "them": "Do you want a sandwich?",
+          "me": "Yes, please! I'm very {_} 😋",
+          "answer": "hungry"
+        },
+        {
+          "id": "hungry-e12",
+          "type": "chat",
+          "who": "Hadas",
+          "them": "Why are you eating so fast?",
+          "me": "I'm so {_}! I didn't eat lunch.",
+          "answer": "hungry"
         }
       ]
     },
@@ -15936,6 +17016,60 @@
             }
           ],
           "explain": "Yesterday: I hurt my leg. 'Hurted' is not a word."
+        },
+        {
+          "id": "hurt-e10",
+          "type": "cloze",
+          "sentence": "My head {_}. I need to rest.",
+          "options": [
+            "hurts",
+            "hopes",
+            "hates",
+            "happens"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hurt-e11",
+          "type": "cloze",
+          "sentence": "Be careful with the knife. You can {_} yourself.",
+          "options": [
+            "hurt",
+            "hug",
+            "hope",
+            "happen"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hurt-e12",
+          "type": "swipe",
+          "sentence": "My back {hurts} after the long walk.",
+          "correct": true,
+          "explain": "Correct. Hurt = feel bad in your body."
+        },
+        {
+          "id": "hurt-e13",
+          "type": "swipe",
+          "sentence": "I {hurt} a good movie last night.",
+          "correct": false,
+          "explain": "You watch a movie. Hurt means feel bad in your body."
+        },
+        {
+          "id": "hurt-e14",
+          "type": "chat",
+          "who": "Shani",
+          "them": "Why are you walking slowly?",
+          "me": "My leg {_} 😣",
+          "answer": "hurts"
+        },
+        {
+          "id": "hurt-e15",
+          "type": "chat",
+          "who": "Yoni",
+          "them": "Did you fall?",
+          "me": "Yes, but I didn't {_} myself.",
+          "answer": "hurt"
         }
       ]
     },
@@ -16018,6 +17152,60 @@
           ],
           "answer": 0,
           "explain": "'It's not a good idea' means don't do it."
+        },
+        {
+          "id": "idea-e7",
+          "type": "cloze",
+          "sentence": "Let's go to the beach. Good {_}?",
+          "options": [
+            "idea",
+            "hour",
+            "hotel",
+            "hair"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "idea-e8",
+          "type": "cloze",
+          "sentence": "I have an {_}! Let's make a cake for Mom.",
+          "options": [
+            "idea",
+            "hour",
+            "hotel",
+            "hug"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "idea-e9",
+          "type": "swipe",
+          "sentence": "It was my {idea} to have a party.",
+          "correct": true,
+          "explain": "Correct. An idea is something you think of."
+        },
+        {
+          "id": "idea-e10",
+          "type": "swipe",
+          "sentence": "I drank an {idea} with my lunch.",
+          "correct": false,
+          "explain": "An idea is a thought. You drink juice or water."
+        },
+        {
+          "id": "idea-e11",
+          "type": "chat",
+          "who": "Gila",
+          "them": "What should we do today?",
+          "me": "I have no {_} 🤷",
+          "answer": "idea"
+        },
+        {
+          "id": "idea-e12",
+          "type": "chat",
+          "who": "Ofer",
+          "them": "Let's make a video for the teacher!",
+          "me": "Great {_}! 🎬",
+          "answer": "idea"
         }
       ]
     },
@@ -16105,6 +17293,60 @@
           ],
           "answer": 0,
           "explain": "'Not sure if…' = I don't know: yes or no?"
+        },
+        {
+          "id": "if-e7",
+          "type": "cloze",
+          "sentence": "{_} it rains, we'll stay home.",
+          "options": [
+            "If",
+            "Idea",
+            "Hour",
+            "Hug"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "if-e8",
+          "type": "cloze",
+          "sentence": "You can come {_} you want.",
+          "options": [
+            "if",
+            "idea",
+            "hour",
+            "high"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "if-e9",
+          "type": "swipe",
+          "sentence": "{If} you study, you'll do well on the test.",
+          "correct": true,
+          "explain": "Correct. If = only when."
+        },
+        {
+          "id": "if-e10",
+          "type": "swipe",
+          "sentence": "I have an {if} for my homework.",
+          "correct": false,
+          "explain": "If is for 'If it rains…'. You can have an idea."
+        },
+        {
+          "id": "if-e11",
+          "type": "chat",
+          "who": "Rina",
+          "them": "Can I come to your house?",
+          "me": "Sure! Come {_} you're free 😊",
+          "answer": "if"
+        },
+        {
+          "id": "if-e12",
+          "type": "chat",
+          "who": "Zohar",
+          "them": "Will you help me?",
+          "me": "Yes, {_} I have time.",
+          "answer": "if"
         }
       ]
     },
@@ -16191,6 +17433,60 @@
           ],
           "answer": 0,
           "explain": "'As important as' = important in the same way."
+        },
+        {
+          "id": "important-e7",
+          "type": "cloze",
+          "sentence": "Sleep is very {_} for your body.",
+          "options": [
+            "important",
+            "interesting",
+            "hungry",
+            "high"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "important-e8",
+          "type": "cloze",
+          "sentence": "Don't forget! It's {_}.",
+          "options": [
+            "important",
+            "hungry",
+            "high",
+            "healthy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "important-e9",
+          "type": "swipe",
+          "sentence": "My family is very {important} to me.",
+          "correct": true,
+          "explain": "Correct. Important = something you care a lot about."
+        },
+        {
+          "id": "important-e10",
+          "type": "swipe",
+          "sentence": "It's not {important} at all. You must do it now!",
+          "correct": false,
+          "explain": "If you must do it now, it's important."
+        },
+        {
+          "id": "important-e11",
+          "type": "chat",
+          "who": "Avital",
+          "them": "Why are you studying so much?",
+          "me": "The test is very {_}!",
+          "answer": "important"
+        },
+        {
+          "id": "important-e12",
+          "type": "chat",
+          "who": "Hillel",
+          "them": "Can we talk later?",
+          "me": "No, it's {_}. Let's talk now.",
+          "answer": "important"
         }
       ]
     },
