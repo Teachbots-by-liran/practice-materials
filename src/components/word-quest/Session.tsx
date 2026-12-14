@@ -263,7 +263,8 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
     if (tooFast) lines.push(t("That was too fast to have read it, so it doesn't count. This word is coming back.", "זה היה מהר מדי כדי לקרוא, אז זה לא נחשב. המילה הזאת תחזור."));
     if (!r.correct && r.correctText) lines.push(t(`Answer: ${r.correctText}`, `התשובה: ${r.correctText}`));
     if (heLine) lines.push(heLine);
-    if (r.explain) lines.push(r.explain);
+    const explain = hebrew && r.explainHe ? r.explainHe : r.explain;
+    if (explain) lines.push(explain);
     if (r.hinted && ok) lines.push(t("You used a hint, so this word will come back a little sooner.", "השתמשתם ברמז, אז המילה תחזור קצת יותר מהר."));
     if (!ok && !tooFast) lines.push(t("You'll see this word again in a few minutes.", "המילה הזאת תחזור עוד כמה דקות."));
     setFeedback({

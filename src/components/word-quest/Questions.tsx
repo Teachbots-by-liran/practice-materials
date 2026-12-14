@@ -177,6 +177,7 @@ export function ChoiceScreen({ q, lockMs, onAnswer, head, dock, boss }: Base & {
       production: false,
       correctText: q.options[q.answer],
       explain: q.type === "cloze" ? q.explain : undefined,
+      explainHe: q.type === "cloze" ? q.explainHe : undefined,
     });
   };
 
@@ -245,6 +246,7 @@ export function SwipeScreen({ q, lockMs, onAnswer, head, dock }: Base & { q: Swi
       production: false,
       correctText: q.correct ? t("This use is correct.", "השימוש במילה נכון.") : t("This use is wrong.", "השימוש במילה לא נכון."),
       explain: q.explain,
+      explainHe: q.explainHe,
     });
   };
 

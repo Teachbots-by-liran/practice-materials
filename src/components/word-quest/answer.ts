@@ -16,4 +16,6 @@ export interface AnswerResult {
   typo?: boolean;
   correctText?: string;
   explain?: string;
+  /** Hebrew explanation, shown instead of the English one in beginner classes. */
+  explainHe?: string;
 }

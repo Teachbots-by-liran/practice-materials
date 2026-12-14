@@ -43,6 +43,8 @@ export interface ClozeQuestion extends QuestionBase {
   options: string[];
   answer: number;
   explain?: string;
+  /** The explanation in Hebrew, for beginner classes. */
+  explainHe?: string;
 }
 
 /** "Is the word used correctly?" — swipe right / left. */
@@ -51,6 +53,8 @@ export interface SwipeQuestion extends QuestionBase {
   sentence: string;
   correct: boolean;
   explain: string;
+  /** The explanation in Hebrew, for beginner classes. */
+  explainHe?: string;
 }
 
 /** A friend's message and the student's reply with a gap. Typed or letter tiles. */
