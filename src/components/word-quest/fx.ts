@@ -75,12 +75,27 @@ export function confetti(canvas: HTMLCanvasElement | null, n = 60): void {
   requestAnimationFrame(frame);
 }
 
+export const canSpeak = () => typeof window !== "undefined" && "speechSynthesis" in window;
+
+/** A natural English voice if the computer has one (Google or Microsoft voices sound best). */
+function englishVoice(): SpeechSynthesisVoice | undefined {
+  const voices = speechSynthesis.getVoices().filter((v) => /^en[-_]/i.test(v.lang));
+  return (
+    voices.find((v) => /google us english/i.test(v.name)) ??
+    voices.find((v) => /^en[-_]us/i.test(v.lang) && /natural|online|microsoft/i.test(v.name)) ??
+    voices.find((v) => /^en[-_]us/i.test(v.lang)) ??
+    voices[0]
+  );
+}
+
 export function speak(text: string): void {
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-US";
-    u.rate = 0.9;
+    const voice = englishVoice();
+    if (voice) u.voice = voice;
+    u.rate = 0.85;
     speechSynthesis.speak(u);
   } catch {}
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { gradeTyped, normalize } from "@/lib/vocab/grading";
 import { formsOf } from "@/lib/vocab/validate";
 import type {
@@ -13,7 +13,7 @@ import type {
   WordEntry,
 } from "@/lib/vocab/types";
 import type { AnswerResult } from "./answer";
-import { speak } from "./fx";
+import { canSpeak, speak } from "./fx";
 import { Boxes, Marked, plain, Prompt } from "./Marked";
 import { useHebrewUI, useT } from "./lang";
 import { useLockAndTimer, useShuffled } from "./useOptions";
@@ -28,6 +28,29 @@ interface Base {
   /** Header row (eyebrow + flag button), supplied by the session. */
   head: (label: string) => ReactNode;
   dock: Dock;
+}
+
+/** Says the word once when the screen opens (after a moment, so it doesn't clash with sounds). */
+function useSayOnce(word: string) {
+  useEffect(() => {
+    if (!canSpeak()) return;
+    const t = setTimeout(() => speak(word), 450);
+    return () => clearTimeout(t);
+  }, [word]);
+}
+
+/** "🔊 Hear it" — says the word again. */
+function HearIt({ word }: { word: string }) {
+  const t = useT();
+  if (!canSpeak()) return null;
+  return (
+    <button className="wq-speak" onClick={() => speak(word)} aria-label={`Hear "${word}"`}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14" />
+      </svg>
+      {t("Hear it", "הקשיבו")}
+    </button>
+  );
 }
 
 function LockNote({ locked }: { locked: boolean }) {
@@ -56,6 +79,7 @@ export function MeetScreen({
   const guess = heGuess ? { options: heGuess, answer: 0 } : entry.meet;
   const options = useShuffled(guess.options, entry.word);
   const guessedRight = picked === guess.answer;
+  useSayOnce(entry.word);
   const markedWord = entry.meet.sentence.match(/\{([^}]+)\}/)?.[1] ?? entry.word;
   const t = useT();
   const hebrew = useHebrewUI();
@@ -72,6 +96,7 @@ export function MeetScreen({
         )}
         <h1 className="wq-big-word">{entry.word}</h1>
           <span className="wq-pos">{entry.pos}</span>
+          <HearIt word={entry.word} />
         </div>
         <p className="wq-sentence">
           <Marked text={entry.meet.sentence} />
@@ -111,14 +136,7 @@ export function MeetScreen({
         )}
         <h1 className="wq-big-word">{entry.word}</h1>
         <span className="wq-pos">{entry.pos}</span>
-        {typeof window !== "undefined" && "speechSynthesis" in window && (
-          <button className="wq-speak" onClick={() => speak(entry.word)}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14" />
-            </svg>
-            {t("Hear it", "הקשיבו")}
-          </button>
-        )}
+        <HearIt word={entry.word} />
       </div>
       <div className="wq-learn">
         <div style={{ order: hebrew ? 1 : 0 }}>
@@ -833,6 +851,7 @@ export function SpellScreen({ entry, onAnswer, dock }: { entry: WordEntry; onAns
   const [hinted, setHinted] = useState(false);
   const [result, setResult] = useState<"ok" | "no" | null>(null);
   const { elapsed } = useLockAndTimer(0);
+  useSayOnce(entry.word);
   const tiles = useMemo(() => {
     const letters = [...answerLetters];
     for (let i = 0; i < 2; i++) letters.push(DECOY_LETTERS[Math.floor(Math.random() * DECOY_LETTERS.length)]);
@@ -865,6 +884,9 @@ export function SpellScreen({ entry, onAnswer, dock }: { entry: WordEntry; onAns
       <p className="wq-sentence wq-spell-boxes">
         <Boxes answer={answer} typed={fillPattern(answer, typed)} ghostFirst={hinted} />
       </p>
+      <div className="wq-hear-row">
+        <HearIt word={entry.word} />
+      </div>
       {dock(
         <>
           <div className="wq-tiles">

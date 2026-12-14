@@ -368,3 +368,4 @@
 
 .wq-emoji { font-size: 52px; line-height: 1; }
 @media (min-width: 1024px) and (min-height: 600px) { .wq-emoji { font-size: 64px; } }
+.wq-hear-row { display: flex; justify-content: center; }
