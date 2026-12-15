@@ -1,6 +1,7 @@
 // Combines a student's progress from two places (this phone and the cloud, or two
 // devices) without losing anything. Used both in the app and on the server.
 
+import { mergeMakeup } from "./makeup";
 import type { AnswerRecord, StudentProgress, WordState } from "./types";
 
 function newerWord(a: WordState, b: WordState): WordState {
@@ -49,5 +50,6 @@ export function mergeProgress(a: StudentProgress, b: StudentProgress): StudentPr
     flags: uniqueBy([...a.flags, ...b.flags], (f) => `${f.listId}|${f.questionId}`),
     lesson: !a.lesson ? b.lesson : !b.lesson ? a.lesson : b.lesson.lastAt > a.lesson.lastAt ? b.lesson : a.lesson,
     tests: a.tests || b.tests ? uniqueBy([...(a.tests ?? []), ...(b.tests ?? [])], (t) => t.lessonId).sort((x, y) => x.date.localeCompare(y.date)) : undefined,
+    makeup: mergeMakeup(a.makeup, b.makeup),
   };
 }

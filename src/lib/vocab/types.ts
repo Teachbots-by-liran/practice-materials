@@ -1,4 +1,5 @@
 import type { LessonStats, TestScore } from "./lesson";
+import type { MakeupWord } from "./makeup";
 
 // ── Word list content (generated once, stored as JSON) ─────────────
 
@@ -208,4 +209,6 @@ export interface StudentProgress {
   lesson?: LessonStats;
   /** Mini-test results, oldest first (lessons in parts). */
   tests?: TestScore[];
+  /** Words practised in make-up, and whether the next lesson's check found them caught up. */
+  makeup?: Record<string, MakeupWord>;
 }

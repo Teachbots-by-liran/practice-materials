@@ -33,6 +33,7 @@ import {
   type TestScore,
   type WordTrouble,
 } from "@/lib/vocab/lesson";
+import { makeupWords } from "@/lib/vocab/makeup";
 import { mergeProgress } from "@/lib/vocab/merge";
 import { streak } from "@/lib/vocab/progress";
 import type { Pace, StudentProgress, WordState } from "@/lib/vocab/types";
@@ -552,6 +553,20 @@ export async function setLessonGoal(store: Store, classId: string, sid: string |
   await store.put("classes", { ...c, lesson });
 }
 
+/** Lessons in parts: puts one student on make-up (with their make-up words, worked out now) or back with the class. */
+export async function setMakeup(store: Store, classId: string, sid: string, on: boolean): Promise<void> {
+  const c = await store.get<ClassRoom>("classes", classId);
+  if (!c?.lesson?.part) return;
+  const makeup = { ...c.lesson.makeup };
+  if (on) {
+    const [main, rows] = await Promise.all([classMainList(store, c, new Date().toISOString().slice(0, 10)), store.list<ProgressRow>("progress", c.id)]);
+    const all = rows.map((r) => r.data);
+    const me = rows.find((r) => r.id === sid)?.data ?? null;
+    makeup[sid] = makeupWords({ main, lists: WORD_LISTS, student: me, classProgress: all, day: c.lesson.day });
+  } else delete makeup[sid];
+  await store.put("classes", { ...c, lesson: { ...c.lesson, makeup } });
+}
+
 /** What a student's app polls during the lesson: is it still running? */
 export async function lessonForStudent(store: Store, sid: string, cid: string): Promise<{ lesson: LessonInfo | null } | null> {
   const [student, c] = await Promise.all([store.get<Student>("students", sid), store.get<ClassRoom>("classes", cid)]);
@@ -569,6 +584,9 @@ export interface LiveStudent {
   struggling: string[];
   /** The mini-test before this lesson's, to compare with. */
   prevTest: TestScore | null;
+  /** Lessons in parts: words this student has to catch up on, and whether they're on make-up now. */
+  behind: number;
+  makeup: { words: number; caughtUp: number } | null;
 }
 
 /** Today's words with what the projector shows for each. */
@@ -588,6 +606,8 @@ export async function liveLesson(store: Store, classId: string, now = new Date()
   const [students, rows] = await Promise.all([store.list<Student>("students", classId), store.list<ProgressRow>("progress", classId)]);
   const byStudent = new Map(rows.map((r) => [r.id, r.data]));
   const lesson = c.lesson ?? null;
+  const main = lesson?.part ? await classMainList(store, c, now.toISOString().slice(0, 10)) : null;
+  const all = rows.map((r) => r.data);
   const list: LiveStudent[] = students
     .map((s) => {
       const p = byStudent.get(s.id);
@@ -600,6 +620,13 @@ export async function liveLesson(store: Store, classId: string, now = new Date()
         goalOverride: lesson?.goals[s.id] ?? null,
         struggling: strugglingReasons(stats),
         prevTest: [...(p?.tests ?? [])].reverse().find((t) => t.lessonId !== lesson?.id) ?? null,
+        behind: main && lesson ? makeupWords({ main, lists: WORD_LISTS, student: p ?? null, classProgress: all, day: lesson.day }).length : 0,
+        makeup: lesson?.makeup?.[s.id]
+          ? {
+              words: lesson.makeup[s.id].length,
+              caughtUp: Object.values(p?.makeup ?? {}).filter((m) => m.status === "caught-up").length,
+            }
+          : null,
       };
     })
     .sort((a, b) => a.nickname.localeCompare(b.nickname));

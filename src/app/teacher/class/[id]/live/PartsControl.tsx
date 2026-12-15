@@ -15,7 +15,7 @@ export const PART_LABEL: Record<LessonPart, { title: string; he: string; hint: s
 };
 
 /** A change the teacher makes: move the class to a part, or a word / check on the board. */
-export type ControlBody = { part?: LessonPart; index?: number; check?: boolean };
+export type ControlBody = { part?: LessonPart; index?: number; check?: boolean; makeup?: { studentId: string; on: boolean } };
 
 export function useLessonControl(classId: string, onDone: () => void) {
   const [busy, setBusy] = useState(false);

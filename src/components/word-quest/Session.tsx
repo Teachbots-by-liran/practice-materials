@@ -20,6 +20,7 @@ import { Boss, type BossQ } from "./Boss";
 import { heText } from "./Marked";
 import { buzz, confetti, playSound } from "./fx";
 import { useHebrewUI } from "./lang";
+import { FixChoice, LockedButton, MISTAKE_LOCK_MS } from "./Locked";
 import { BankScreen, ChoiceScreen, MatchScreen, MeetScreen, PickScreen, ProduceScreen, SpellScreen, SwipeScreen, WriteScreen } from "./Questions";
 
 export interface SessionSummary {
@@ -51,7 +52,14 @@ interface Props {
 
 type Feedback =
   | { kind: "quick"; text: string; sub?: string }
-  | { kind: "sheet"; tone: "ok" | "no"; title: string; lines: string[] };
+  | {
+      kind: "sheet";
+      tone: "ok" | "no";
+      title: string;
+      lines: string[];
+      /** After a mistake: the right answer first, then the student's. They tap the right one to go on. */
+      fix?: string[];
+    };
 
 const NICE = ["Nice!", "Spot on!", "You got it!", "Great recall!", "Yes!"];
 const NICE_HE = ["יפה!", "בדיוק!", "צדקתם!", "כל הכבוד!", "נכון!"];
@@ -92,6 +100,8 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
   const [confirmQuit, setConfirmQuit] = useState(false);
   const [dockEl, setDockEl] = useState<HTMLElement | null>(null);
   const [lockMs, setLockMs] = useState(0);
+  /** Several quick guesses in a row: a "slow down" screen before going on. */
+  const [pause, setPause] = useState(false);
 
   const hebrew = useHebrewUI();
   const t = (en: string, he: string) => (hebrew ? he : en);
@@ -194,6 +204,7 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
     if (r.hinted) st.again.add(word);
     setCombo(comboRef.current);
     if (verdict.message) showToast(verdict.message, true);
+    if (verdict.pause) setPause(true);
 
     update(
       withLesson(
@@ -254,7 +265,10 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
     if (explain) lines.push(explain);
     if (r.hinted && ok) lines.push(t("You used a hint, so this word will come back a little sooner.", "השתמשתם ברמז, אז המילה תחזור קצת יותר מהר."));
     if (!ok && !tooFast) lines.push(t("You'll see this word again in a few minutes.", "המילה הזאת תחזור עוד כמה דקות."));
+    const picked = r.picked?.trim();
+    const fix = !r.correct && r.correctText && picked && picked.toLowerCase() !== r.correctText.trim().toLowerCase() ? [r.correctText, picked] : undefined;
     setFeedback({
+      fix,
       kind: "sheet",
       tone: ok ? "ok" : "no",
       title: ok
@@ -483,9 +497,31 @@ export function Session({ list: listProp, sourceOf, progress, plan, onProgress, 
               {l}
             </p>
           ))}
-          <button className="wq-btn wq-btn-primary" onClick={advance} autoFocus>
-            {t("Continue", "המשך")}
-          </button>
+          {feedback.fix ? (
+            <FixChoice options={feedback.fix} onFixed={advance} />
+          ) : (
+            <LockedButton ms={feedback.tone === "no" ? MISTAKE_LOCK_MS : 0} onClick={advance}>
+              {t("Continue", "המשך")}
+            </LockedButton>
+          )}
+        </div>
+      )}
+
+      {pause && (
+        <div className="wq-pause" role="dialog" aria-label={t("Slow down", "לאט יותר")}>
+          <div className="wq-pause-icon" aria-hidden="true">
+            🐢
+          </div>
+          <h2>{t("Slow down", "רגע, לאט יותר")}</h2>
+          <p>
+            {t(
+              "Quick guesses don't count, and the words come back. Read each question before you answer.",
+              "ניחושים מהירים לא נחשבים, והמילים חוזרות. קראו כל שאלה לפני שעונים.",
+            )}
+          </p>
+          <LockedButton ms={5000} onClick={() => setPause(false)}>
+            {t("OK, I'll read first", "בסדר, אקרא קודם")}
+          </LockedButton>
         </div>
       )}
 

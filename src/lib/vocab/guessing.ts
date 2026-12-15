@@ -16,6 +16,8 @@ export interface GuessVerdict {
   message: string | null;
   /** Lock the answer buttons this long on the next few questions. */
   lockMs: number;
+  /** Several quick guesses in a row: stop for a moment before going on. */
+  pause?: boolean;
 }
 
 /** 50 characters per second is fast skimming; anything quicker can't have been read. */
@@ -34,6 +36,7 @@ export class GuessMonitor {
   record(a: AnswerSignal): GuessVerdict {
     const tooFast = a.ms < minReadMs(a.chars);
     let message: string | null = null;
+    let pause = false;
 
     if (tooFast) {
       this.fastStreak++;
@@ -45,6 +48,7 @@ export class GuessMonitor {
           ? `${this.fastStreak} ניחושים מהירים. הם לא נחשבים, והמילים האלה יחזרו.`
           : `${this.fastStreak} quick guesses. They don't count, and those words are coming back.`;
         this.lockLeft = 3;
+        pause = this.fastStreak % 3 === 0;
       } else message = he ? `${secs} שניות? לא הספקתם לקרוא 👀` : `${secs} seconds? You didn't even read that one 👀`;
     } else {
       this.fastStreak = 0;
@@ -65,7 +69,7 @@ export class GuessMonitor {
     let lockMs = 0;
     if (this.lockLeft > 0 && !tooFast) this.lockLeft--;
     if (this.lockLeft > 0) lockMs = 2000;
-    return { tooFast, message, lockMs };
+    return { tooFast, message, lockMs, pause };
   }
 
   /** Lock to apply to the question being shown now. */

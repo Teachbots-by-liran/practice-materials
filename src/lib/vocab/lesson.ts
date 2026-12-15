@@ -39,6 +39,8 @@ export interface Lesson {
   /** Today's new words, the same for the whole class (lessons in parts). */
   words?: string[];
   teach?: TeachState;
+  /** Students the teacher put on make-up, with their make-up words (lessons in parts). */
+  makeup?: Record<string, string[]>;
 }
 
 /** The last lesson that ended, so the next one continues the lesson count. */
@@ -91,6 +93,8 @@ export interface LessonInfo {
   part?: LessonPart;
   words?: string[];
   teach?: TeachState;
+  /** This student is on make-up: their words, instead of the class practice. */
+  makeup?: string[];
 }
 
 /** A mini-test result, kept so the next one can be compared with it. */
@@ -121,6 +125,15 @@ export interface LessonStats {
   checks?: Record<string, boolean>;
   /** Lessons in parts: the mini-test, once finished. */
   test?: { score: number; total: number };
+  /** Make-up in this lesson: words practised, and the checks at the start and end of the last round. */
+  makeup?: { practised: string[]; before?: Score; after?: Score; rounds: number };
+  /** The warm-up check of last lesson's make-up words. */
+  makeupCheck?: Score;
+}
+
+export interface Score {
+  score: number;
+  total: number;
 }
 
 /** A lesson started within this many hours of the previous one counts as the same lesson day. */
@@ -136,6 +149,8 @@ export function lessonInfo(lesson: Lesson | null | undefined, studentId: string)
   if (!lesson) return null;
   const info: LessonInfo = { id: lesson.id, day: lesson.day, startedAt: lesson.startedAt, goalNew: lesson.goals[studentId] ?? lesson.newWords };
   if (lesson.part) Object.assign(info, { part: lesson.part, words: lesson.words ?? [], teach: lesson.teach ?? { index: 0, check: false } });
+  const makeup = lesson.makeup?.[studentId];
+  if (makeup) info.makeup = makeup;
   return info;
 }
 

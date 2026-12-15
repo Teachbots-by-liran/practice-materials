@@ -205,6 +205,7 @@ export function ChoiceScreen({ q, lockMs, onAnswer, head, dock, boss }: Base & {
       format: q.type,
       production: false,
       correctText: q.options[q.answer],
+      picked: q.options[original],
       explain: q.type === "cloze" ? q.explain : undefined,
       explainHe: q.type === "cloze" ? q.explainHe : undefined,
     });
@@ -410,6 +411,7 @@ export function ProduceScreen({
       format: mode,
       production: true,
       correctText: q.answer,
+      picked: given.trim(),
       explain:
         grade === "typo"
           ? t(`Small spelling slip, counted correct. It's spelled “${q.answer}”.`, `טעות כתיב קטנה, נחשב נכון. כותבים “${q.answer}”.`)

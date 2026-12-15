@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { BoardWord, LiveStudent } from "@/lib/server/repo";
 import { testTrend, type Lesson, type WordTrouble } from "@/lib/vocab/lesson";
-import { PART_LABEL, PartsBar, useLessonControl, WordsControl } from "./PartsControl";
+import { PART_LABEL, PartsBar, useLessonControl, WordsControl, type ControlBody } from "./PartsControl";
 
 export interface Live {
   className: string;
@@ -15,6 +15,49 @@ export interface Live {
 }
 
 const TREND = { first: "first", better: "↑ better", same: "= same", worse: "↓ lower" } as const;
+
+/** A student's catch-up: how far behind, and the make-up switch. */
+function MakeupCell({ student: s, busy, send }: { student: LiveStudent; busy: boolean; send: (b: ControlBody) => void }) {
+  const mu = s.stats?.makeup;
+  const check = s.stats?.makeupCheck;
+  const toggle = (on: boolean) => send({ makeup: { studentId: s.id, on } });
+  return (
+    <div className="space-y-1">
+      {s.makeup ? (
+        <>
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-amber-100 text-amber-900 text-xs font-semibold px-2 py-0.5">On make-up</span>
+            <button disabled={busy} onClick={() => toggle(false)} className="text-xs text-indigo-700 underline disabled:opacity-50">
+              Back to class
+            </button>
+          </div>
+          <div className="text-xs text-gray-600">
+            {mu?.practised.length ?? 0}/{s.makeup.words} words done
+            {mu?.before && mu.after ? ` · check ${mu.before.score}/${mu.before.total} → ${mu.after.score}/${mu.after.total}` : mu?.before ? ` · started at ${mu.before.score}/${mu.before.total}` : ""}
+          </div>
+        </>
+      ) : s.behind > 0 ? (
+        <div className="flex items-center gap-2">
+          <span className="tabular-nums text-gray-700">{s.behind === 1 ? "1 word" : `${s.behind} words`}</span>
+          <button
+            disabled={busy}
+            onClick={() => toggle(true)}
+            className="rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold px-2 py-1 hover:bg-amber-100 disabled:opacity-50"
+          >
+            Make-up
+          </button>
+        </div>
+      ) : (
+        <span className="text-gray-500">on track</span>
+      )}
+      {check && (
+        <div className="text-xs text-green-800" title="Last lesson's make-up words, checked in today's warm-up">
+          ✓ {check.score}/{check.total} caught up today
+        </div>
+      )}
+    </div>
+  );
+}
 
 type Action = (f: FormData) => Promise<void>;
 
@@ -233,6 +276,12 @@ export function LiveBoard({ classId, endAction, goalAction, startAction }: { cla
                     <th className="px-3 py-3 font-semibold" title="Compared with this student's own last mini-test">
                       Mini-test
                     </th>
+                    <th
+                      className="px-3 py-3 font-semibold"
+                      title="Words the class has covered that this student never started, plus words they keep getting wrong. Make-up replaces their Practice part with a lighter, step-by-step track on those words."
+                    >
+                      Catch-up
+                    </th>
                   </>
                 ) : (
                   <th className="px-3 py-3 font-semibold" title="New words for this student; applies when they start their next round">
@@ -291,6 +340,9 @@ export function LiveBoard({ classId, endAction, goalAction, startAction }: { cla
                           ) : (
                             "–"
                           )}
+                        </td>
+                        <td className="px-3 py-2.5 whitespace-nowrap">
+                          <MakeupCell student={s} busy={control.busy} send={control.send} />
                         </td>
                       </>
                     ) : (

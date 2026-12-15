@@ -7,6 +7,7 @@ import { DEFAULT_LIST_ID } from "@/lib/vocab/lists";
 import { mergeProgress } from "@/lib/vocab/merge";
 import { clearProgress, emptyProgress, loadProgress, saveProgress } from "@/lib/vocab/progress";
 import { autoNewWords, emptyStats, type LessonStats } from "@/lib/vocab/lesson";
+import { pendingCheck } from "@/lib/vocab/makeup";
 import { applyPlacement, buildSession, dueWords, MAX_REVIEWS, recentAccuracy, reviewGamePlan, type SessionPlan } from "@/lib/vocab/scheduler";
 import { localConfig, needsPlacement, studyLists, withConfig } from "@/lib/vocab/study";
 import type { StudentProgress } from "@/lib/vocab/types";
@@ -26,6 +27,7 @@ import {
 import { Home } from "./Home";
 import { LessonEnd, LessonHome, WaitingScreen } from "./Lesson";
 import { LangProvider } from "./lang";
+import { CheckResult, MakeupCheck, MakeupRound } from "./Makeup";
 import { MiniTest, PartWait, TeachScreen, TestResult } from "./Parts";
 import { Placement } from "./Placement";
 import { Results } from "./Results";
@@ -294,6 +296,20 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
     }
   }, [part, view, sync]);
 
+  // The teacher put this student on make-up (or back with the class): leave the current practice.
+  const makeupOn = !!lesson?.makeup;
+  const lastMakeup = useRef(makeupOn);
+  useEffect(() => {
+    if (lastMakeup.current === makeupOn) return;
+    lastMakeup.current = makeupOn;
+    if (view === "session" || view === "results") {
+      sync();
+      setPlan(null);
+      setSummary(null);
+      setView("home");
+    }
+  }, [makeupOn, view, sync]);
+
   // Keyboard on a computer: 1–4 pick an option, letters fill the tiles, Backspace undoes,
   // ← / → answer a swipe question. Enter already presses the focused Continue button.
   useEffect(() => {
@@ -304,7 +320,7 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
       const enabled = (sel: string) =>
         [...document.querySelectorAll<HTMLButtonElement>(sel)].filter((b) => !b.disabled && b.offsetParent !== null);
       let target: HTMLButtonElement | undefined;
-      if (/^[1-9]$/.test(e.key)) target = enabled(".wq-opts .wq-opt")[Number(e.key) - 1];
+      if (/^[1-9]$/.test(e.key)) target = enabled(".wq-opts .wq-opt, .wq-fix-opts .wq-opt")[Number(e.key) - 1];
       else if (e.key === "ArrowLeft" || e.key === "ArrowRight") target = enabled(`[data-key="${e.key}"]`)[0];
       else if (e.key === "Backspace") target = enabled('[aria-label="Delete last letter"]')[0];
       else if (/^[a-z']$/i.test(e.key))
@@ -450,7 +466,29 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
       const entryOf = (w: string) => lists.combined.words.find((e) => e.word === w);
       const game = started >= 3 ? () => startRound("game") : undefined;
 
+      const entries = (words: string[]) => words.map(entryOf).filter((e): e is NonNullable<typeof e> => !!e);
+      const saved = () => setTimeout(() => sync(), 0);
+
       if (part === "warmup") {
+        // Last lesson's make-up words get their check first: the ones remembered now are caught up.
+        const toCheck = entries(pendingCheck(progress, lesson.day));
+        if (toCheck.length) {
+          return (
+            <MakeupCheck
+              key={`${lesson.id}:check`}
+              words={toCheck}
+              pool={lists.combined.words}
+              progress={progress}
+              day={day}
+              lessonId={lesson.id}
+              onProgress={update}
+              onSaved={saved}
+            />
+          );
+        }
+        if (stats?.makeupCheck && !finished.includes(`${lesson.id}:makeup-check`)) {
+          return <CheckResult score={stats.makeupCheck} onContinue={() => setFinished((f) => [...f, `${lesson.id}:makeup-check`])} />;
+        }
         const due = Math.min(dueWords(progress, lists.combined, day).length, MAX_REVIEWS);
         if (finished.includes(`${lesson.id}:warmup`) || due === 0) {
           return (
@@ -507,6 +545,24 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
             day={day}
             onProgress={update}
             onSaved={() => setTimeout(() => sync(), 0)}
+          />
+        );
+      }
+
+      // Make-up (the teacher's choice): this student's own words, step by step, instead of the class practice.
+      if (part === "practice" && lesson.makeup) {
+        const todo = lesson.makeup.filter((w) => !(progress.makeup?.[w]?.status === "pending" && progress.makeup[w].day === lesson.day));
+        return (
+          <MakeupRound
+            key={lesson.id}
+            words={entries(todo)}
+            pool={lists.combined.words}
+            progress={progress}
+            day={day}
+            lessonId={lesson.id}
+            onProgress={update}
+            onSaved={saved}
+            onGame={game}
           />
         );
       }
