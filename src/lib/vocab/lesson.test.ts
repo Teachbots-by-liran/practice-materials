@@ -22,7 +22,7 @@ describe("lessons", () => {
   });
 
   it("builds a goal round with exactly the lesson's new words, and a review game from started words", () => {
-    const list = getList("easy-going-a")!;
+    const list = getList("easy-going-1")!;
     const p = emptyProgress("Noa", list.id);
     const plan = buildSession(list, p, "2026-12-14", seededRng(1), { newCount: 4, simple: true });
     expect(plan.newWords).toHaveLength(4);
@@ -35,7 +35,7 @@ describe("lessons", () => {
   });
 
   it("gives beginners about 8 spread-out encounters with each new word", () => {
-    const list = getList("easy-going-a")!;
+    const list = getList("easy-going-1")!;
     const p = emptyProgress("Noa", list.id);
     const plan = buildSession(list, p, "2026-12-14", seededRng(3), { newCount: 5, simple: true });
     const positions = (word: string) =>

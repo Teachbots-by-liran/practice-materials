@@ -76,13 +76,14 @@ describe("lessons", () => {
     const store = memoryStore();
     const c = await createClass(store, "9th");
     await store.put("classes", { ...c, beginner: true });
-    await saveAssignment(store, { classId: c.id, listId: "easy-going-a", target: { type: "class" }, mode: "main", challengeListId: null, startsOn: "2026-12-01", endsOn: null, weeklyGoal: 15, pace: "normal" });
+    await saveAssignment(store, { classId: c.id, listId: "easy-going-2", target: { type: "class" }, mode: "main", challengeListId: null, startsOn: "2026-12-01", endsOn: null, weeklyGoal: 15, pace: "normal" });
     const noa = await joinClass(store, { code: c.joinCode, nickname: "Noa", pin: "1234" });
 
     await startLesson(store, c.id, null, new Date("2026-12-15T08:00:00Z"));
     let info = (await lessonForStudent(store, noa.student.id, c.id))!.lesson!;
     expect(info.part).toBe("warmup");
-    expect(info.words).toEqual(["actually", "a few", "afraid", "afternoon", "again"]);
+    // Unit 2, easiest words first.
+    expect(info.words).toEqual(["people", "person", "twins", "clothes", "smile"]);
 
     await setLessonPart(store, c.id, "words");
     await setTeach(store, c.id, { index: 2, check: true });
@@ -101,15 +102,15 @@ describe("lessons", () => {
     // The dashboard has the words for the board, and the student's last mini-test to compare with.
     const lessonId = info.id;
     await saveStudentProgress(store, noa.student.id, c.id, {
-      ...emptyProgress("Noa", "easy-going-a"),
+      ...emptyProgress("Noa", "easy-going-2"),
       tests: [{ lessonId: "earlier", date: "2026-12-11", score: 6, total: 12 }],
-      lesson: { id: lessonId, goalTotal: 0, done: 0, goalReached: false, answers: 1, correct: 1, hints: 0, tooFast: 0, newWords: [], lastAt: "2026-12-15T08:10:00Z", checks: { actually: true } },
+      lesson: { id: lessonId, goalTotal: 0, done: 0, goalReached: false, answers: 1, correct: 1, hints: 0, tooFast: 0, newWords: [], lastAt: "2026-12-15T08:10:00Z", checks: { people: true } },
     });
     const live = (await liveLesson(store, c.id, new Date("2026-12-15T08:11:00Z")))!;
     expect(live.words.map((w) => w.word)).toEqual(info.words);
     expect(live.words[0].he).toBeTruthy();
     expect(live.students[0].prevTest?.score).toBe(6);
-    expect(live.students[0].stats?.checks).toEqual({ actually: true });
+    expect(live.students[0].stats?.checks).toEqual({ people: true });
 
     // Other classes keep the lesson as it was.
     const other = await createClass(store, "11th");

@@ -1,0 +1,5135 @@
+{
+ "id": "easy-going-2",
+ "title": "Easy Going · Unit 2",
+ "typing": "rare",
+ "words": [
+  {
+   "word": "people",
+   "pos": "noun",
+   "he": "אנשים",
+   "emoji": "👥",
+   "definition": "more than one person (one person, two people)",
+   "family": [],
+   "meet": {
+    "sentence": "There were a thousand {people} at the concert!",
+    "options": [
+     "persons, men and women",
+     "animals",
+     "cars"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "people-e1",
+     "type": "meaning",
+     "prompt": "אנשים",
+     "options": [
+      "people",
+      "person",
+      "place",
+      "plan"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "people-e2",
+     "type": "cloze",
+     "sentence": "How many {_} are coming to your birthday party?",
+     "options": [
+      "people",
+      "places",
+      "poems",
+      "problems"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "people-e3",
+     "type": "swipe",
+     "sentence": "Many {people} love to swim in the summer.",
+     "correct": true,
+     "explain": "Correct. People = more than one person.",
+     "explainHe": "נכון. people = אנשים."
+    },
+    {
+     "id": "people-e4",
+     "type": "chat",
+     "who": "Ari",
+     "them": "Is the beach full today? 🏖️",
+     "me": "Yes! So many {_}, there's no place to sit!",
+     "answer": "people",
+     "alsoFits": [
+      "tourists",
+      "kids"
+     ]
+    },
+    {
+     "id": "people-e5",
+     "type": "chat",
+     "who": "Noga",
+     "them": "Why do you like your new school? 🏫",
+     "me": "The {_} are so friendly!",
+     "answer": "people",
+     "alsoFits": [
+      "kids",
+      "teachers",
+      "students"
+     ]
+    },
+    {
+     "id": "people-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "Only two {_} were on the bus: me and the driver.",
+     "options": [
+      "people",
+      "person",
+      "persons",
+      "peoples"
+     ],
+     "answer": 0,
+     "explain": "One person, two people. Never 'peoples' or 'persons'.",
+     "explainHe": "one person, two people. אף פעם לא 'peoples' או 'persons'."
+    },
+    {
+     "id": "people-e7",
+     "type": "cloze",
+     "sentence": "There were a lot of {_} at the beach.",
+     "options": [
+      "people",
+      "person",
+      "place",
+      "plan"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "people-e8",
+     "type": "cloze",
+     "sentence": "How many {_} are in your family?",
+     "options": [
+      "people",
+      "person",
+      "place",
+      "poem"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "people-e9",
+     "type": "swipe",
+     "sentence": "Many {people} came to the concert.",
+     "correct": true,
+     "explain": "Correct. People = more than one person.",
+     "explainHe": "נכון. people = אנשים."
+    },
+    {
+     "id": "people-e10",
+     "type": "swipe",
+     "sentence": "One {people} is at the door.",
+     "correct": false,
+     "explain": "For one, say 'one person'. People is for more than one.",
+     "explainHe": "על אחד אומרים one person. people = כמה אנשים."
+    },
+    {
+     "id": "people-e11",
+     "type": "chat",
+     "who": "Dana",
+     "them": "Was the party big?",
+     "me": "Yes! 100 {_} came 🎉",
+     "answer": "people"
+    },
+    {
+     "id": "people-e12",
+     "type": "chat",
+     "who": "Asi",
+     "them": "Why is the mall so loud?",
+     "me": "There are so many {_} here!",
+     "answer": "people"
+    }
+   ]
+  },
+  {
+   "word": "person",
+   "pos": "noun",
+   "he": "בן אדם",
+   "emoji": "🧍",
+   "definition": "a man, woman or child",
+   "family": [],
+   "meet": {
+    "sentence": "My grandma is the kindest {person} I know.",
+    "options": [
+     "a man or a woman",
+     "an animal",
+     "a place"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "person-e1",
+     "type": "meaning",
+     "prompt": "בן אדם",
+     "options": [
+      "person",
+      "place",
+      "poem",
+      "plan"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "person-e2",
+     "type": "cloze",
+     "sentence": "Only one {_} can be in the elevator at a time.",
+     "options": [
+      "person",
+      "place",
+      "poem",
+      "problem"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "person-e3",
+     "type": "swipe",
+     "sentence": "The ticket is 50 shekels for each {person}.",
+     "correct": true,
+     "explain": "Correct. For each person = one ticket for one person.",
+     "explainHe": "נכון. for each person = כרטיס אחד לכל אדם."
+    },
+    {
+     "id": "person-e4",
+     "type": "chat",
+     "who": "Dana",
+     "them": "What's your new teacher like? 👩‍🏫",
+     "me": "She's a really nice {_}. Everyone likes her!",
+     "answer": "person",
+     "alsoFits": [
+      "woman",
+      "lady",
+      "teacher"
+     ]
+    },
+    {
+     "id": "person-e5",
+     "type": "chat",
+     "who": "Uri",
+     "them": "Who won the competition? 🏆",
+     "me": "The same {_} as last year! Again! 😂",
+     "answer": "person",
+     "alsoFits": [
+      "guy",
+      "girl",
+      "team",
+      "kid"
+     ]
+    },
+    {
+     "id": "person-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "I'm a morning {_}: I love waking up early!",
+     "options": [
+      "person",
+      "place",
+      "plan",
+      "poem"
+     ],
+     "answer": 0,
+     "explain": "'A morning person' is someone who feels best in the morning.",
+     "explainHe": "'a morning person' = מי שמרגיש הכי טוב בבוקר."
+    },
+    {
+     "id": "person-e7",
+     "type": "cloze",
+     "sentence": "He's a very nice {_}.",
+     "options": [
+      "person",
+      "people",
+      "place",
+      "plan"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "person-e8",
+     "type": "cloze",
+     "sentence": "Only one {_} can sit here.",
+     "options": [
+      "person",
+      "people",
+      "poem",
+      "place"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "person-e9",
+     "type": "swipe",
+     "sentence": "My mom is the best {person} I know.",
+     "correct": true,
+     "explain": "Correct. A person is one man, woman or child.",
+     "explainHe": "נכון. person = בן אדם."
+    },
+    {
+     "id": "person-e10",
+     "type": "swipe",
+     "sentence": "Two {person} are at the door.",
+     "correct": false,
+     "explain": "For more than one, say 'people'.",
+     "explainHe": "ליותר מאחד אומרים people."
+    },
+    {
+     "id": "person-e11",
+     "type": "chat",
+     "who": "Yaara",
+     "them": "Who called you?",
+     "me": "A {_} from the school.",
+     "answer": "person"
+    },
+    {
+     "id": "person-e12",
+     "type": "chat",
+     "who": "Ben",
+     "them": "How many tickets do you need?",
+     "me": "Just one. Only one {_}.",
+     "answer": "person"
+    }
+   ]
+  },
+  {
+   "word": "twins",
+   "pos": "noun",
+   "he": "תאומים",
+   "emoji": "👭",
+   "definition": "two children born on the same day to one mother",
+   "family": [],
+   "forms": [
+    "twin"
+   ],
+   "meet": {
+    "sentence": "Dana and Maya are {twins}. They look alike!",
+    "options": [
+     "two kids born together",
+     "friends",
+     "cousins"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "twins-e1",
+     "type": "meaning",
+     "prompt": "תאומים",
+     "options": [
+      "twins",
+      "teeth",
+      "things",
+      "tonight"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "twins-e2",
+     "type": "cloze",
+     "sentence": "The {_} have the same birthday.",
+     "options": [
+      "twins",
+      "teeth",
+      "things",
+      "tonight"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "twins-e3",
+     "type": "cloze",
+     "sentence": "My mom had {_}: two boys!",
+     "options": [
+      "twins",
+      "teeth",
+      "things",
+      "together"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "twins-e4",
+     "type": "cloze",
+     "sentence": "Ron is a {_}. His brother looks just like him.",
+     "options": [
+      "twin",
+      "tooth",
+      "thing",
+      "train"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "twins-e5",
+     "type": "cloze",
+     "sentence": "The {_} wear the same clothes.",
+     "options": [
+      "twins",
+      "teeth",
+      "tonight",
+      "things"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "twins-e6",
+     "type": "swipe",
+     "sentence": "My cousins are {twins}, born on the same day.",
+     "correct": true,
+     "explain": "Correct. Twins are born on the same day to one mom.",
+     "explainHe": "נכון. twins = תאומים."
+    },
+    {
+     "id": "twins-e7",
+     "type": "swipe",
+     "sentence": "My sister is 10 and I'm 14. We're {twins}.",
+     "correct": false,
+     "explain": "Twins are the same age. You're 4 years apart.",
+     "explainHe": "תאומים הם באותו גיל. אצלכם יש הבדל של 4 שנים."
+    },
+    {
+     "id": "twins-e8",
+     "type": "swipe",
+     "sentence": "The {twins} look so alike!",
+     "correct": true,
+     "explain": "Correct. Many twins look alike.",
+     "explainHe": "נכון. הרבה תאומים דומים."
+    },
+    {
+     "id": "twins-e9",
+     "type": "chat",
+     "who": "Liron",
+     "them": "Why do you and Ori have the same birthday?",
+     "me": "Because we're {_}! 👭",
+     "answer": "twins"
+    },
+    {
+     "id": "twins-e10",
+     "type": "chat",
+     "who": "Avia",
+     "them": "Is that you in the photo?",
+     "me": "No, it's my {_} sister!",
+     "answer": "twin"
+    },
+    {
+     "id": "twins-e11",
+     "type": "chat",
+     "who": "Ziv",
+     "them": "Your neighbors had a baby?",
+     "me": "Two babies! {_}! 👶👶",
+     "answer": "Twins"
+    },
+    {
+     "id": "twins-e12",
+     "type": "chat",
+     "who": "Hadas",
+     "them": "Who are those two boys?",
+     "me": "The {_} from my class.",
+     "answer": "twins"
+    },
+    {
+     "id": "twins-e13",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "Not all {_} look the same.",
+     "options": [
+      "twins",
+      "teeth",
+      "things",
+      "tonight"
+     ],
+     "answer": 0,
+     "explain": "Some twins look very different.",
+     "explainHe": "יש תאומים שלא דומים בכלל."
+    }
+   ]
+  },
+  {
+   "word": "clothes",
+   "pos": "noun",
+   "he": "בגדים",
+   "emoji": "👕",
+   "definition": "the things you wear, like shirts and dresses",
+   "family": [],
+   "meet": {
+    "sentence": "I need new {clothes}: my old shirts are too small.",
+    "options": [
+     "things you wear",
+     "books",
+     "food"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "clothes-e1",
+     "type": "meaning",
+     "prompt": "בגדים",
+     "options": [
+      "clothes",
+      "closet",
+      "card",
+      "club"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "clothes-e2",
+     "type": "cloze",
+     "sentence": "Put your dirty {_} in the washing machine.",
+     "options": [
+      "clothes",
+      "corners",
+      "channels",
+      "champions"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "clothes-e3",
+     "type": "swipe",
+     "sentence": "We ate very good {clothes} at the restaurant.",
+     "correct": false,
+     "explain": "Clothes are things you wear. At a restaurant, you eat food.",
+     "explainHe": "clothes = בגדים. במסעדה אוכלים אוכל."
+    },
+    {
+     "id": "clothes-e4",
+     "type": "chat",
+     "who": "Noga",
+     "them": "Want to go shopping on Friday? 🛍️",
+     "me": "Yes! I need summer {_}: shorts and T-shirts.",
+     "answer": "clothes",
+     "alsoFits": [
+      "shoes",
+      "stuff",
+      "shirts"
+     ]
+    },
+    {
+     "id": "clothes-e5",
+     "type": "chat",
+     "who": "Dor",
+     "them": "Why are you all wet?? 😂",
+     "me": "I fell in the pool with all my {_} on!",
+     "answer": "clothes"
+    },
+    {
+     "id": "clothes-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "Take off your wet {_} and put on something dry.",
+     "options": [
+      "clothes",
+      "cloth",
+      "closet",
+      "corners"
+     ],
+     "answer": 0,
+     "explain": "Clothes are the things you wear. Say 'clothes', not 'cloth'.",
+     "explainHe": "clothes = בגדים. אומרים 'clothes', לא 'cloth'."
+    },
+    {
+     "id": "clothes-e7",
+     "type": "cloze",
+     "sentence": "I need new {_} for the party.",
+     "options": [
+      "clothes",
+      "closets",
+      "clubs",
+      "coaches"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "clothes-e8",
+     "type": "cloze",
+     "sentence": "Mom washes our {_} every Sunday.",
+     "options": [
+      "clothes",
+      "cards",
+      "channels",
+      "corners"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "clothes-e9",
+     "type": "swipe",
+     "sentence": "I wear warm {clothes} in winter.",
+     "correct": true,
+     "explain": "Correct. Clothes are things you wear.",
+     "explainHe": "נכון. clothes = בגדים."
+    },
+    {
+     "id": "clothes-e10",
+     "type": "swipe",
+     "sentence": "I eat {clothes} for lunch.",
+     "correct": false,
+     "explain": "Clothes are things you wear, not food.",
+     "explainHe": "clothes = בגדים, לא אוכל."
+    },
+    {
+     "id": "clothes-e11",
+     "type": "chat",
+     "who": "Avia",
+     "them": "Why is your bag so big?",
+     "me": "It's full of {_} for the trip 👕",
+     "answer": "clothes"
+    },
+    {
+     "id": "clothes-e12",
+     "type": "chat",
+     "who": "Natan",
+     "them": "What did you buy at the mall?",
+     "me": "New {_}: a shirt and jeans!",
+     "answer": "clothes"
+    }
+   ]
+  },
+  {
+   "word": "smile",
+   "pos": "verb",
+   "he": "לחייך",
+   "emoji": "😁",
+   "definition": "to make a happy face, with your mouth turned up",
+   "family": [],
+   "meet": {
+    "sentence": "{Smile} for the photo! Say cheese!",
+    "options": [
+     "make a happy face",
+     "cry",
+     "close your eyes"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "smile-e1",
+     "type": "meaning",
+     "prompt": "לחייך",
+     "options": [
+      "smile",
+      "shout",
+      "show",
+      "smoke"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "smile-e2",
+     "type": "cloze",
+     "sentence": "The baby {_} when she saw her mom.",
+     "options": [
+      "smiled",
+      "shouted",
+      "smoked",
+      "stayed"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "smile-e3",
+     "type": "swipe",
+     "sentence": "She {smiled} because she was so sad.",
+     "correct": false,
+     "explain": "People usually smile when they're happy, not sad.",
+     "explainHe": "בדרך כלל מחייכים כששמחים, לא כשעצובים."
+    },
+    {
+     "id": "smile-e4",
+     "type": "chat",
+     "who": "Ari",
+     "them": "Did you see the class photo? 📸",
+     "me": "Yes! Why didn't you {_}? You look so sad 😂",
+     "answer": "smile",
+     "alsoFits": [
+      "laugh"
+     ]
+    },
+    {
+     "id": "smile-e5",
+     "type": "chat",
+     "who": "Hila",
+     "them": "How was your day? 😊",
+     "me": "Great! My teacher {_} at me and said 'well done'!",
+     "answer": "smiled",
+     "alsoFits": [
+      "looked",
+      "waved"
+     ]
+    },
+    {
+     "id": "smile-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "She has a beautiful {_}.",
+     "options": [
+      "smile",
+      "smiled",
+      "smiling",
+      "smiles"
+     ],
+     "answer": 0,
+     "explain": "Smile is also a noun: a beautiful smile.",
+     "explainHe": "smile הוא גם שם עצם: חיוך יפה."
+    },
+    {
+     "id": "smile-e7",
+     "type": "cloze",
+     "sentence": "{_}! I'm taking a photo! 📸",
+     "options": [
+      "Smile",
+      "Smoke",
+      "Shout",
+      "Show"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "smile-e8",
+     "type": "cloze",
+     "sentence": "The baby {_} at me!",
+     "options": [
+      "smiled",
+      "smoked",
+      "sent",
+      "showed"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "smile-e9",
+     "type": "swipe",
+     "sentence": "She always {smiles} when she sees her dog.",
+     "correct": true,
+     "explain": "Correct. Smile = make a happy face.",
+     "explainHe": "נכון. smile = לחייך."
+    },
+    {
+     "id": "smile-e10",
+     "type": "swipe",
+     "sentence": "I {smiled} because I was so sad.",
+     "correct": false,
+     "explain": "People smile when they're happy, not sad.",
+     "explainHe": "מחייכים כששמחים, לא כשעצובים."
+    },
+    {
+     "id": "smile-e11",
+     "type": "chat",
+     "who": "Noam",
+     "them": "Why are you so happy?",
+     "me": "I'm not! I just {_} a lot 😊",
+     "answer": "smile"
+    },
+    {
+     "id": "smile-e12",
+     "type": "chat",
+     "who": "Hen",
+     "them": "How was the photo?",
+     "me": "Great! Everyone {_} 📸",
+     "answer": "smiled"
+    }
+   ]
+  },
+  {
+   "word": "cook",
+   "pos": "verb",
+   "he": "לבשל",
+   "emoji": "🍳",
+   "definition": "to make hot food",
+   "family": [],
+   "meet": {
+    "sentence": "My dad {cooks} very good food!",
+    "options": [
+     "makes food",
+     "buys food",
+     "eats"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "cook-e1",
+     "type": "meaning",
+     "prompt": "לבשל",
+     "options": [
+      "cook",
+      "clean",
+      "comb",
+      "close"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "cook-e2",
+     "type": "cloze",
+     "sentence": "Can you {_} dinner tonight? I'm too tired.",
+     "options": [
+      "cook",
+      "cry",
+      "comb",
+      "close"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "cook-e3",
+     "type": "swipe",
+     "sentence": "I {cooked} my bike to the park.",
+     "correct": false,
+     "explain": "Cook means make food. With a bike, you ride it.",
+     "explainHe": "cook = לבשל. על אופניים רוכבים."
+    },
+    {
+     "id": "cook-e4",
+     "type": "chat",
+     "who": "Shani",
+     "them": "What's for dinner? 🍽️",
+     "me": "I'm going to {_} pasta with tomatoes!",
+     "answer": "cook",
+     "alsoFits": [
+      "make"
+     ]
+    },
+    {
+     "id": "cook-e5",
+     "type": "chat",
+     "who": "Yoav",
+     "them": "Your grandma's food is amazing 😋",
+     "me": "I know! She {_} every Friday for all of us.",
+     "answer": "cooks",
+     "alsoFits": [
+      "bakes"
+     ]
+    },
+    {
+     "id": "cook-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "My uncle is a {_} in a famous restaurant.",
+     "options": [
+      "cook",
+      "cooker",
+      "cooking",
+      "cooked"
+     ],
+     "answer": 0,
+     "explain": "A person who cooks is a cook.",
+     "explainHe": "מי שמבשל הוא a cook (טבח)."
+    },
+    {
+     "id": "cook-e7",
+     "type": "cloze",
+     "sentence": "My grandma {_} the best soup.",
+     "options": [
+      "cooks",
+      "cries",
+      "dances",
+      "decides"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "cook-e8",
+     "type": "cloze",
+     "sentence": "Can you {_} dinner tonight?",
+     "options": [
+      "cook",
+      "cry",
+      "dance",
+      "decide"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "cook-e9",
+     "type": "swipe",
+     "sentence": "I {cooked} pasta for my family.",
+     "correct": true,
+     "explain": "Correct. Cook = make hot food.",
+     "explainHe": "נכון. cook = לבשל."
+    },
+    {
+     "id": "cook-e10",
+     "type": "swipe",
+     "sentence": "We {cooked} to the beach on Saturday.",
+     "correct": false,
+     "explain": "Cook means make hot food. You go to the beach.",
+     "explainHe": "cook = לבשל. לים הולכים."
+    },
+    {
+     "id": "cook-e11",
+     "type": "chat",
+     "who": "Hen",
+     "them": "What smells so good? 😋",
+     "me": "Dad is {_} chicken!",
+     "answer": "cooking"
+    },
+    {
+     "id": "cook-e12",
+     "type": "chat",
+     "who": "Eyal",
+     "them": "Can you make food?",
+     "me": "Yes! I can {_} eggs and rice 🍳",
+     "answer": "cook"
+    }
+   ]
+  },
+  {
+   "word": "friendly",
+   "pos": "adjective",
+   "he": "ידידותי",
+   "emoji": "🙂",
+   "definition": "kind and nice to other people",
+   "family": [],
+   "meet": {
+    "sentence": "Our new neighbor is very {friendly}: she always smiles.",
+    "options": [
+     "kind and nice",
+     "angry",
+     "shy"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "friendly-e1",
+     "type": "meaning",
+     "prompt": "ידידותי",
+     "options": [
+      "friendly",
+      "famous",
+      "first",
+      "fewer"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "friendly-e2",
+     "type": "cloze",
+     "sentence": "Don't be afraid of the dog. He's very {_}.",
+     "options": [
+      "friendly",
+      "famous",
+      "first",
+      "expensive"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "friendly-e3",
+     "type": "swipe",
+     "sentence": "The waiter was angry and {friendly}, so we left.",
+     "correct": false,
+     "explain": "Friendly means kind and nice. An angry waiter is not friendly.",
+     "explainHe": "friendly = ידידותי ונחמד. מלצר כועס הוא לא ידידותי."
+    },
+    {
+     "id": "friendly-e4",
+     "type": "chat",
+     "who": "Ido",
+     "them": "How are the kids in your new class?",
+     "me": "They're really {_}! Everyone said hi 😊",
+     "answer": "friendly",
+     "alsoFits": [
+      "nice",
+      "kind",
+      "cool",
+      "fun"
+     ]
+    },
+    {
+     "id": "friendly-e5",
+     "type": "chat",
+     "who": "Tamar",
+     "them": "Was the hotel nice? 🏨",
+     "me": "Yes! The people there were so {_}.",
+     "answer": "friendly",
+     "alsoFits": [
+      "nice",
+      "kind",
+      "polite"
+     ]
+    },
+    {
+     "id": "friendly-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "Our new teacher is very {_}. Everyone likes her.",
+     "options": [
+      "friendly",
+      "famous",
+      "first",
+      "fewer"
+     ],
+     "answer": 0,
+     "explain": "'User-friendly' means easy for people to use.",
+     "explainHe": "'user-friendly' = קל לשימוש."
+    },
+    {
+     "id": "friendly-e7",
+     "type": "cloze",
+     "sentence": "The new boy in class is very {_}.",
+     "options": [
+      "friendly",
+      "famous",
+      "fewer",
+      "first"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "friendly-e8",
+     "type": "cloze",
+     "sentence": "The dog is {_}. You can touch it.",
+     "options": [
+      "friendly",
+      "first",
+      "fewer",
+      "famous"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "friendly-e9",
+     "type": "swipe",
+     "sentence": "The people in the shop were very {friendly}.",
+     "correct": true,
+     "explain": "Correct. Friendly = kind and nice to people.",
+     "explainHe": "נכון. friendly = ידידותי."
+    },
+    {
+     "id": "friendly-e10",
+     "type": "swipe",
+     "sentence": "He's so {friendly}: he never says hello.",
+     "correct": false,
+     "explain": "Friendly people say hello and smile.",
+     "explainHe": "אנשים ידידותיים אומרים שלום ומחייכים."
+    },
+    {
+     "id": "friendly-e11",
+     "type": "chat",
+     "who": "Talia",
+     "them": "How is your new school?",
+     "me": "Great! The kids are very {_} 😊",
+     "answer": "friendly"
+    },
+    {
+     "id": "friendly-e12",
+     "type": "chat",
+     "who": "Omri",
+     "them": "Is the big dog next door nice?",
+     "me": "No, he's very {_}. He loves people!",
+     "answer": "friendly"
+    }
+   ]
+  },
+  {
+   "word": "shy",
+   "pos": "adjective",
+   "he": "ביישן",
+   "emoji": "🙈",
+   "definition": "afraid to talk to new people",
+   "family": [],
+   "meet": {
+    "sentence": "He's {shy}, so he doesn't talk much in class.",
+    "options": [
+     "quiet, nervous with people",
+     "loud",
+     "funny"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "shy-e1",
+     "type": "meaning",
+     "prompt": "ביישן",
+     "options": [
+      "shy",
+      "sick",
+      "smart",
+      "sure"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "shy-e2",
+     "type": "cloze",
+     "sentence": "Don't be {_}! Come and say hello to everyone.",
+     "options": [
+      "shy",
+      "sick",
+      "special",
+      "sure"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "shy-e3",
+     "type": "swipe",
+     "sentence": "My sister is so {shy}: she sings for everyone!",
+     "correct": false,
+     "explain": "Shy people don't like people looking at them. Someone who sings for everyone isn't shy.",
+     "explainHe": "ביישנים לא אוהבים שמסתכלים עליהם. מי ששר מול כולם הוא לא ביישן."
+    },
+    {
+     "id": "shy-e4",
+     "type": "chat",
+     "who": "Noa",
+     "them": "Why didn't you talk to Tom at the party? 😏",
+     "me": "I was too {_}! 🙈",
+     "answer": "shy",
+     "alsoFits": [
+      "scared",
+      "nervous",
+      "afraid"
+     ]
+    },
+    {
+     "id": "shy-e5",
+     "type": "chat",
+     "who": "Ido",
+     "them": "Your little brother didn't say anything to me 😕",
+     "me": "Don't worry, he's just {_} with new people.",
+     "answer": "shy",
+     "alsoFits": [
+      "quiet"
+     ]
+    },
+    {
+     "id": "shy-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "The cat is {_}: it goes under the bed.",
+     "options": [
+      "shy",
+      "sick",
+      "smart",
+      "sure"
+     ],
+     "answer": 0,
+     "explain": "Animals can be shy too: afraid of new people.",
+     "explainHe": "גם חיות יכולות להיות ביישניות: מפחדות מאנשים חדשים."
+    },
+    {
+     "id": "shy-e7",
+     "type": "cloze",
+     "sentence": "He's {_}. He doesn't talk to new people.",
+     "options": [
+      "shy",
+      "sick",
+      "smart",
+      "secret"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "shy-e8",
+     "type": "cloze",
+     "sentence": "Don't be {_}! Come and say hi.",
+     "options": [
+      "shy",
+      "sick",
+      "smart",
+      "show"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "shy-e9",
+     "type": "swipe",
+     "sentence": "She's {shy}, so she sits alone at lunch.",
+     "correct": true,
+     "explain": "Correct. Shy = afraid to talk to people.",
+     "explainHe": "נכון. shy = ביישן."
+    },
+    {
+     "id": "shy-e10",
+     "type": "swipe",
+     "sentence": "He's so {shy}: he sings on stage every day!",
+     "correct": false,
+     "explain": "Shy people don't like being on stage.",
+     "explainHe": "ביישנים לא אוהבים לעמוד על במה."
+    },
+    {
+     "id": "shy-e11",
+     "type": "chat",
+     "who": "Noa",
+     "them": "Why didn't Tal talk at the party?",
+     "me": "She's a little {_} 😊",
+     "answer": "shy"
+    },
+    {
+     "id": "shy-e12",
+     "type": "chat",
+     "who": "Ben",
+     "them": "Does your new friend talk a lot?",
+     "me": "No, he's very {_}. But he's nice.",
+     "answer": "shy"
+    }
+   ]
+  },
+  {
+   "word": "quiet",
+   "pos": "adjective",
+   "he": "1. שֶקט 2. שָקט",
+   "emoji": "🤫",
+   "definition": "with very little noise",
+   "family": [],
+   "meet": {
+    "sentence": "Please be {quiet}: the baby is sleeping.",
+    "options": [
+     "not noisy",
+     "loud",
+     "fast"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "quiet-e1",
+     "type": "meaning",
+     "prompt": "שֶקט; שָקט",
+     "options": [
+      "quiet",
+      "proud",
+      "poor",
+      "nosy"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "quiet-e2",
+     "type": "cloze",
+     "sentence": "The library is a {_} place to study.",
+     "options": [
+      "quiet",
+      "proud",
+      "poor",
+      "nervous"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "quiet-e3",
+     "type": "swipe",
+     "sentence": "The party was so {quiet}! I couldn't hear my friends.",
+     "correct": false,
+     "explain": "Quiet means not noisy. If you couldn't hear, the party was loud.",
+     "explainHe": "quiet = שקט. אם לא שמעתם, המסיבה הייתה רועשת."
+    },
+    {
+     "id": "quiet-e4",
+     "type": "chat",
+     "who": "Ari",
+     "them": "Why can't I talk now? 🤫",
+     "me": "I'm in the library! I have to be {_}.",
+     "answer": "quiet",
+     "alsoFits": [
+      "silent"
+     ]
+    },
+    {
+     "id": "quiet-e5",
+     "type": "chat",
+     "who": "Tamar",
+     "them": "Is Ben OK? He didn't talk all day.",
+     "me": "He's just a {_} person. He's fine 😊",
+     "answer": "quiet",
+     "alsoFits": [
+      "shy",
+      "calm"
+     ]
+    },
+    {
+     "id": "quiet-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "I just want some {_} time at home.",
+     "options": [
+      "quiet",
+      "proud",
+      "poor",
+      "nice"
+     ],
+     "answer": 0,
+     "explain": "Quiet time = time with no noise.",
+     "explainHe": "quiet time = זמן שקט."
+    },
+    {
+     "id": "quiet-e7",
+     "type": "cloze",
+     "sentence": "Please be {_}. The baby is sleeping.",
+     "options": [
+      "quiet",
+      "proud",
+      "poor",
+      "public places"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "quiet-e8",
+     "type": "cloze",
+     "sentence": "The library is a {_} place.",
+     "options": [
+      "quiet",
+      "proud",
+      "poor",
+      "pack"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "quiet-e9",
+     "type": "swipe",
+     "sentence": "It's {quiet} in the morning. Everyone is sleeping.",
+     "correct": true,
+     "explain": "Correct. Quiet = with very little noise.",
+     "explainHe": "נכון. quiet = שקט."
+    },
+    {
+     "id": "quiet-e10",
+     "type": "swipe",
+     "sentence": "The music is so {quiet}! I can't hear you!",
+     "correct": false,
+     "explain": "If you can't hear, the music is loud, not quiet.",
+     "explainHe": "אם לא שומעים, המוזיקה רועשת, לא שקטה."
+    },
+    {
+     "id": "quiet-e11",
+     "type": "chat",
+     "who": "Rina",
+     "them": "Why can't we talk?",
+     "me": "We're in the library. Be {_} 🤫",
+     "answer": "quiet"
+    },
+    {
+     "id": "quiet-e12",
+     "type": "chat",
+     "who": "Gadi",
+     "them": "How is your new street?",
+     "me": "Very {_}. No cars at night.",
+     "answer": "quiet"
+    }
+   ]
+  },
+  {
+   "word": "open",
+   "pos": "adjective",
+   "he": "פתוח",
+   "emoji": "🔓",
+   "definition": "not closed",
+   "family": [],
+   "meet": {
+    "sentence": "The window is {open}, so the room is cold.",
+    "options": [
+     "not closed",
+     "broken",
+     "clean"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "open-e1",
+     "type": "meaning",
+     "prompt": "פתוח",
+     "options": [
+      "open",
+      "older",
+      "nice",
+      "next"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "open-e2",
+     "type": "cloze",
+     "sentence": "Is the supermarket still {_}? I need milk.",
+     "options": [
+      "open",
+      "older",
+      "nosy",
+      "nervous"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "open-e3",
+     "type": "swipe",
+     "sentence": "The shop is {open}, so we can't go in.",
+     "correct": false,
+     "explain": "If the shop is open, you can go in. If you can't go in, it's closed.",
+     "explainHe": "אם החנות פתוחה, אפשר להיכנס. אם אי אפשר, היא סגורה."
+    },
+    {
+     "id": "open-e4",
+     "type": "chat",
+     "who": "Ari",
+     "them": "Want to go swimming on Saturday? 🏊",
+     "me": "Sure! But is the pool {_} on Saturdays?",
+     "answer": "open",
+     "alsoFits": []
+    },
+    {
+     "id": "open-e5",
+     "type": "chat",
+     "who": "Noga",
+     "them": "I'm outside your building! 🙋",
+     "me": "Come up! The door is {_}.",
+     "answer": "open",
+     "alsoFits": [
+      "unlocked"
+     ]
+    },
+    {
+     "id": "open-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "Can you {_} the window? It's so hot in here!",
+     "options": [
+      "open",
+      "older",
+      "nosy",
+      "nice"
+     ],
+     "answer": 0,
+     "explain": "Open is also a verb: to open a window or a door.",
+     "explainHe": "open הוא גם פועל: לפתוח חלון או דלת."
+    },
+    {
+     "id": "open-e7",
+     "type": "cloze",
+     "sentence": "The shop is {_} until 10.",
+     "options": [
+      "open",
+      "older",
+      "order",
+      "nosy"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "open-e8",
+     "type": "cloze",
+     "sentence": "Please {_} the window. It's hot.",
+     "options": [
+      "open",
+      "order",
+      "older",
+      "nice"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "open-e9",
+     "type": "swipe",
+     "sentence": "Is the library {open} on Saturday?",
+     "correct": true,
+     "explain": "Correct. Open = not closed.",
+     "explainHe": "נכון. open = פתוח."
+    },
+    {
+     "id": "open-e10",
+     "type": "swipe",
+     "sentence": "The door is {open}. I can't get in!",
+     "correct": false,
+     "explain": "If the door is open, you can get in.",
+     "explainHe": "אם הדלת פתוחה, אפשר להיכנס."
+    },
+    {
+     "id": "open-e11",
+     "type": "chat",
+     "who": "Maya",
+     "them": "Is the pool open today?",
+     "me": "Yes, it's {_} from 8 🏊",
+     "answer": "open"
+    },
+    {
+     "id": "open-e12",
+     "type": "chat",
+     "who": "Omri",
+     "them": "It's so hot in here!",
+     "me": "Let's {_} the windows.",
+     "answer": "open"
+    }
+   ]
+  },
+  {
+   "word": "different",
+   "pos": "adjective",
+   "he": "שונה",
+   "definition": "not the same",
+   "family": [],
+   "meet": {
+    "sentence": "My brother and I are very {different}.",
+    "options": [
+     "not the same",
+     "the same",
+     "angry"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "different-e1",
+     "type": "meaning",
+     "prompt": "שונה",
+     "options": [
+      "different",
+      "disappointed",
+      "early",
+      "easy"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "different-e2",
+     "type": "cloze",
+     "sentence": "Every person is {_}: no two people are the same.",
+     "options": [
+      "different",
+      "disappointed",
+      "excited",
+      "expensive"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "different-e3",
+     "type": "swipe",
+     "sentence": "I ate a {different} for breakfast.",
+     "correct": false,
+     "explain": "Different means not the same. For breakfast, you eat food, like eggs.",
+     "explainHe": "different = שונה. בבוקר אוכלים אוכל, כמו ביצים."
+    },
+    {
+     "id": "different-e4",
+     "type": "chat",
+     "who": "Tamar",
+     "them": "Do you like my new hair? 💇‍♀️",
+     "me": "Wow, you look so {_}! I love it!",
+     "answer": "different",
+     "alsoFits": [
+      "good",
+      "pretty",
+      "nice",
+      "great",
+      "older"
+     ]
+    },
+    {
+     "id": "different-e5",
+     "type": "chat",
+     "who": "Yoav",
+     "them": "Can I see your answers? 😅",
+     "me": "No! And we have {_} questions.",
+     "answer": "different"
+    },
+    {
+     "id": "different-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "My school is very different {_} your school.",
+     "options": [
+      "from",
+      "of",
+      "than",
+      "with"
+     ],
+     "answer": 0,
+     "explain": "We usually say 'different from'.",
+     "explainHe": "בדרך כלל אומרים 'different from'."
+    },
+    {
+     "id": "different-e7",
+     "type": "cloze",
+     "sentence": "My new school is very {_} from my old school.",
+     "options": [
+      "different",
+      "early",
+      "each",
+      "easy"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "different-e8",
+     "type": "cloze",
+     "sentence": "Every day is {_}. That's why I like my job.",
+     "options": [
+      "different",
+      "each",
+      "early",
+      "even"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "different-e9",
+     "type": "swipe",
+     "sentence": "Twins can look the same but be very {different}.",
+     "correct": true,
+     "explain": "Correct. Different = not the same.",
+     "explainHe": "נכון. different = שונה."
+    },
+    {
+     "id": "different-e10",
+     "type": "swipe",
+     "sentence": "We have the same shoes. They're {different}!",
+     "correct": false,
+     "explain": "If the shoes are the same, they aren't different.",
+     "explainHe": "אם הנעליים אותו דבר, הן לא שונות."
+    },
+    {
+     "id": "different-e11",
+     "type": "chat",
+     "who": "Liora",
+     "them": "Do you and your sister like the same things?",
+     "me": "No! We're very {_}.",
+     "answer": "different"
+    },
+    {
+     "id": "different-e12",
+     "type": "chat",
+     "who": "Boaz",
+     "them": "Is this the same game as last year?",
+     "me": "No, it's {_}. It's new!",
+     "answer": "different"
+    }
+   ]
+  },
+  {
+   "word": "alike",
+   "pos": "adjective",
+   "he": "דומים",
+   "emoji": "👯",
+   "definition": "almost the same",
+   "family": [],
+   "meet": {
+    "sentence": "The two sisters look very {alike}.",
+    "options": [
+     "almost the same",
+     "very different",
+     "angry"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "alike-e1",
+     "type": "meaning",
+     "prompt": "דומים",
+     "options": [
+      "alike",
+      "alone",
+      "afraid",
+      "angry"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "alike-e2",
+     "type": "cloze",
+     "sentence": "My mom and I are very {_}: we both love books.",
+     "options": [
+      "alike",
+      "alone",
+      "afraid",
+      "angry"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "alike-e3",
+     "type": "swipe",
+     "sentence": "I'm {alike} because nobody is at home.",
+     "correct": false,
+     "explain": "Alike means almost the same. When nobody is at home, you are alone.",
+     "explainHe": "alike = דומים. כשאין אף אחד בבית, אתם alone (לבד)."
+    },
+    {
+     "id": "alike-e4",
+     "type": "chat",
+     "who": "Hila",
+     "them": "Is that you or your twin in this photo?? 😂",
+     "me": "That's my twin! We look so {_}, right?",
+     "answer": "alike",
+     "alsoFits": [
+      "similar"
+     ]
+    },
+    {
+     "id": "alike-e5",
+     "type": "chat",
+     "who": "Ben",
+     "them": "Do you and your best friend like the same music?",
+     "me": "Yes! We're really {_} in many ways.",
+     "answer": "alike",
+     "alsoFits": [
+      "similar"
+     ]
+    },
+    {
+     "id": "alike-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "The new rule is for teachers and students {_}.",
+     "options": [
+      "alike",
+      "alone",
+      "afraid",
+      "angry"
+     ],
+     "answer": 0,
+     "explain": "'A and B alike' means both of them, in the same way.",
+     "explainHe": "'A and B alike' = שניהם, באותה צורה."
+    },
+    {
+     "id": "alike-e7",
+     "type": "cloze",
+     "sentence": "The twins look {_}. I can't say who is who!",
+     "options": [
+      "alike",
+      "alone",
+      "afraid",
+      "again"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "alike-e8",
+     "type": "cloze",
+     "sentence": "My brother and I are not {_} at all.",
+     "options": [
+      "alike",
+      "a few",
+      "again",
+      "also"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "alike-e9",
+     "type": "swipe",
+     "sentence": "These two shoes look {alike}.",
+     "correct": true,
+     "explain": "Correct. Alike = the same or almost the same.",
+     "explainHe": "נכון. alike = דומים, כמעט אותו דבר."
+    },
+    {
+     "id": "alike-e10",
+     "type": "swipe",
+     "sentence": "I'm {alike} at home today.",
+     "correct": false,
+     "explain": "Alike is for two people or things that are the same. Without people is 'alone'.",
+     "explainHe": "alike זה על שניים שדומים. בלי אנשים = alone."
+    },
+    {
+     "id": "alike-e11",
+     "type": "chat",
+     "who": "Noa",
+     "them": "Is that you or your sister in the photo?",
+     "me": "My sister! We look {_} 😂",
+     "answer": "alike"
+    },
+    {
+     "id": "alike-e12",
+     "type": "chat",
+     "who": "Dor",
+     "them": "You and Amit like the same music!",
+     "me": "Yes, we're very {_}.",
+     "answer": "alike"
+    }
+   ]
+  },
+  {
+   "word": "late",
+   "pos": "adjective",
+   "he": "מאוחר",
+   "emoji": "🐢",
+   "definition": "after the normal time",
+   "family": [],
+   "meet": {
+    "sentence": "Hurry up! We're {late} for school!",
+    "options": [
+     "after the right time",
+     "early",
+     "tired"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "late-e1",
+     "type": "meaning",
+     "prompt": "מאוחר",
+     "options": [
+      "late",
+      "last",
+      "low",
+      "loud"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "late-e2",
+     "type": "cloze",
+     "sentence": "Sorry I'm {_}: the bus didn't come.",
+     "options": [
+      "late",
+      "low",
+      "loud",
+      "lonely"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "late-e3",
+     "type": "swipe",
+     "sentence": "I came {late}, so I got the best place.",
+     "correct": false,
+     "explain": "If you come late, the good places are gone. Come early!",
+     "explainHe": "אם מאחרים, המקומות הטובים כבר תפוסים. תגיעו מוקדם!"
+    },
+    {
+     "id": "late-e4",
+     "type": "chat",
+     "who": "Mom",
+     "them": "It's 11 o'clock at night! Go to sleep! 😠",
+     "me": "OK, OK! I know it's {_} 😴",
+     "answer": "late"
+    },
+    {
+     "id": "late-e5",
+     "type": "chat",
+     "who": "Itay",
+     "them": "Where are you?? The game started! ⚽",
+     "me": "I'm a bit {_}, sorry! 5 minutes!",
+     "answer": "late"
+    },
+    {
+     "id": "late-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "Better {_} than never!",
+     "options": [
+      "late",
+      "last",
+      "low",
+      "loud"
+     ],
+     "answer": 0,
+     "explain": "'Better late than never' means it's good that it happened, even if it's late.",
+     "explainHe": "'Better late than never' = טוב שזה קרה, גם אם באיחור."
+    },
+    {
+     "id": "late-e7",
+     "type": "cloze",
+     "sentence": "Hurry! We're {_} for school!",
+     "options": [
+      "late",
+      "last",
+      "loud",
+      "low"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "late-e8",
+     "type": "cloze",
+     "sentence": "I went to bed {_} last night.",
+     "options": [
+      "late",
+      "last",
+      "low",
+      "lonely"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "late-e9",
+     "type": "swipe",
+     "sentence": "The bus was {late}, so I waited 20 minutes.",
+     "correct": true,
+     "explain": "Correct. Late = after the right time.",
+     "explainHe": "נכון. late = מאוחר."
+    },
+    {
+     "id": "late-e10",
+     "type": "swipe",
+     "sentence": "I came {late}, at 7, and the class starts at 8.",
+     "correct": false,
+     "explain": "If you came before the class started, you were early.",
+     "explainHe": "אם הגעתם לפני שהשיעור התחיל, הקדמתם."
+    },
+    {
+     "id": "late-e11",
+     "type": "chat",
+     "who": "Netanel",
+     "them": "Where are you? The movie is starting!",
+     "me": "Sorry, I'm {_}! Two minutes 🏃",
+     "answer": "late"
+    },
+    {
+     "id": "late-e12",
+     "type": "chat",
+     "who": "Galia",
+     "them": "Why is your mom angry?",
+     "me": "I came home {_} last night 😬",
+     "answer": "late"
+    }
+   ]
+  },
+  {
+   "word": "never",
+   "pos": "adverb",
+   "he": "אף פעם",
+   "definition": "not at any time; not ever",
+   "family": [],
+   "meet": {
+    "sentence": "I've {never} been on a plane. I'm a bit scared!",
+    "options": [
+     "not ever",
+     "always",
+     "often"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "never-e1",
+     "type": "meaning",
+     "prompt": "אף פעם",
+     "options": [
+      "never",
+      "next",
+      "need",
+      "nice"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "never-e2",
+     "type": "cloze",
+     "sentence": "My dad {_} eats meat. He only eats vegetables.",
+     "options": [
+      "never",
+      "next",
+      "nice",
+      "nosy"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "never-e3",
+     "type": "swipe",
+     "sentence": "I {never} wash my hands. I wash them ten times a day!",
+     "correct": false,
+     "explain": "Never means not at any time. If you do it twice a day, you always brush your teeth.",
+     "explainHe": "never = אף פעם. אם מצחצחים פעמיים ביום, תמיד (always) מצחצחים."
+    },
+    {
+     "id": "never-e4",
+     "type": "chat",
+     "who": "Shani",
+     "them": "Have you tried sushi? 🍣",
+     "me": "No, {_}! Is it good?",
+     "answer": "never",
+     "alsoFits": [
+      "not yet"
+     ]
+    },
+    {
+     "id": "never-e5",
+     "type": "chat",
+     "who": "Ben",
+     "them": "You won't tell anyone, right? 🤫",
+     "me": "Don't worry! I'll {_} tell.",
+     "answer": "never"
+    },
+    {
+     "id": "never-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "{_} mind! It's not important.",
+     "options": [
+      "Never",
+      "Next",
+      "Nice",
+      "Nosy"
+     ],
+     "answer": 0,
+     "explain": "'Never mind' means it's OK, it's not important.",
+     "explainHe": "'Never mind' = זה בסדר, זה לא חשוב."
+    },
+    {
+     "id": "never-e7",
+     "type": "cloze",
+     "sentence": "I {_} drink coffee. I don't like it.",
+     "options": [
+      "never",
+      "next",
+      "nice",
+      "need"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "never-e8",
+     "type": "cloze",
+     "sentence": "She's {_} late. She's always on time.",
+     "options": [
+      "never",
+      "next",
+      "nice",
+      "nosy"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "never-e9",
+     "type": "swipe",
+     "sentence": "I {never} eat fish. I don't like it.",
+     "correct": true,
+     "explain": "Correct. Never = not one time.",
+     "explainHe": "נכון. never = אף פעם."
+    },
+    {
+     "id": "never-e10",
+     "type": "swipe",
+     "sentence": "I {never} go to school. I go every day.",
+     "correct": false,
+     "explain": "Never is the opposite of every day.",
+     "explainHe": "never (אף פעם) הוא ההפך מ־every day."
+    },
+    {
+     "id": "never-e11",
+     "type": "chat",
+     "who": "Ofek",
+     "them": "Have you been to London?",
+     "me": "No, {_}. Maybe one day!",
+     "answer": "never"
+    },
+    {
+     "id": "never-e12",
+     "type": "chat",
+     "who": "Shira",
+     "them": "Does your dad cook?",
+     "me": "{_}! Mom does all the cooking 😂",
+     "answer": "Never"
+    }
+   ]
+  },
+  {
+   "word": "also",
+   "pos": "adverb",
+   "he": "גם",
+   "definition": "as well; too",
+   "family": [],
+   "meet": {
+    "sentence": "I speak Hebrew. I {also} speak English.",
+    "options": [
+     "too, as well",
+     "never",
+     "only"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "also-e1",
+     "type": "meaning",
+     "prompt": "גם",
+     "options": [
+      "also",
+      "always",
+      "again",
+      "actually"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "also-e2",
+     "type": "cloze",
+     "sentence": "Yoav plays basketball. He {_} plays the guitar.",
+     "options": [
+      "also",
+      "alone",
+      "alike",
+      "afraid"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "also-e3",
+     "type": "swipe",
+     "sentence": "I wear my {also} when it's cold.",
+     "correct": false,
+     "explain": "Also means 'too'. When it's cold, you wear a coat.",
+     "explainHe": "also = גם. כשקר, לובשים מעיל."
+    },
+    {
+     "id": "also-e4",
+     "type": "chat",
+     "who": "Rotem",
+     "them": "I love Taylor Swift! 💜",
+     "me": "Me too! I {_} love Billie Eilish.",
+     "answer": "also",
+     "alsoFits": [
+      "really",
+      "totally"
+     ]
+    },
+    {
+     "id": "also-e5",
+     "type": "chat",
+     "who": "Eden",
+     "them": "Are you bringing drinks to the picnic?",
+     "me": "Yes, and I'm {_} bringing cookies 🍪",
+     "answer": "also"
+    },
+    {
+     "id": "also-e6",
+     "type": "pick",
+     "level": "advanced",
+     "options": [
+      {
+       "text": "She is smart and {also} very kind.",
+       "correct": true
+      },
+      {
+       "text": "We {also} have a dog.",
+       "correct": true
+      },
+      {
+       "text": "I {also} like pizza too.",
+       "correct": false
+      },
+      {
+       "text": "My sister is {also} in this class.",
+       "correct": true
+      }
+     ],
+     "explain": "Don't use 'also' and 'too' together. Say 'I also like pizza' or 'I like pizza too'."
+    },
+    {
+     "id": "also-e7",
+     "type": "cloze",
+     "sentence": "I like cats. I {_} like dogs.",
+     "options": [
+      "also",
+      "alone",
+      "again",
+      "alike"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "also-e8",
+     "type": "cloze",
+     "sentence": "She plays the piano and she {_} sings.",
+     "options": [
+      "also",
+      "alike",
+      "afraid",
+      "a few"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "also-e9",
+     "type": "swipe",
+     "sentence": "Dan is tall. His sister is {also} tall.",
+     "correct": true,
+     "explain": "Correct. Also = too.",
+     "explainHe": "נכון. also = גם."
+    },
+    {
+     "id": "also-e10",
+     "type": "swipe",
+     "sentence": "I {also} to the park yesterday.",
+     "correct": false,
+     "explain": "Also needs a verb after it: 'I also went to the park'.",
+     "explainHe": "אחרי also צריך פועל: 'I also went to the park'."
+    },
+    {
+     "id": "also-e11",
+     "type": "chat",
+     "who": "Liat",
+     "them": "I love chocolate ice cream! 🍫",
+     "me": "Me too! I {_} love cake.",
+     "answer": "also"
+    },
+    {
+     "id": "also-e12",
+     "type": "chat",
+     "who": "Omer",
+     "them": "Are you coming to the party?",
+     "me": "Yes, and my brother is {_} coming.",
+     "answer": "also"
+    }
+   ]
+  },
+  {
+   "word": "look",
+   "pos": "verb",
+   "he": "1. להסתכל 2. להיראות",
+   "emoji": "👀",
+   "definition": "to use your eyes to see; also: 'you look happy'",
+   "family": [],
+   "senses": [
+    "look at",
+    "seem"
+   ],
+   "meet": {
+    "sentence": "{Look} at the sky! There's a rainbow!",
+    "options": [
+     "turn your eyes to",
+     "listen to",
+     "run to"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "look-e1",
+     "type": "meaning",
+     "sense": "look at",
+     "prompt": "להסתכל",
+     "options": [
+      "look",
+      "laugh",
+      "let",
+      "leave"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "look-e2",
+     "type": "meaning",
+     "sense": "seem",
+     "prompt": "להיראות",
+     "options": [
+      "look",
+      "lose",
+      "let",
+      "laugh"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "look-e3",
+     "type": "cloze",
+     "sense": "look at",
+     "sentence": "{_} at this photo! Is that you as a baby?",
+     "options": [
+      "Look",
+      "Laugh",
+      "Let",
+      "Lose"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "look-e4",
+     "type": "cloze",
+     "sense": "seem",
+     "sentence": "You {_} tired. Did you sleep well?",
+     "options": [
+      "look",
+      "laugh",
+      "lose",
+      "let"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "look-e5",
+     "type": "swipe",
+     "sense": "look at",
+     "sentence": "The kids {looked} at the fish for an hour.",
+     "correct": true,
+     "explain": "Correct. You look at something to see it.",
+     "explainHe": "נכון. look at = להסתכל על משהו."
+    },
+    {
+     "id": "look-e6",
+     "type": "swipe",
+     "sense": "seem",
+     "sentence": "That cake {looks} so good!",
+     "correct": true,
+     "explain": "Correct. 'It looks good' = I see it and I think it's good.",
+     "explainHe": "נכון. 'It looks good' = זה נראה טוב."
+    },
+    {
+     "id": "look-e7",
+     "type": "chat",
+     "sense": "look at",
+     "who": "Liat",
+     "them": "Where are my keys?! I can't find them 😩",
+     "me": "Did you {_} in your bag?",
+     "answer": "look",
+     "alsoFits": [
+      "check",
+      "search"
+     ]
+    },
+    {
+     "id": "look-e8",
+     "type": "chat",
+     "sense": "seem",
+     "who": "Ben",
+     "them": "Here's a photo of me in my new dress! 👗",
+     "me": "Wow, you {_} great!",
+     "answer": "look",
+     "alsoFits": [
+      "are"
+     ]
+    },
+    {
+     "id": "look-e9",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "My grandma will {_} after the dog while we're away.",
+     "options": [
+      "look",
+      "laugh",
+      "let",
+      "lose"
+     ],
+     "answer": 0,
+     "explain": "'Look after' means take care of.",
+     "explainHe": "'look after' = לשמור על, לטפל ב..."
+    },
+    {
+     "id": "look-e10",
+     "type": "cloze",
+     "sentence": "{_} at the sky! It's so beautiful!",
+     "options": [
+      "Look",
+      "Leave",
+      "Lose",
+      "Let"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "look-e11",
+     "type": "cloze",
+     "sentence": "You {_} tired. Go to sleep.",
+     "options": [
+      "look",
+      "lose",
+      "leave",
+      "let"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "look-e12",
+     "type": "swipe",
+     "sentence": "Your new shoes {look} great!",
+     "correct": true,
+     "explain": "Correct. 'They look great' = they're nice to look at.",
+     "explainHe": "נכון. 'They look great' = הן נראות מעולה."
+    },
+    {
+     "id": "look-e13",
+     "type": "swipe",
+     "sentence": "I {look} music with my ears.",
+     "correct": false,
+     "explain": "You hear or listen to music. You look with your eyes.",
+     "explainHe": "מוזיקה שומעים. מסתכלים עם העיניים."
+    },
+    {
+     "id": "look-e14",
+     "type": "chat",
+     "who": "Hen",
+     "them": "Why are you standing at the window?",
+     "me": "I'm {_} at the rain 🌧️",
+     "answer": "looking"
+    },
+    {
+     "id": "look-e15",
+     "type": "chat",
+     "who": "Dafi",
+     "them": "Do you like my new hat? 👒",
+     "me": "Yes! You {_} great!",
+     "answer": "look"
+    }
+   ]
+  },
+  {
+   "word": "think",
+   "pos": "verb",
+   "he": "לחשוב",
+   "emoji": "💭",
+   "definition": "to have ideas in your head",
+   "family": [],
+   "forms": [
+    "thought"
+   ],
+   "meet": {
+    "sentence": "I {think} it will rain today.",
+    "options": [
+     "believe, have an idea",
+     "know for sure",
+     "forget"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "think-e1",
+     "type": "meaning",
+     "prompt": "לחשוב",
+     "options": [
+      "think",
+      "things",
+      "teach",
+      "talk"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "think-e2",
+     "type": "cloze",
+     "sentence": "What do you {_} about my new hair?",
+     "options": [
+      "think",
+      "teeth",
+      "teach",
+      "take"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "think-e3",
+     "type": "cloze",
+     "sentence": "I {_} he's sick. He didn't come to school.",
+     "options": [
+      "think",
+      "teach",
+      "take",
+      "teeth"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "think-e4",
+     "type": "cloze",
+     "sentence": "Let me {_}. I'll tell you tomorrow.",
+     "options": [
+      "think",
+      "teach",
+      "teeth",
+      "there"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "think-e5",
+     "type": "cloze",
+     "sentence": "I {_} the test was today. It's tomorrow!",
+     "options": [
+      "thought",
+      "taught",
+      "talked",
+      "took"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "think-e6",
+     "type": "swipe",
+     "sentence": "I {think} this book is very interesting.",
+     "correct": true,
+     "explain": "Correct. Think = have an idea in your head.",
+     "explainHe": "נכון. think = לחשוב."
+    },
+    {
+     "id": "think-e7",
+     "type": "swipe",
+     "sentence": "I {think} my bike to school.",
+     "correct": false,
+     "explain": "You ride your bike. Think means have ideas.",
+     "explainHe": "על אופניים רוכבים. think = לחשוב."
+    },
+    {
+     "id": "think-e8",
+     "type": "swipe",
+     "sentence": "{Think} before you answer!",
+     "correct": true,
+     "explain": "Correct. Think = use your head.",
+     "explainHe": "נכון. think = לחשוב."
+    },
+    {
+     "id": "think-e9",
+     "type": "chat",
+     "who": "Gal",
+     "them": "Is it going to rain?",
+     "me": "I {_} so. Take a coat 🧥",
+     "answer": "think"
+    },
+    {
+     "id": "think-e10",
+     "type": "chat",
+     "who": "Noa",
+     "them": "Who will win the game?",
+     "me": "I {_} our team will win!",
+     "answer": "think"
+    },
+    {
+     "id": "think-e11",
+     "type": "chat",
+     "who": "Ari",
+     "them": "Do you like the movie?",
+     "me": "Yes, I {_} it's great.",
+     "answer": "think"
+    },
+    {
+     "id": "think-e12",
+     "type": "chat",
+     "who": "Tali",
+     "them": "Why did you take my pen?",
+     "me": "Sorry! I {_} it was my pen.",
+     "answer": "thought"
+    },
+    {
+     "id": "think-e13",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "I'll {_} about it and tell you tomorrow.",
+     "options": [
+      "think",
+      "teach",
+      "take",
+      "teeth"
+     ],
+     "answer": 0,
+     "explain": "Think about = think of an answer for something.",
+     "explainHe": "think about = לחשוב על משהו."
+    }
+   ]
+  },
+  {
+   "word": "understand",
+   "pos": "verb",
+   "he": "להבין",
+   "definition": "to know what something means",
+   "family": [],
+   "forms": [
+    "understood"
+   ],
+   "meet": {
+    "sentence": "I don't {understand} this word.",
+    "options": [
+     "know what it means",
+     "say",
+     "write"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "understand-e1",
+     "type": "meaning",
+     "prompt": "להבין",
+     "options": [
+      "understand",
+      "under",
+      "until",
+      "usually"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "understand-e2",
+     "type": "cloze",
+     "sentence": "Can you say it again? I don't {_}.",
+     "options": [
+      "understand",
+      "under",
+      "until",
+      "usually"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "understand-e3",
+     "type": "cloze",
+     "sentence": "I {_} the lesson now. Thanks!",
+     "options": [
+      "understand",
+      "under",
+      "until",
+      "usually"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "understand-e4",
+     "type": "cloze",
+     "sentence": "Do you {_} French?",
+     "options": [
+      "understand",
+      "under",
+      "until",
+      "usually"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "understand-e5",
+     "type": "cloze",
+     "sentence": "The teacher helped me, and then I {_}.",
+     "options": [
+      "understood",
+      "under",
+      "until",
+      "usually"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "understand-e6",
+     "type": "swipe",
+     "sentence": "I {understand} English, but I can't speak it well.",
+     "correct": true,
+     "explain": "Correct. Understand = know what it means.",
+     "explainHe": "נכון. understand = להבין."
+    },
+    {
+     "id": "understand-e7",
+     "type": "swipe",
+     "sentence": "I {understood} the door and went in.",
+     "correct": false,
+     "explain": "You open a door. Understand means know what something means.",
+     "explainHe": "דלת פותחים (open). understand = להבין."
+    },
+    {
+     "id": "understand-e8",
+     "type": "swipe",
+     "sentence": "Now I {understand} why you're sad.",
+     "correct": true,
+     "explain": "Correct. Understand = know why or how.",
+     "explainHe": "נכון. understand = להבין."
+    },
+    {
+     "id": "understand-e9",
+     "type": "chat",
+     "who": "Tal",
+     "them": "Did you get the homework?",
+     "me": "No, I don't {_} it 😕",
+     "answer": "understand"
+    },
+    {
+     "id": "understand-e10",
+     "type": "chat",
+     "who": "Lea",
+     "them": "Is the math easy for you?",
+     "me": "Yes, I {_} it now!",
+     "answer": "understand"
+    },
+    {
+     "id": "understand-e11",
+     "type": "chat",
+     "who": "Eitan",
+     "them": "Do you speak Arabic?",
+     "me": "No, but I {_} a little.",
+     "answer": "understand"
+    },
+    {
+     "id": "understand-e12",
+     "type": "chat",
+     "who": "Gaya",
+     "them": "Why did you call me?",
+     "me": "I didn't {_} the question.",
+     "answer": "understand"
+    },
+    {
+     "id": "understand-e13",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "I {_} how you feel.",
+     "options": [
+      "understand",
+      "under",
+      "until",
+      "usually"
+     ],
+     "answer": 0,
+     "explain": "'I understand how you feel' = I know what it's like.",
+     "explainHe": "'I understand how you feel' = אני מבין איך אתם מרגישים."
+    }
+   ]
+  },
+  {
+   "word": "call",
+   "pos": "verb",
+   "he": "1. לקרוא (ל...) 2. לטלפן",
+   "emoji": "📞",
+   "definition": "to give someone or something a name; also, to phone someone",
+   "family": [],
+   "senses": [
+    "name",
+    "phone"
+   ],
+   "meet": {
+    "sentence": "I'll {call} you tonight after dinner. Keep your phone on!",
+    "options": [
+     "phone",
+     "visit",
+     "forget"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "call-e1",
+     "type": "meaning",
+     "sense": "phone",
+     "prompt": "לטלפן",
+     "options": [
+      "call",
+      "cook",
+      "cry",
+      "change"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "call-e2",
+     "type": "meaning",
+     "sense": "name",
+     "prompt": "לקרוא (ל...)",
+     "options": [
+      "call",
+      "close",
+      "comb",
+      "cook"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "call-e3",
+     "type": "cloze",
+     "sense": "phone",
+     "sentence": "If you get lost, {_} me on the phone.",
+     "options": [
+      "call",
+      "cook",
+      "comb",
+      "cry"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "call-e4",
+     "type": "cloze",
+     "sense": "name",
+     "sentence": "Her name is Elisheva, but everyone {_} her Eli.",
+     "options": [
+      "calls",
+      "cooks",
+      "closes",
+      "cries"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "call-e5",
+     "type": "swipe",
+     "sense": "phone",
+     "sentence": "My grandmother {calls} me every Friday to say Shabbat Shalom.",
+     "correct": true,
+     "explain": "Correct. To call someone is to phone them.",
+     "explainHe": "נכון. call = להתקשר בטלפון."
+    },
+    {
+     "id": "call-e6",
+     "type": "swipe",
+     "sense": "name",
+     "sentence": "We {called} our new puppy Lucky.",
+     "correct": true,
+     "explain": "Correct. You call a pet or a person a name.",
+     "explainHe": "נכון. call = לקרוא בשם, לחיה או לאדם."
+    },
+    {
+     "id": "call-e7",
+     "type": "chat",
+     "sense": "phone",
+     "who": "Noa",
+     "them": "I can't say it in a message. It's long 😩",
+     "me": "OK, I'll {_} you in 5 minutes 📞",
+     "answer": "call",
+     "alsoFits": [
+      "phone",
+      "ring",
+      "facetime"
+     ]
+    },
+    {
+     "id": "call-e8",
+     "type": "chat",
+     "sense": "name",
+     "who": "Ari",
+     "them": "What's the name of your new cat? 🐱",
+     "me": "We {_} her Mitzi!",
+     "answer": "call",
+     "alsoFits": [
+      "named",
+      "name"
+     ]
+    },
+    {
+     "id": "call-e9",
+     "type": "pick",
+     "level": "advanced",
+     "options": [
+      {
+       "text": "What do you {call} this in English?",
+       "correct": true
+      },
+      {
+       "text": "Please {call} me back when you're free.",
+       "correct": true
+      },
+      {
+       "text": "I {called} a pizza for dinner in the oven.",
+       "correct": false
+      },
+      {
+       "text": "The teacher {called} my name, but I didn't hear.",
+       "correct": true
+      }
+     ],
+     "explain": "Call can mean phone (call me back), name (what do you call this?) or say loudly (call my name). A pizza in the oven you cook or bake."
+    },
+    {
+     "id": "call-e10",
+     "type": "cloze",
+     "sentence": "{_} me when you get home, OK?",
+     "options": [
+      "Call",
+      "Clean",
+      "Close",
+      "Comb"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "call-e11",
+     "type": "cloze",
+     "sentence": "My friends {_} me Nati. My name is Natan.",
+     "options": [
+      "call",
+      "clean",
+      "cook",
+      "close"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "call-e12",
+     "type": "swipe",
+     "sentence": "I {called} Grandma on her birthday.",
+     "correct": true,
+     "explain": "Correct. Call = talk on the phone.",
+     "explainHe": "נכון. call = לדבר בטלפון."
+    },
+    {
+     "id": "call-e13",
+     "type": "swipe",
+     "sentence": "I {called} my teeth after dinner.",
+     "correct": false,
+     "explain": "You call a person on the phone. You brush your teeth.",
+     "explainHe": "call = להתקשר לאדם. שיניים מצחצחים."
+    },
+    {
+     "id": "call-e14",
+     "type": "chat",
+     "who": "Yuval",
+     "them": "Did you talk to Noa?",
+     "me": "Yes, I {_} her last night 📞",
+     "answer": "called"
+    },
+    {
+     "id": "call-e15",
+     "type": "chat",
+     "who": "Lin",
+     "them": "What's your dog's name?",
+     "me": "We {_} him Max 🐶",
+     "answer": "call"
+    }
+   ]
+  },
+  {
+   "word": "change",
+   "pos": "verb",
+   "he": "לשנות",
+   "emoji": "🔄",
+   "definition": "to make something different, or to become different",
+   "family": [],
+   "meet": {
+    "sentence": "I want to {change} my hair color to blue!",
+    "options": [
+     "make different",
+     "keep the same",
+     "wash"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "change-e1",
+     "type": "meaning",
+     "prompt": "לשנות",
+     "options": [
+      "change",
+      "care",
+      "call",
+      "clean"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "change-e2",
+     "type": "cloze",
+     "sentence": "The teacher {_} the date of the test to next week.",
+     "options": [
+      "changed",
+      "cooked",
+      "cried",
+      "combed"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "change-e3",
+     "type": "swipe",
+     "sentence": "My little brother {changed} a lot. He's so tall now!",
+     "correct": true,
+     "explain": "Correct. People and things can change, which means become different.",
+     "explainHe": "נכון. change = להשתנות, להיות שונה."
+    },
+    {
+     "id": "change-e4",
+     "type": "chat",
+     "who": "Eden",
+     "them": "Are we still meeting at 4?",
+     "me": "Can we {_} it to 5? I have a lesson 😕",
+     "answer": "change",
+     "alsoFits": [
+      "move",
+      "make"
+     ]
+    },
+    {
+     "id": "change-e5",
+     "type": "chat",
+     "who": "Ron",
+     "them": "This channel is so boring 📺",
+     "me": "So {_} it! Let's watch a movie.",
+     "answer": "change",
+     "alsoFits": [
+      "switch",
+      "turn"
+     ]
+    },
+    {
+     "id": "change-e6",
+     "type": "pick",
+     "level": "advanced",
+     "options": [
+      {
+       "text": "I need to {change} my clothes before the party.",
+       "correct": true
+      },
+      {
+       "text": "Can we {change} the date to Monday?",
+       "correct": true
+      },
+      {
+       "text": "We {changed} the stairs to the top floor.",
+       "correct": false
+      },
+      {
+       "text": "Life {changes} so fast these days!",
+       "correct": true
+      }
+     ],
+     "explain": "You can change clothes, change a date and change a lot. Stairs you go up."
+    },
+    {
+     "id": "change-e7",
+     "type": "cloze",
+     "sentence": "I want to {_} my clothes before the party.",
+     "options": [
+      "change",
+      "cheer up",
+      "cry",
+      "comb"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "change-e8",
+     "type": "cloze",
+     "sentence": "The weather {_} a lot in winter.",
+     "options": [
+      "changes",
+      "cooks",
+      "combs",
+      "closes"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "change-e9",
+     "type": "swipe",
+     "sentence": "We {changed} the party to next Monday.",
+     "correct": true,
+     "explain": "Correct. Change = make something different.",
+     "explainHe": "נכון. change = לשנות."
+    },
+    {
+     "id": "change-e10",
+     "type": "swipe",
+     "sentence": "I {changed} my sandwich. It was so good!",
+     "correct": false,
+     "explain": "Change means make something different. You eat a sandwich.",
+     "explainHe": "change = לשנות. כריך אוכלים."
+    },
+    {
+     "id": "change-e11",
+     "type": "chat",
+     "who": "Asaf",
+     "them": "Why aren't you ready yet?",
+     "me": "Oops! I need to {_} my clothes 😂",
+     "answer": "change"
+    },
+    {
+     "id": "change-e12",
+     "type": "chat",
+     "who": "Neta",
+     "them": "Is the test still on Monday?",
+     "me": "No, the teacher {_} it to Thursday.",
+     "answer": "changed"
+    }
+   ]
+  },
+  {
+   "word": "problem",
+   "pos": "noun",
+   "he": "בעיה",
+   "emoji": "⚠️",
+   "definition": "something that is difficult or wrong and needs to be fixed",
+   "family": [],
+   "meet": {
+    "sentence": "We have a {problem}: the car won't start!",
+    "options": [
+     "something wrong",
+     "present",
+     "song"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "problem-e1",
+     "type": "meaning",
+     "prompt": "בעיה",
+     "options": [
+      "problem",
+      "present",
+      "plan",
+      "place"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "problem-e2",
+     "type": "cloze",
+     "sentence": "I couldn't do the last math {_}: it was too hard.",
+     "options": [
+      "problem",
+      "present",
+      "poem",
+      "pack"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "problem-e3",
+     "type": "swipe",
+     "sentence": "\"Thanks for your help!\" \"No {problem}!\"",
+     "correct": true,
+     "explain": "Correct. 'No problem' is a friendly answer to 'thank you'.",
+     "explainHe": "נכון. 'No problem' = תשובה נחמדה ל'תודה'."
+    },
+    {
+     "id": "problem-e4",
+     "type": "chat",
+     "who": "Gal",
+     "them": "Why can't you come to the game? 🏀",
+     "me": "There's a {_} with my bike. It's broken 😩",
+     "answer": "problem",
+     "alsoFits": [
+      "issue"
+     ]
+    },
+    {
+     "id": "problem-e5",
+     "type": "chat",
+     "who": "Ella",
+     "them": "Can you help me with my English homework? 🙏",
+     "me": "No {_}! Come over after school.",
+     "answer": "problem",
+     "alsoFits": [
+      "worries"
+     ]
+    },
+    {
+     "id": "problem-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "What's the {_}? You look upset.",
+     "options": [
+      "problem",
+      "present",
+      "place",
+      "plan"
+     ],
+     "answer": 0,
+     "explain": "'What's the problem?' means 'What's wrong?'",
+     "explainHe": "'What's the problem?' = 'מה הבעיה?'"
+    },
+    {
+     "id": "problem-e7",
+     "type": "cloze",
+     "sentence": "My phone doesn't work. What's the {_}?",
+     "options": [
+      "problem",
+      "present",
+      "proud",
+      "poem"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "problem-e8",
+     "type": "cloze",
+     "sentence": "No {_}! I'm happy to help.",
+     "options": [
+      "problem",
+      "present",
+      "poem",
+      "place"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "problem-e9",
+     "type": "swipe",
+     "sentence": "We have a {problem}: the car won't start.",
+     "correct": true,
+     "explain": "Correct. A problem is something wrong.",
+     "explainHe": "נכון. problem = בעיה."
+    },
+    {
+     "id": "problem-e10",
+     "type": "swipe",
+     "sentence": "What a nice {problem}! Thank you for the gift.",
+     "correct": false,
+     "explain": "A gift is a present, not a problem.",
+     "explainHe": "מתנה היא present, לא בעיה."
+    },
+    {
+     "id": "problem-e11",
+     "type": "chat",
+     "who": "Liat",
+     "them": "Thanks for your help!",
+     "me": "No {_}! 😊",
+     "answer": "problem"
+    },
+    {
+     "id": "problem-e12",
+     "type": "chat",
+     "who": "Omer",
+     "them": "Why are you sad?",
+     "me": "I have a {_} with my math homework.",
+     "answer": "problem"
+    }
+   ]
+  },
+  {
+   "word": "job",
+   "pos": "noun",
+   "he": "1. תפקיד 2. עבודה",
+   "emoji": "💼",
+   "definition": "the work you do for money; also, work you have to do",
+   "family": [],
+   "meet": {
+    "sentence": "My mom has a new {job} at the hospital.",
+    "options": [
+     "work",
+     "car",
+     "hobby"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "job-e1",
+     "type": "meaning",
+     "prompt": "תפקיד; עבודה",
+     "options": [
+      "job",
+      "idea",
+      "hour",
+      "hotel"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "job-e2",
+     "type": "cloze",
+     "sentence": "In summer, I have a {_} at an ice cream shop.",
+     "options": [
+      "job",
+      "idea",
+      "hug",
+      "hour"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "job-e3",
+     "type": "cloze",
+     "sentence": "It's my {_} to give the dog food every day.",
+     "options": [
+      "job",
+      "hug",
+      "hotel",
+      "hour"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "job-e4",
+     "type": "swipe",
+     "sentence": "I wear my {job} on my head when it's sunny.",
+     "correct": false,
+     "explain": "A job is work. On your head in the sun, you wear a hat.",
+     "explainHe": "job = עבודה. בשמש חובשים כובע."
+    },
+    {
+     "id": "job-e5",
+     "type": "chat",
+     "who": "Uri",
+     "them": "How do you have so much money for the trip? 💰",
+     "me": "I got a {_} at the supermarket!",
+     "answer": "job",
+     "alsoFits": [
+      "present",
+      "gift"
+     ]
+    },
+    {
+     "id": "job-e6",
+     "type": "chat",
+     "who": "Michal",
+     "them": "I finished all my homework! 🎉",
+     "me": "Good {_}! You worked so hard 👏",
+     "answer": "job",
+     "alsoFits": [
+      "work"
+     ]
+    },
+    {
+     "id": "job-e7",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "You did a great {_} on the picture!",
+     "options": [
+      "job",
+      "idea",
+      "hotel",
+      "hug"
+     ],
+     "answer": 0,
+     "explain": "'You did a great job' means you did it very well.",
+     "explainHe": "'You did a great job' = עשיתם את זה מצוין."
+    },
+    {
+     "id": "job-e8",
+     "type": "cloze",
+     "sentence": "My mom has a new {_} at the hospital.",
+     "options": [
+      "job",
+      "joke",
+      "list",
+      "luck"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "job-e9",
+     "type": "cloze",
+     "sentence": "Good {_}! You did it!",
+     "options": [
+      "job",
+      "list",
+      "meaning",
+      "hour"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "job-e10",
+     "type": "swipe",
+     "sentence": "My dad's {job} is to fix cars.",
+     "correct": true,
+     "explain": "Correct. A job is the work you do.",
+     "explainHe": "נכון. job = עבודה."
+    },
+    {
+     "id": "job-e11",
+     "type": "swipe",
+     "sentence": "I eat my {job} with a fork.",
+     "correct": false,
+     "explain": "A job is work. You eat food with a fork.",
+     "explainHe": "job = עבודה. אוכלים במזלג."
+    },
+    {
+     "id": "job-e12",
+     "type": "chat",
+     "who": "Ayelet",
+     "them": "What does your mom do?",
+     "me": "She's a doctor. She loves her {_} 🩺",
+     "answer": "job"
+    },
+    {
+     "id": "job-e13",
+     "type": "chat",
+     "who": "Shimon",
+     "them": "I cleaned the whole house!",
+     "me": "Great {_}! Thank you 😊",
+     "answer": "job"
+    }
+   ]
+  },
+  {
+   "word": "tidy",
+   "pos": "verb",
+   "he": "1. לסדר (חדר) 2. מסודר",
+   "emoji": "🗂️",
+   "definition": "to put things in the right place; or neat",
+   "family": [],
+   "forms": [
+    "tidied",
+    "tidies",
+    "tidying"
+   ],
+   "meet": {
+    "sentence": "{Tidy} your room before dinner!",
+    "options": [
+     "put things in place",
+     "make dirty",
+     "sleep in"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "tidy-e1",
+     "type": "meaning",
+     "prompt": "לסדר; מסודר",
+     "options": [
+      "tidy",
+      "together",
+      "tonight",
+      "train"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "tidy-e2",
+     "type": "cloze",
+     "sentence": "Your room is a mess! Please {_} it.",
+     "options": [
+      "tidy",
+      "twins",
+      "train",
+      "think"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "tidy-e3",
+     "type": "cloze",
+     "sentence": "My desk is always clean and {_}.",
+     "options": [
+      "tidy",
+      "together",
+      "tonight",
+      "too"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "tidy-e4",
+     "type": "cloze",
+     "sentence": "We {_} the classroom before the bell.",
+     "options": [
+      "tidied",
+      "tried",
+      "trained",
+      "thought"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "tidy-e5",
+     "type": "cloze",
+     "sentence": "Mom likes a {_} house.",
+     "options": [
+      "tidy",
+      "twins",
+      "tonight",
+      "tomorrow"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "tidy-e6",
+     "type": "swipe",
+     "sentence": "I {tidied} my closet. Everything is in place now.",
+     "correct": true,
+     "explain": "Correct. Tidy = put things in the right place.",
+     "explainHe": "נכון. tidy = לסדר."
+    },
+    {
+     "id": "tidy-e7",
+     "type": "swipe",
+     "sentence": "My room is so {tidy}: clothes everywhere!",
+     "correct": false,
+     "explain": "Clothes everywhere = a mess, not tidy.",
+     "explainHe": "בגדים בכל מקום = בלגן, לא מסודר."
+    },
+    {
+     "id": "tidy-e8",
+     "type": "swipe",
+     "sentence": "Please {tidy} your toys after you play.",
+     "correct": true,
+     "explain": "Correct. Tidy your toys = put them back in place.",
+     "explainHe": "נכון. tidy = לסדר את הצעצועים."
+    },
+    {
+     "id": "tidy-e9",
+     "type": "chat",
+     "who": "Moshe",
+     "them": "Can you come out?",
+     "me": "Not yet. I have to {_} my room 😩",
+     "answer": "tidy"
+    },
+    {
+     "id": "tidy-e10",
+     "type": "chat",
+     "who": "Ruti",
+     "them": "Your room looks great!",
+     "me": "Thanks! I {_} it this morning.",
+     "answer": "tidied"
+    },
+    {
+     "id": "tidy-e11",
+     "type": "chat",
+     "who": "Lior",
+     "them": "Is your brother messy?",
+     "me": "No, he's very {_}.",
+     "answer": "tidy"
+    },
+    {
+     "id": "tidy-e12",
+     "type": "chat",
+     "who": "Sharon",
+     "them": "The kids made a big mess!",
+     "me": "Let's {_} up together.",
+     "answer": "tidy"
+    },
+    {
+     "id": "tidy-e13",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "A {_} desk helps you study better.",
+     "options": [
+      "tidy",
+      "twins",
+      "tonight",
+      "tomorrow"
+     ],
+     "answer": 0,
+     "explain": "Tidy = neat, with everything in place.",
+     "explainHe": "tidy = מסודר."
+    }
+   ]
+  },
+  {
+   "word": "worried",
+   "pos": "adjective",
+   "he": "מודאג",
+   "emoji": "😟",
+   "definition": "feeling that something bad can happen",
+   "family": [],
+   "meet": {
+    "sentence": "Mom is {worried} because I'm late.",
+    "options": [
+     "afraid something is wrong",
+     "happy",
+     "bored"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "worried-e1",
+     "type": "meaning",
+     "prompt": "מודאג",
+     "options": [
+      "worried",
+      "world",
+      "winner",
+      "weekend"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "worried-e2",
+     "type": "cloze",
+     "sentence": "I'm {_} about the test tomorrow.",
+     "options": [
+      "worried",
+      "world",
+      "winner",
+      "weekend"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "worried-e3",
+     "type": "cloze",
+     "sentence": "Dad looks {_}. What's wrong?",
+     "options": [
+      "worried",
+      "world",
+      "weekend",
+      "while"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "worried-e4",
+     "type": "cloze",
+     "sentence": "Don't be {_}. Everything is OK.",
+     "options": [
+      "worried",
+      "world",
+      "winner",
+      "while"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "worried-e5",
+     "type": "cloze",
+     "sentence": "The dog is sick, and we're very {_}.",
+     "options": [
+      "worried",
+      "world",
+      "weekend",
+      "while"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "worried-e6",
+     "type": "swipe",
+     "sentence": "I'm {worried} about my sick grandma.",
+     "correct": true,
+     "explain": "Correct. Worried = afraid something bad can happen.",
+     "explainHe": "נכון. worried = מודאג."
+    },
+    {
+     "id": "worried-e7",
+     "type": "swipe",
+     "sentence": "I'm so {worried}! We're going on vacation! 🎉",
+     "correct": false,
+     "explain": "A vacation makes you happy or excited, not worried.",
+     "explainHe": "חופשה משמחת, לא מדאיגה."
+    },
+    {
+     "id": "worried-e8",
+     "type": "swipe",
+     "sentence": "She was {worried} because her phone was lost.",
+     "correct": true,
+     "explain": "Correct. Worried = not calm, thinking about a problem.",
+     "explainHe": "נכון. worried = מודאג."
+    },
+    {
+     "id": "worried-e9",
+     "type": "chat",
+     "who": "Tal",
+     "them": "Why are you so quiet?",
+     "me": "I'm {_} about my grade 😟",
+     "answer": "worried"
+    },
+    {
+     "id": "worried-e10",
+     "type": "chat",
+     "who": "Rina",
+     "them": "Where's your cat?",
+     "me": "I don't know. I'm really {_}.",
+     "answer": "worried"
+    },
+    {
+     "id": "worried-e11",
+     "type": "chat",
+     "who": "Avi",
+     "them": "Are you OK? You look sad.",
+     "me": "I'm just {_} about tomorrow.",
+     "answer": "worried"
+    },
+    {
+     "id": "worried-e12",
+     "type": "chat",
+     "who": "Mika",
+     "them": "Is your mom angry?",
+     "me": "No, she's {_}. I came home late.",
+     "answer": "worried"
+    },
+    {
+     "id": "worried-e13",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "There's nothing to be {_} about.",
+     "options": [
+      "worried",
+      "world",
+      "winner",
+      "weekend"
+     ],
+     "answer": 0,
+     "explain": "'Nothing to be worried about' = it's OK, don't worry.",
+     "explainHe": "'nothing to be worried about' = אין ממה לדאוג."
+    }
+   ]
+  },
+  {
+   "word": "low",
+   "pos": "adjective",
+   "he": "נמוך",
+   "emoji": "⬇️",
+   "definition": "not high; near the floor, or a small number",
+   "family": [],
+   "meet": {
+    "sentence": "The table is very {low}: it's only for kids.",
+    "options": [
+     "not high",
+     "long",
+     "loud"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "low-e1",
+     "type": "meaning",
+     "prompt": "נמוך",
+     "options": [
+      "low",
+      "loud",
+      "late",
+      "last"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "low-e2",
+     "type": "cloze",
+     "sentence": "My grade was {_}: only 40 out of 100 😞",
+     "options": [
+      "low",
+      "loud",
+      "lonely",
+      "last"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "low-e3",
+     "type": "swipe",
+     "sentence": "The prices are {low} this week: everything is on sale!",
+     "correct": true,
+     "explain": "Correct. Low prices = cheap.",
+     "explainHe": "נכון. low prices = מחירים נמוכים, זול."
+    },
+    {
+     "id": "low-e4",
+     "type": "chat",
+     "who": "Gil",
+     "them": "How was the math test? 📝",
+     "me": "Bad 😭 I got a really {_} grade.",
+     "answer": "low",
+     "alsoFits": [
+      "bad"
+     ]
+    },
+    {
+     "id": "low-e5",
+     "type": "chat",
+     "who": "Ella",
+     "them": "Can you jump over that wall? 😂",
+     "me": "Easy! It's really {_}!",
+     "answer": "low",
+     "alsoFits": [
+      "short",
+      "small"
+     ]
+    },
+    {
+     "id": "low-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "Speak in a {_} voice: we're in a hospital.",
+     "options": [
+      "low",
+      "loud",
+      "last",
+      "late"
+     ],
+     "answer": 0,
+     "explain": "A low voice is quiet.",
+     "explainHe": "קול נמוך הוא קול שקט."
+    },
+    {
+     "id": "low-e7",
+     "type": "cloze",
+     "sentence": "The table is very {_}. It's for little kids.",
+     "options": [
+      "low",
+      "loud",
+      "lonely",
+      "late"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "low-e8",
+     "type": "cloze",
+     "sentence": "The price is very {_}: only 5 shekels!",
+     "options": [
+      "low",
+      "loud",
+      "lonely",
+      "late"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "low-e9",
+     "type": "swipe",
+     "sentence": "The bird is flying {low} over the sea.",
+     "correct": true,
+     "explain": "Correct. Low = not high, near the ground.",
+     "explainHe": "נכון. low = נמוך."
+    },
+    {
+     "id": "low-e10",
+     "type": "swipe",
+     "sentence": "The mountain is very {low}. It's so high!",
+     "correct": false,
+     "explain": "If it's so high, it's not low.",
+     "explainHe": "אם זה גבוה מאוד, זה לא נמוך."
+    },
+    {
+     "id": "low-e11",
+     "type": "chat",
+     "who": "Avi",
+     "them": "Why didn't you buy the shoes?",
+     "me": "The price was {_}, but I didn't like them.",
+     "answer": "low"
+    },
+    {
+     "id": "low-e12",
+     "type": "chat",
+     "who": "Reut",
+     "them": "How was your grade?",
+     "me": "{_}. Only 50 😞",
+     "answer": "Low"
+    }
+   ]
+  },
+  {
+   "word": "channel",
+   "pos": "noun",
+   "he": "ערוץ",
+   "emoji": "📺",
+   "definition": "a TV station, or a group of videos on YouTube",
+   "family": [],
+   "meet": {
+    "sentence": "My favorite cooking show is on {channel} 12 every Tuesday.",
+    "options": [
+     "TV station",
+     "phone number",
+     "kind of food"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "channel-e1",
+     "type": "meaning",
+     "prompt": "ערוץ",
+     "options": [
+      "channel",
+      "champion",
+      "club",
+      "card"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "channel-e2",
+     "type": "cloze",
+     "sentence": "Can you change the {_}? I want to watch the news.",
+     "options": [
+      "channel",
+      "champion",
+      "closet",
+      "corner"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "channel-e3",
+     "type": "swipe",
+     "sentence": "My cousin has a YouTube {channel} with funny videos!",
+     "correct": true,
+     "explain": "Correct. A YouTube channel has videos from one person.",
+     "explainHe": "נכון. ערוץ יוטיוב יש בו סרטונים של אדם אחד."
+    },
+    {
+     "id": "channel-e4",
+     "type": "chat",
+     "who": "Noam",
+     "them": "Where can I watch the game tonight? 🏀",
+     "me": "It's on the sports {_} at 9!",
+     "answer": "channel",
+     "alsoFits": [
+      "app",
+      "station"
+     ]
+    },
+    {
+     "id": "channel-e5",
+     "type": "chat",
+     "who": "Lior",
+     "them": "How did you learn to make sushi? 🍣",
+     "me": "From a cooking {_} on YouTube!",
+     "answer": "channel",
+     "alsoFits": [
+      "video",
+      "show"
+     ]
+    },
+    {
+     "id": "channel-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "I don't watch that {_}. It's boring!",
+     "options": [
+      "channel",
+      "champion",
+      "card",
+      "club"
+     ],
+     "answer": 0,
+     "explain": "A channel can be on TV or online.",
+     "explainHe": "ערוץ יכול להיות בטלוויזיה או באינטרנט."
+    },
+    {
+     "id": "channel-e7",
+     "type": "cloze",
+     "sentence": "What {_} is the football game on?",
+     "options": [
+      "channel",
+      "champion",
+      "closet",
+      "camp"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "channel-e8",
+     "type": "cloze",
+     "sentence": "My favorite YouTube {_} has cooking videos.",
+     "options": [
+      "channel",
+      "corner",
+      "card",
+      "club"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "channel-e9",
+     "type": "swipe",
+     "sentence": "I watch funny shows on this {channel}.",
+     "correct": true,
+     "explain": "Correct. A channel is where you watch TV shows or videos.",
+     "explainHe": "נכון. channel = ערוץ, שם רואים תוכניות או סרטונים."
+    },
+    {
+     "id": "channel-e10",
+     "type": "swipe",
+     "sentence": "I sleep in my {channel} every night.",
+     "correct": false,
+     "explain": "A channel is for TV or videos. You sleep in a bed.",
+     "explainHe": "channel = ערוץ. ישנים במיטה."
+    },
+    {
+     "id": "channel-e11",
+     "type": "chat",
+     "who": "Eyal",
+     "them": "The show is starting! 📺",
+     "me": "Which {_}? Two or twelve?",
+     "answer": "channel"
+    },
+    {
+     "id": "channel-e12",
+     "type": "chat",
+     "who": "Mor",
+     "them": "Where do you watch videos?",
+     "me": "On my brother's YouTube {_}.",
+     "answer": "channel"
+    }
+   ]
+  },
+  {
+   "word": "spend money",
+   "pos": "phrase",
+   "he": "להוציא כסף",
+   "emoji": "💸",
+   "definition": "to use money to buy things",
+   "family": [],
+   "forms": [
+    "spent money",
+    "spends money",
+    "spending money"
+   ],
+   "meet": {
+    "sentence": "I {spend money} on books and games.",
+    "options": [
+     "use money to buy",
+     "get money",
+     "lose money"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "spend money-e1",
+     "type": "meaning",
+     "prompt": "להוציא כסף",
+     "options": [
+      "spend money",
+      "spend time",
+      "start",
+      "stay"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "spend money-e2",
+     "type": "cloze",
+     "sentence": "Don't {_} on sweets every day!",
+     "options": [
+      "spend money",
+      "stay",
+      "start",
+      "still"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "spend money-e3",
+     "type": "cloze",
+     "sentence": "I {_} at the mall yesterday: 200 shekels!",
+     "options": [
+      "spent money",
+      "stayed",
+      "started",
+      "studied"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "spend money-e4",
+     "type": "cloze",
+     "sentence": "I want to save, so I don't {_} a lot.",
+     "options": [
+      "spend money",
+      "stop",
+      "street",
+      "special"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "spend money-e5",
+     "type": "cloze",
+     "sentence": "People {_} in shops before the holidays.",
+     "options": [
+      "spend money",
+      "study",
+      "stay",
+      "start"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "spend money-e6",
+     "type": "swipe",
+     "sentence": "I {spent money} on a new ball.",
+     "correct": true,
+     "explain": "Correct. Spend money = use money to buy something.",
+     "explainHe": "נכון. spend money = להוציא כסף."
+    },
+    {
+     "id": "spend money-e7",
+     "type": "swipe",
+     "sentence": "I {spend money} with friends, playing in the park.",
+     "correct": false,
+     "explain": "You spend time with friends. Spend money is for buying things.",
+     "explainHe": "עם חברים מבלים זמן (spend time). spend money = להוציא כסף."
+    },
+    {
+     "id": "spend money-e8",
+     "type": "swipe",
+     "sentence": "She doesn't like to {spend money}. She saves it.",
+     "correct": true,
+     "explain": "Correct. People who save don't like to spend money.",
+     "explainHe": "נכון. מי שחוסך לא אוהב להוציא כסף."
+    },
+    {
+     "id": "spend money-e9",
+     "type": "chat",
+     "who": "Noam",
+     "them": "Why don't you have money? 😮",
+     "me": "I {_} on a new game!",
+     "answer": "spent money"
+    },
+    {
+     "id": "spend money-e10",
+     "type": "chat",
+     "who": "Hila",
+     "them": "Do you want to go to the mall?",
+     "me": "No, I don't want to {_} today.",
+     "answer": "spend money"
+    },
+    {
+     "id": "spend money-e11",
+     "type": "chat",
+     "who": "Asaf",
+     "them": "What do you do with your money?",
+     "me": "I {_} on books 📚",
+     "answer": "spend money"
+    },
+    {
+     "id": "spend money-e12",
+     "type": "chat",
+     "who": "Dina",
+     "them": "Is your brother good with money?",
+     "me": "No! He {_} on everything 😂",
+     "answer": "spends money"
+    },
+    {
+     "id": "spend money-e13",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "It's easy to {_}, and hard to save it.",
+     "options": [
+      "spend money",
+      "spend time",
+      "start",
+      "stay"
+     ],
+     "answer": 0,
+     "explain": "Spend money = use it. Save money = keep it.",
+     "explainHe": "spend money = להוציא כסף. save money = לחסוך."
+    }
+   ]
+  },
+  {
+   "word": "spend time",
+   "pos": "phrase",
+   "he": "לבלות זמן",
+   "emoji": "⏳",
+   "definition": "to be with someone or do something for some time",
+   "family": [],
+   "forms": [
+    "spent time",
+    "spends time",
+    "spending time"
+   ],
+   "meet": {
+    "sentence": "I like to {spend time} with my grandma.",
+    "options": [
+     "be together",
+     "pay money",
+     "be angry"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "spend time-e1",
+     "type": "meaning",
+     "prompt": "לבלות זמן",
+     "options": [
+      "spend time",
+      "spend money",
+      "stay",
+      "stop"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "spend time-e2",
+     "type": "cloze",
+     "sentence": "I love to {_} with my dog.",
+     "options": [
+      "spend time",
+      "street",
+      "special",
+      "sometimes"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "spend time-e3",
+     "type": "cloze",
+     "sentence": "We {_} together as a family on Saturday.",
+     "options": [
+      "spend time",
+      "stop",
+      "street",
+      "special"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "spend time-e4",
+     "type": "cloze",
+     "sentence": "Don't {_} on your phone all day!",
+     "options": [
+      "spend time",
+      "street",
+      "special",
+      "son"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "spend time-e5",
+     "type": "cloze",
+     "sentence": "How do you {_} on the weekend?",
+     "options": [
+      "spend time",
+      "street",
+      "special",
+      "son"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "spend time-e6",
+     "type": "swipe",
+     "sentence": "I {spend time} with my cousins on holidays.",
+     "correct": true,
+     "explain": "Correct. Spend time = be together with people.",
+     "explainHe": "נכון. spend time = לבלות זמן."
+    },
+    {
+     "id": "spend time-e7",
+     "type": "swipe",
+     "sentence": "I {spent time} 50 shekels on a shirt.",
+     "correct": false,
+     "explain": "For shekels, say 'spent 50 shekels'. Spend time is about hours, not money.",
+     "explainHe": "על שקלים אומרים spent money. spend time = לבלות זמן."
+    },
+    {
+     "id": "spend time-e8",
+     "type": "swipe",
+     "sentence": "Kids {spend time} outside in summer.",
+     "correct": true,
+     "explain": "Correct. Spend time = be somewhere for some time.",
+     "explainHe": "נכון. spend time = לבלות זמן."
+    },
+    {
+     "id": "spend time-e9",
+     "type": "chat",
+     "who": "Yuval",
+     "them": "What did you do on vacation?",
+     "me": "I {_} with my family 👨‍👩‍👧",
+     "answer": "spent time"
+    },
+    {
+     "id": "spend time-e10",
+     "type": "chat",
+     "who": "Noy",
+     "them": "Why do you go to your grandma every week?",
+     "me": "I love to {_} with her!",
+     "answer": "spend time"
+    },
+    {
+     "id": "spend time-e11",
+     "type": "chat",
+     "who": "Eden",
+     "them": "Are you on your phone again?",
+     "me": "Yes 😅 I {_} on it all day.",
+     "answer": "spend time"
+    },
+    {
+     "id": "spend time-e12",
+     "type": "chat",
+     "who": "Raz",
+     "them": "Do you like your new class?",
+     "me": "Yes! I {_} with them a lot.",
+     "answer": "spend time"
+    },
+    {
+     "id": "spend time-e13",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "It's important to {_} outside, not only at home.",
+     "options": [
+      "spend time",
+      "son",
+      "street",
+      "special"
+     ],
+     "answer": 0,
+     "explain": "Spend time = be somewhere for some time.",
+     "explainHe": "spend time = לבלות זמן במקום מסוים."
+    }
+   ]
+  },
+  {
+   "word": "get",
+   "pos": "verb",
+   "he": "לקבל",
+   "emoji": "🎁",
+   "definition": "to have something new; or to buy or bring something",
+   "family": [],
+   "forms": [
+    "got",
+    "gotten"
+   ],
+   "meet": {
+    "sentence": "I {got} a new bike for my birthday!",
+    "options": [
+     "was given",
+     "lost",
+     "broke"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "get-e1",
+     "type": "meaning",
+     "prompt": "לקבל",
+     "options": [
+      "get",
+      "give up",
+      "go on",
+      "go out"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "get-e2",
+     "type": "cloze",
+     "sentence": "Did you {_} my message? You didn't answer!",
+     "options": [
+      "get",
+      "give up",
+      "go on",
+      "go out"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "get-e3",
+     "type": "swipe",
+     "sentence": "She {got} a gold medal at the competition.",
+     "correct": true,
+     "explain": "Correct. When someone gives you something, you get it.",
+     "explainHe": "נכון. כשנותנים לכם משהו, אתם מקבלים (get)."
+    },
+    {
+     "id": "get-e4",
+     "type": "chat",
+     "who": "Shir",
+     "them": "How was the English test? 😬",
+     "me": "Great! I {_} 95! 🎉",
+     "answer": "got",
+     "alsoFits": [
+      "scored"
+     ]
+    },
+    {
+     "id": "get-e5",
+     "type": "chat",
+     "who": "Yoav",
+     "them": "I'm going to the kiosk. Want anything? 🥤",
+     "me": "Can you {_} me a cold drink? Thanks!",
+     "answer": "get",
+     "alsoFits": [
+      "buy",
+      "bring",
+      "grab"
+     ]
+    },
+    {
+     "id": "get-e6",
+     "type": "pick",
+     "level": "advanced",
+     "options": [
+      {
+       "text": "It's {getting} dark. Let's go home.",
+       "correct": true
+      },
+      {
+       "text": "What time did you {get} home last night?",
+       "correct": true
+      },
+      {
+       "text": "I {got} sick after the trip.",
+       "correct": true
+      },
+      {
+       "text": "Please {get} the door, it's cold.",
+       "correct": false
+      }
+     ],
+     "explain": "Get has many uses: get dark (become), get home (arrive), get sick (become sick). For a door when it's cold, you close it."
+    },
+    {
+     "id": "get-e7",
+     "type": "cloze",
+     "sentence": "I {_} a new bike for my birthday!",
+     "options": [
+      "got",
+      "glad",
+      "fell",
+      "first"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "get-e8",
+     "type": "cloze",
+     "sentence": "Can you {_} me a glass of water?",
+     "options": [
+      "get",
+      "glad",
+      "fall",
+      "feel"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "get-e9",
+     "type": "swipe",
+     "sentence": "I {got} a letter from my friend.",
+     "correct": true,
+     "explain": "Correct. Someone sent it, and now you have it.",
+     "explainHe": "נכון. מישהו שלח, ועכשיו זה אצלכם."
+    },
+    {
+     "id": "get-e10",
+     "type": "swipe",
+     "sentence": "I {got} the window because it was hot.",
+     "correct": false,
+     "explain": "You open a window. Get means have something new.",
+     "explainHe": "חלון פותחים. get = לקבל."
+    },
+    {
+     "id": "get-e11",
+     "type": "chat",
+     "who": "Ilana",
+     "them": "What did you get for Hanukkah?",
+     "me": "I {_} a new phone! 📱",
+     "answer": "got"
+    },
+    {
+     "id": "get-e12",
+     "type": "chat",
+     "who": "Shmuel",
+     "them": "Where are you going?",
+     "me": "To {_} milk from the shop.",
+     "answer": "get"
+    }
+   ]
+  },
+  {
+   "word": "become",
+   "pos": "verb",
+   "he": "להפוך להיות; להיעשות",
+   "definition": "to start to be something",
+   "family": [],
+   "forms": [
+    "became"
+   ],
+   "meet": {
+    "sentence": "After years of training, she {became} a famous athlete.",
+    "options": [
+     "started to be",
+     "stopped being",
+     "hated"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "become-e1",
+     "type": "meaning",
+     "prompt": "להפוך להיות; להיעשות",
+     "options": [
+      "become",
+      "believe",
+      "be born",
+      "bring"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "become-e2",
+     "type": "cloze",
+     "sentence": "I want to {_} a doctor when I grow up.",
+     "options": [
+      "become",
+      "believe",
+      "blame",
+      "bring"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "become-e3",
+     "type": "swipe",
+     "sentence": "The weather {became} cold, so we went inside.",
+     "correct": true,
+     "explain": "Correct. Become = start to be: it became cold.",
+     "explainHe": "נכון. become = להפוך ל..., להתחיל להיות: it became cold."
+    },
+    {
+     "id": "become-e4",
+     "type": "chat",
+     "who": "Noam",
+     "them": "Are you and the new girl friends now?",
+     "me": "Yes! We {_} best friends in one week 😄",
+     "answer": "became",
+     "alsoFits": [
+      "are"
+     ]
+    },
+    {
+     "id": "become-e5",
+     "type": "chat",
+     "who": "Yael",
+     "them": "What do you want to do after the army?",
+     "me": "I want to {_} a teacher, like my mom.",
+     "answer": "become",
+     "alsoFits": [
+      "be"
+     ]
+    },
+    {
+     "id": "become-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "His dream {_} true: he plays for Israel!",
+     "options": [
+      "came",
+      "became",
+      "believed",
+      "brought"
+     ],
+     "answer": 0,
+     "explain": "For a dream we say 'come true', not 'become true'.",
+     "explainHe": "על חלום אומרים 'come true' (להתגשם), לא 'become true'."
+    },
+    {
+     "id": "become-e7",
+     "type": "cloze",
+     "sentence": "I want to {_} a doctor one day.",
+     "options": [
+      "become",
+      "believe",
+      "agree",
+      "ask"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "become-e8",
+     "type": "cloze",
+     "sentence": "The baby is {_} so big!",
+     "options": [
+      "becoming",
+      "believing",
+      "agreeing",
+      "asking"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "become-e9",
+     "type": "swipe",
+     "sentence": "It {became} cold in the evening.",
+     "correct": true,
+     "explain": "Correct. Became = started to be.",
+     "explainHe": "נכון. became = הפך להיות."
+    },
+    {
+     "id": "become-e10",
+     "type": "swipe",
+     "sentence": "I {become} an apple every day.",
+     "correct": false,
+     "explain": "Become means start to be something. You eat an apple.",
+     "explainHe": "become = להפוך להיות. תפוח אוכלים."
+    },
+    {
+     "id": "become-e11",
+     "type": "chat",
+     "who": "Ben",
+     "them": "What do you want to be?",
+     "me": "I want to {_} a teacher!",
+     "answer": "become"
+    },
+    {
+     "id": "become-e12",
+     "type": "chat",
+     "who": "Lihi",
+     "them": "Is your brother still a student?",
+     "me": "No! He {_} a pilot last year ✈️",
+     "answer": "became"
+    }
+   ]
+  },
+  {
+   "word": "responsible",
+   "pos": "adjective",
+   "he": "אחראי",
+   "emoji": "✅",
+   "definition": "someone who always does what they have to do",
+   "family": [],
+   "meet": {
+    "sentence": "My sister is very {responsible}: she always does her homework.",
+    "options": [
+     "always does the right thing",
+     "doesn't like to work",
+     "funny"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "responsible-e1",
+     "type": "meaning",
+     "prompt": "אחראי",
+     "options": [
+      "responsible",
+      "rich",
+      "really",
+      "relax"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "responsible-e2",
+     "type": "cloze",
+     "sentence": "I'm {_} for giving the fish food.",
+     "options": [
+      "responsible",
+      "rich",
+      "shy",
+      "smart"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "responsible-e3",
+     "type": "swipe",
+     "sentence": "He's so {responsible}: he always forgets his books.",
+     "correct": false,
+     "explain": "Responsible people do things on time. Someone who forgets and comes late isn't responsible.",
+     "explainHe": "אנשים אחראים עושים דברים בזמן. מי ששוכח ומאחר הוא לא אחראי."
+    },
+    {
+     "id": "responsible-e4",
+     "type": "chat",
+     "who": "Noam",
+     "them": "Your parents let you stay home with your brother?",
+     "me": "Yes! They say I'm {_} enough now 😎",
+     "answer": "responsible",
+     "alsoFits": [
+      "old",
+      "mature",
+      "big"
+     ]
+    },
+    {
+     "id": "responsible-e5",
+     "type": "chat",
+     "who": "Ella",
+     "them": "Who's taking care of the class plants? 🌱",
+     "me": "Tom is {_} for them this month.",
+     "answer": "responsible"
+    },
+    {
+     "id": "responsible-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "Who is {_} for this mess? Clean it up now!",
+     "options": [
+      "responsible",
+      "rich",
+      "shy",
+      "smart"
+     ],
+     "answer": 0,
+     "explain": "'Responsible for' can also mean: it was you who did it.",
+     "explainHe": "'responsible for' = גם: אתם אשמים במשהו."
+    },
+    {
+     "id": "responsible-e7",
+     "type": "cloze",
+     "sentence": "She's {_} for the class plants.",
+     "options": [
+      "responsible",
+      "restaurant",
+      "reporter",
+      "race"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "responsible-e8",
+     "type": "cloze",
+     "sentence": "He's very {_}: he's never late.",
+     "options": [
+      "responsible",
+      "restaurant",
+      "rich",
+      "race"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "responsible-e9",
+     "type": "swipe",
+     "sentence": "My brother is {responsible}. He always does his homework.",
+     "correct": true,
+     "explain": "Correct. Responsible = you can trust them to do things.",
+     "explainHe": "נכון. responsible = אחראי."
+    },
+    {
+     "id": "responsible-e10",
+     "type": "swipe",
+     "sentence": "He's so {responsible}: he lost his phone again.",
+     "correct": false,
+     "explain": "Losing things again isn't responsible.",
+     "explainHe": "לאבד דברים שוב ושוב זה לא אחראי."
+    },
+    {
+     "id": "responsible-e11",
+     "type": "chat",
+     "who": "Rotem",
+     "them": "Who feeds the dog?",
+     "me": "I do. I'm {_} for him 🐶",
+     "answer": "responsible"
+    },
+    {
+     "id": "responsible-e12",
+     "type": "chat",
+     "who": "Itay",
+     "them": "Can your sister stay home alone?",
+     "me": "Yes, she's very {_}.",
+     "answer": "responsible"
+    }
+   ]
+  },
+  {
+   "word": "bossy",
+   "pos": "adjective",
+   "he": "שתלטני",
+   "emoji": "📢",
+   "definition": "always telling other people what to do",
+   "family": [],
+   "meet": {
+    "sentence": "My sister is {bossy}: she always tells me what to do.",
+    "options": [
+     "always giving orders",
+     "very quiet",
+     "very kind"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "bossy-e1",
+     "type": "meaning",
+     "prompt": "שתלטני",
+     "options": [
+      "bossy",
+      "bored",
+      "beautiful",
+      "best"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "bossy-e2",
+     "type": "cloze",
+     "sentence": "Nobody wants to work with Dor. He's too {_}.",
+     "options": [
+      "bossy",
+      "bored",
+      "beautiful",
+      "afraid"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "bossy-e3",
+     "type": "swipe",
+     "sentence": "We ate a {bossy} cake after dinner.",
+     "correct": false,
+     "explain": "Bossy is for people who tell others what to do. A cake can be sweet.",
+     "explainHe": "bossy = שתלטן, אומר לכולם מה לעשות. עוגה יכולה להיות מתוקה."
+    },
+    {
+     "id": "bossy-e4",
+     "type": "chat",
+     "who": "Tal",
+     "them": "Why did you leave the group chat? 😮",
+     "me": "Ella is so {_}! She decides everything 🙄",
+     "answer": "bossy",
+     "alsoFits": [
+      "annoying",
+      "rude"
+     ]
+    },
+    {
+     "id": "bossy-e5",
+     "type": "chat",
+     "who": "Inbal",
+     "them": "How's the new boy in your team?",
+     "me": "Nice, but a little {_}. 'Run! Pass! Go!' 😂",
+     "answer": "bossy",
+     "alsoFits": [
+      "strict",
+      "loud"
+     ]
+    },
+    {
+     "id": "bossy-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "Stop being so {_}! I can decide for myself.",
+     "options": [
+      "bossy",
+      "bored",
+      "beautiful",
+      "alike"
+     ],
+     "answer": 0,
+     "explain": "'Stop being bossy' means stop telling me what to do.",
+     "explainHe": "'Stop being bossy' = תפסיקו להגיד לי מה לעשות."
+    },
+    {
+     "id": "bossy-e7",
+     "type": "cloze",
+     "sentence": "My big sister is {_}. She always says 'Do this!'",
+     "options": [
+      "bossy",
+      "breakfast",
+      "bread",
+      "best"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "bossy-e8",
+     "type": "cloze",
+     "sentence": "Don't be {_}. Let everyone choose.",
+     "options": [
+      "bossy",
+      "bread",
+      "breakfast",
+      "best"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "bossy-e9",
+     "type": "swipe",
+     "sentence": "The {bossy} boy told everyone what to do.",
+     "correct": true,
+     "explain": "Correct. Bossy people tell others what to do.",
+     "explainHe": "נכון. bossy = שתלטן."
+    },
+    {
+     "id": "bossy-e10",
+     "type": "swipe",
+     "sentence": "I drink {bossy} milk every morning.",
+     "correct": false,
+     "explain": "Bossy is for people who tell others what to do.",
+     "explainHe": "bossy זה על אנשים שאומרים לאחרים מה לעשות."
+    },
+    {
+     "id": "bossy-e11",
+     "type": "chat",
+     "who": "Gali",
+     "them": "How's your new friend?",
+     "me": "Nice, but a little {_}. She wants to choose everything!",
+     "answer": "bossy"
+    },
+    {
+     "id": "bossy-e12",
+     "type": "chat",
+     "who": "Avi",
+     "them": "Why don't you like playing with Tom?",
+     "me": "He's too {_}. He always says what to do!",
+     "answer": "bossy"
+    }
+   ]
+  },
+  {
+   "word": "make fun of",
+   "pos": "phrase",
+   "he": "לצחוק על, ללעוג ל...",
+   "emoji": "😝",
+   "definition": "to laugh at someone to make them feel bad",
+   "family": [],
+   "forms": [
+    "made fun of",
+    "makes fun of",
+    "making fun of"
+   ],
+   "meet": {
+    "sentence": "Don't {make fun of} him. It's not nice.",
+    "options": [
+     "laugh at, not nicely",
+     "help",
+     "invite"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "make fun of-e1",
+     "type": "meaning",
+     "prompt": "לצחוק על, ללעוג ל...",
+     "options": [
+      "make fun of",
+      "make friends",
+      "miss",
+      "meet"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "make fun of-e2",
+     "type": "cloze",
+     "sentence": "Some kids {_} my glasses, but I don't care.",
+     "options": [
+      "make fun of",
+      "make friends",
+      "move house",
+      "mean"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "make fun of-e3",
+     "type": "swipe",
+     "sentence": "They {made fun of} Dan. The teacher was angry.",
+     "correct": true,
+     "explain": "Correct. Making fun of someone is not nice, so the teacher was angry.",
+     "explainHe": "נכון. ללעוג למישהו זה לא נחמד, אז המורה כעסה."
+    },
+    {
+     "id": "make fun of-e4",
+     "type": "chat",
+     "who": "Ella",
+     "them": "Why is Tom upset? 😕",
+     "me": "Some boys {_} his new hair 😠",
+     "answer": "made fun of",
+     "alsoFits": [
+      "laughed at"
+     ]
+    },
+    {
+     "id": "make fun of-e5",
+     "type": "chat",
+     "who": "Ido",
+     "them": "I'm scared to sing in front of the class 😰",
+     "me": "Don't worry, nobody will {_} you!",
+     "answer": "make fun of",
+     "alsoFits": [
+      "laugh at"
+     ]
+    },
+    {
+     "id": "make fun of-e6",
+     "type": "cloze",
+     "level": "advanced",
+     "sentence": "It's OK to {_} yourself sometimes: it shows you're relaxed.",
+     "options": [
+      "make fun of",
+      "make friends",
+      "move house",
+      "miss"
+     ],
+     "answer": 0,
+     "explain": "Making fun of yourself (in a nice way) can be funny and friendly.",
+     "explainHe": "לצחוק על עצמכם (בכיף) יכול להיות מצחיק."
+    },
+    {
+     "id": "make fun of-e7",
+     "type": "cloze",
+     "sentence": "It's not nice to {_} people.",
+     "options": [
+      "make fun of",
+      "make friends",
+      "meet",
+      "look"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "make fun of-e8",
+     "type": "cloze",
+     "sentence": "They {_} his old shoes. He was sad.",
+     "options": [
+      "made fun of",
+      "made friends",
+      "met",
+      "meant"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "make fun of-e9",
+     "type": "swipe",
+     "sentence": "Don't {make fun of} her. She's new here.",
+     "correct": true,
+     "explain": "Correct. Make fun of = laugh at someone to make them feel bad.",
+     "explainHe": "נכון. make fun of = ללעוג."
+    },
+    {
+     "id": "make fun of-e10",
+     "type": "swipe",
+     "sentence": "We {made fun of} the beach. What a great day!",
+     "correct": false,
+     "explain": "Make fun of means laugh at someone, not nicely. You had fun at the beach.",
+     "explainHe": "make fun of = ללעוג למישהו. בים נהניתם (had fun)."
+    },
+    {
+     "id": "make fun of-e11",
+     "type": "chat",
+     "who": "Sigal",
+     "them": "Why is Ben crying?",
+     "me": "Some kids {_} him 😠",
+     "answer": "made fun of"
+    },
+    {
+     "id": "make fun of-e12",
+     "type": "chat",
+     "who": "Avraham",
+     "them": "Why don't you sing in class?",
+     "me": "Because they {_} me!",
+     "answer": "make fun of"
+    }
+   ]
+  },
+  {
+   "word": "anymore",
+   "pos": "adverb",
+   "he": "לא עוד; כבר לא",
+   "definition": "not now (but before, yes)",
+   "family": [],
+   "meet": {
+    "sentence": "I don't play the piano {anymore}. I stopped last year.",
+    "options": [
+     "not now (but before, yes)",
+     "every day",
+     "again"
+    ],
+    "answer": 0
+   },
+   "questions": [
+    {
+     "id": "anymore-e1",
+     "type": "meaning",
+     "prompt": "לא עוד; כבר לא",
+     "options": [
+      "anymore",
+      "anybody",
+      "again",
+      "always"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "anymore-e2",
+     "type": "cloze",
+     "sentence": "We moved. We don't live in Tel Aviv {_}.",
+     "options": [
+      "anymore",
+      "anybody",
+      "alike",
+      "afraid"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "anymore-e3",
+     "type": "swipe",
+     "sentence": "I have {anymore} brothers and sisters.",
+     "correct": false,
+     "explain": "Anymore means 'not now'. To talk about how many, say 'many' or 'three'.",
+     "explainHe": "anymore = כבר לא. כדי להגיד כמה, אומרים 'many' או 'three'."
+    },
+    {
+     "id": "anymore-e4",
+     "type": "chat",
+     "who": "Inbar",
+     "them": "Do you still play Fortnite? 🎮",
+     "me": "Not {_}. I got bored of it.",
+     "answer": "anymore",
+     "alsoFits": [
+      "really",
+      "now"
+     ]
+    },
+    {
+     "id": "anymore-e5",
+     "type": "chat",
+     "who": "Dor",
+     "them": "Why don't you talk to Ella these days?",
+     "me": "We're not friends {_} 😕",
+     "answer": "anymore"
+    },
+    {
+     "id": "anymore-e6",
+     "type": "pick",
+     "level": "advanced",
+     "options": [
+      {
+       "text": "She doesn't work here {anymore}.",
+       "correct": true
+      },
+      {
+       "text": "I can't wait {anymore}!",
+       "correct": true
+      },
+      {
+       "text": "I {anymore} love chocolate.",
+       "correct": false
+      },
+      {
+       "text": "Is he still sick? No, not {anymore}.",
+       "correct": true
+      }
+     ],
+     "explain": "'Anymore' is used with 'not' and in questions. To say you love something a lot, use 'really'."
+    },
+    {
+     "id": "anymore-e7",
+     "type": "cloze",
+     "sentence": "I don't play the piano {_}. I stopped.",
+     "options": [
+      "anymore",
+      "always",
+      "also",
+      "alike"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "anymore-e8",
+     "type": "cloze",
+     "sentence": "We don't live in Haifa {_}.",
+     "options": [
+      "anymore",
+      "also",
+      "afraid",
+      "alike"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "anymore-e9",
+     "type": "swipe",
+     "sentence": "I'm not hungry {anymore}. Thanks!",
+     "correct": true,
+     "explain": "Correct. Not … anymore = before yes, now no.",
+     "explainHe": "נכון. not … anymore = פעם כן, עכשיו כבר לא."
+    },
+    {
+     "id": "anymore-e10",
+     "type": "swipe",
+     "sentence": "I {anymore} go to the beach every day.",
+     "correct": false,
+     "explain": "Anymore goes at the end, with 'not': 'I don't go anymore'.",
+     "explainHe": "anymore בא בסוף, עם not: 'I don't go anymore'."
+    },
+    {
+     "id": "anymore-e11",
+     "type": "chat",
+     "who": "Nir",
+     "them": "Do you still have the red bike?",
+     "me": "No, I don't have it {_}.",
+     "answer": "anymore"
+    },
+    {
+     "id": "anymore-e12",
+     "type": "chat",
+     "who": "Hila",
+     "them": "Is Ron still your best friend?",
+     "me": "No, we're not friends {_} 😞",
+     "answer": "anymore"
+    }
+   ]
+  }
+ ]
+}

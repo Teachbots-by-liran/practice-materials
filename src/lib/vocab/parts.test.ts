@@ -33,7 +33,7 @@ describe("lessons in parts", () => {
   });
 
   it("takes the practice round's new words only from the class's words", () => {
-    const list = getList("easy-going-a")!;
+    const list = getList("easy-going-2")!;
     const words = [list.words[7].word, list.words[9].word];
     const plan = buildSession(list, emptyProgress("Noa", list.id), "2026-12-15", seededRng(1), { newCount: 2, newFrom: words, simple: true });
     expect(plan.newWords).toEqual(words);
