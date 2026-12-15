@@ -9,6 +9,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { dayKey } from "@/lib/vocab/dates";
 import { emptyStats, type LessonStats, type Score } from "@/lib/vocab/lesson";
+import { WORD_LISTS } from "@/lib/vocab/lists";
 import { applyCheck, markPractised, MAKEUP_CHUNK, MAKEUP_ROUND, MAKEUP_SECONDS } from "@/lib/vocab/makeup";
 import { applyAnswer, FORMAT_WEIGHT, newWordState, shuffle } from "@/lib/vocab/scheduler";
 import type { StudentProgress, WordEntry } from "@/lib/vocab/types";
@@ -17,6 +18,10 @@ import { useT } from "./lang";
 import { FixChoice, LockedButton } from "./Locked";
 import { heText } from "./Marked";
 import { MatchScreen } from "./Questions";
+
+/** The list a word comes from (the first list it appears in), for saving it with the right list. */
+const LIST_OF = new Map<string, string>();
+for (const l of WORD_LISTS) for (const w of l.words) if (!LIST_OF.has(w.word)) LIST_OF.set(w.word, l.id);
 
 type Step = "meet" | "he" | "en" | "listen";
 type Item = { kind: "step"; step: Step; word: string; retry?: number } | { kind: "match"; words: string[] };
@@ -41,7 +46,7 @@ function useSaveAnswer(opts: { progress: StudentProgress; day: string; lessonId:
     const p = ref.current;
     let words = p.words;
     if (toWord) {
-      const s = p.words[word] ?? newWordState(word, p.listId, opts.day);
+      const s = p.words[word] ?? newWordState(word, LIST_OF.get(word) ?? p.listId, opts.day);
       words = { ...p.words, [word]: applyAnswer(s, { questionId: qid, correct, hinted: false, tooFast: false, production: false, weight: FORMAT_WEIGHT.meaning }, opts.day) };
     }
     save(
@@ -470,7 +475,10 @@ export function MakeupRound({
   onProgress,
   onSaved,
   onGame,
+  kind = "makeup",
 }: {
+  /** make-up: this student's catch-up (checked again next lesson). review: the class's review lesson. */
+  kind?: "makeup" | "review";
   /** This student's make-up words still to do today, in order. */
   words: WordEntry[];
   /** Words to take wrong options from. */
@@ -490,15 +498,24 @@ export function MakeupRound({
   const [batch, setBatch] = useState(() => words.slice(0, MAKEUP_ROUND));
   const [before, setBefore] = useState<Score | null>(null);
   const [after, setAfter] = useState<Score | null>(null);
+  /** Words finished in this lesson's rounds so far. */
+  const [doneWords, setDoneWords] = useState<string[]>([]);
+  const review = kind === "review";
+  const name = review ? t("Review", "חזרה") : t("Catch-up", "השלמה");
+  const nextTime = review
+    ? t("Wait for your teacher: the mini-test is coming up.", "חכו למורה: עוד מעט המבחן הקצר.")
+    : t("Next lesson's warm-up will check these words once more.", "בחימום של השיעור הבא נבדוק את המילים האלה עוד פעם.");
   const fx = useRef<HTMLCanvasElement>(null);
   const entries = useMemo(() => new Map(pool.concat(words).map((w) => [w.word, w])), [pool, words]);
 
   const stats = save.ref.current.lesson?.id === lessonId ? save.ref.current.lesson.makeup : undefined;
   const setStats = (change: Partial<NonNullable<LessonStats["makeup"]>>) =>
     save.save(
-      save.withStats(save.ref.current, (l) => ({
-        makeup: { practised: [], rounds: 0, ...l.makeup, ...change },
-      })),
+      save.withStats(save.ref.current, (l) =>
+        review
+          ? { review: { ...l.review, before: change.before ?? l.review?.before, after: "after" in change ? change.after : l.review?.after } }
+          : { makeup: { practised: [], rounds: 0, ...l.makeup, ...change } },
+      ),
     );
 
   useEffect(() => {
@@ -518,8 +535,8 @@ export function MakeupRound({
         }
       >
         <div className="wq-pulse" aria-hidden="true" />
-        <h1 className="wq-prompt">{t("All caught up for today!", "השלמתם הכול להיום!")}</h1>
-        <p className="wq-sub">{t("Next lesson's warm-up will check these words once more.", "בחימום של השיעור הבא נבדוק את המילים האלה עוד פעם.")}</p>
+        <h1 className="wq-prompt">{review ? t("Review done!", "סיימתם את החזרה!") : t("All caught up for today!", "השלמתם הכול להיום!")}</h1>
+        <p className="wq-sub">{nextTime}</p>
       </Frame>
     );
   }
@@ -530,7 +547,7 @@ export function MakeupRound({
         key={`before-${round}`}
         words={batch}
         pool={pool}
-        title={t("Catch-up · what do you know?", "השלמה · מה אתם כבר יודעים?")}
+        title={review ? t("Review · what do you remember?", "חזרה · מה אתם זוכרים?") : t("Catch-up · what do you know?", "השלמה · מה אתם כבר יודעים?")}
         intro={t(
           "No pressure: tap what you think, or “Not sure yet”. It's fine not to know. That's what we're here for!",
           "בלי לחץ: לחצו מה שנראה לכם, או “עוד לא בטוח/ה”. זה בסדר לא לדעת. בשביל זה אנחנו כאן!",
@@ -556,7 +573,7 @@ export function MakeupRound({
         save={save}
         onMeet={(w) => {
           const p = save.ref.current;
-          if (!p.words[w]) save.save({ ...p, words: { ...p.words, [w]: newWordState(w, p.listId, day) } });
+          if (!p.words[w]) save.save({ ...p, words: { ...p.words, [w]: newWordState(w, LIST_OF.get(w) ?? p.listId, day) } });
         }}
         onDone={() => {
           onSaved();
@@ -572,14 +589,15 @@ export function MakeupRound({
         key={`after-${round}`}
         words={batch}
         pool={pool}
-        title={t("Catch-up · now again", "השלמה · ועכשיו שוב")}
+        title={`${name} · ${t("now again", "ועכשיו שוב")}`}
         intro={t("The same words as at the start. Let's see the difference!", "אותן מילים כמו בהתחלה. בואו נראה את ההבדל!")}
         onDone={(r) => {
           r.forEach((x) => save.answer(x.word, `mu-check:${x.word}`, x.correct, x.ms, true));
           const score = { score: r.filter((x) => x.correct).length, total: r.length };
           setAfter(score);
           const done = batch.map((w) => w.word);
-          save.save(markPractised(save.ref.current, done, day));
+          setDoneWords((d) => [...d, ...done]);
+          if (!review) save.save(markPractised(save.ref.current, done, day));
           setStats({ after: score, practised: [...new Set([...(stats?.practised ?? []), ...done])], rounds: (stats?.rounds ?? 0) + 1 });
           onSaved();
           setPhase("done");
@@ -588,7 +606,7 @@ export function MakeupRound({
     );
   }
 
-  const rest = words.filter((w) => !batch.some((b) => b.word === w.word) && save.ref.current.makeup?.[w.word]?.day !== day);
+  const rest = words.filter((w) => !doneWords.includes(w.word) && !batch.some((b) => b.word === w.word));
   const better = !!before && !!after && after.score > before.score;
   return (
     <Frame
@@ -617,7 +635,7 @@ export function MakeupRound({
         </>
       }
     >
-      <div className="wq-eyebrow">{t("Catch-up", "השלמה")}</div>
+      <div className="wq-eyebrow">{name}</div>
       {before && after && (
         <div className="wq-mu-compare">
           <div>
@@ -642,7 +660,7 @@ export function MakeupRound({
           ? t("Look how much you learned! 🎉", "תראו כמה למדתם! 🎉")
           : t("Good work. These words take a few times, and you're on your way.", "עבודה טובה. מילים צריכות כמה פעמים, ואתם בדרך.")}
       </p>
-      <p className="wq-sub">{t("Next lesson's warm-up will check these words once more.", "בחימום של השיעור הבא נבדוק את המילים האלה עוד פעם.")}</p>
+      <p className="wq-sub">{nextTime}</p>
       <canvas ref={fx} className="wq-fx" />
     </Frame>
   );

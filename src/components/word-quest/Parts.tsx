@@ -61,7 +61,10 @@ export function TeachScreen({
   pool,
   answered,
   onAnswer,
+  review = false,
 }: {
+  /** A review lesson: the words on the board are a recap, not new. */
+  review?: boolean;
   entry: WordEntry | undefined;
   index: number;
   total: number;
@@ -86,7 +89,7 @@ export function TeachScreen({
 
   if (!entry) {
     return (
-      <Shell center eyebrow={t("New words", "מילים חדשות")}>
+      <Shell center eyebrow={review ? t("Review", "חזרה") : t("New words", "מילים חדשות")}>
         <div className="wq-pulse" aria-hidden="true" />
         <h1 className="wq-prompt">{t("Look at the board", "הסתכלו על הלוח")}</h1>
       </Shell>
@@ -98,7 +101,13 @@ export function TeachScreen({
   const right = picked !== null ? picked === 0 : answered;
 
   return (
-    <Shell eyebrow={t(`New word ${index + 1} of ${total} · look at the board`, `מילה חדשה ${index + 1} מתוך ${total} · הסתכלו על הלוח`)}>
+    <Shell
+      eyebrow={
+        review
+          ? t(`Review word ${index + 1} of ${total} · look at the board`, `מילה ${index + 1} מתוך ${total} בחזרה · הסתכלו על הלוח`)
+          : t(`New word ${index + 1} of ${total} · look at the board`, `מילה חדשה ${index + 1} מתוך ${total} · הסתכלו על הלוח`)
+      }
+    >
       <div className="wq-word-row">
         {entry.emoji && (
           <span className="wq-emoji" aria-hidden="true">
@@ -300,7 +309,7 @@ export function MiniTest({
   const item = items[idx];
   return (
     <div className="wq-app">
-      <header className="wq-top">
+      <header className="wq-top wq-top-plain">
         <div className="wq-track" role="progressbar" aria-label="Mini-test progress" aria-valuenow={idx} aria-valuemax={items.length}>
           <div className="wq-fill" style={{ width: `${(idx / items.length) * 100}%` }} />
         </div>

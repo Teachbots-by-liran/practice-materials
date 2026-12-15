@@ -39,6 +39,8 @@ export interface Lesson {
   /** Today's new words, the same for the whole class (lessons in parts). */
   words?: string[];
   teach?: TeachState;
+  /** A review lesson: the words are ones the teacher chose to recap, not new ones. */
+  mode?: "review";
   /** Students the teacher put on make-up, with their make-up words (lessons in parts). */
   makeup?: Record<string, string[]>;
 }
@@ -93,6 +95,8 @@ export interface LessonInfo {
   part?: LessonPart;
   words?: string[];
   teach?: TeachState;
+  /** A review lesson: today's words are a recap the teacher chose. */
+  mode?: "review";
   /** This student is on make-up: their words, instead of the class practice. */
   makeup?: string[];
 }
@@ -127,6 +131,8 @@ export interface LessonStats {
   test?: { score: number; total: number };
   /** Make-up in this lesson: words practised, and the checks at the start and end of the last round. */
   makeup?: { practised: string[]; before?: Score; after?: Score; rounds: number };
+  /** A review lesson's practice: the check at the start and end of the last round. */
+  review?: { before?: Score; after?: Score };
   /** The warm-up check of last lesson's make-up words. */
   makeupCheck?: Score;
 }
@@ -149,6 +155,7 @@ export function lessonInfo(lesson: Lesson | null | undefined, studentId: string)
   if (!lesson) return null;
   const info: LessonInfo = { id: lesson.id, day: lesson.day, startedAt: lesson.startedAt, goalNew: lesson.goals[studentId] ?? lesson.newWords };
   if (lesson.part) Object.assign(info, { part: lesson.part, words: lesson.words ?? [], teach: lesson.teach ?? { index: 0, check: false } });
+  if (lesson.part && lesson.mode) info.mode = lesson.mode;
   const makeup = lesson.makeup?.[studentId];
   if (makeup) info.makeup = makeup;
   return info;

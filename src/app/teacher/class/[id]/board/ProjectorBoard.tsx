@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { canSpeak, speak } from "@/components/word-quest/fx";
 import type { Live } from "../live/LiveBoard";
-import { checkResults, PART_LABEL, PartsBar, present, useLessonControl, WordsControl } from "../live/PartsControl";
+import { checkResults, partLabel, PartsBar, present, useLessonControl, WordsControl } from "../live/PartsControl";
 
 const POLL_MS = 1500;
 
@@ -65,7 +65,8 @@ export function ProjectorBoard({ classId }: { classId: string }) {
   else if (!lesson.part) body = <p className="text-3xl text-gray-500">This lesson isn&apos;t in parts (only beginner classes are).</p>;
   else {
     const here = present(live.students);
-    const label = PART_LABEL[lesson.part];
+    const label = partLabel(lesson.part, lesson);
+    const review = lesson.mode === "review";
     const title = (
       <h1 className="text-5xl md:text-6xl font-extrabold text-gray-900 text-center">
         <span dir="rtl" lang="he">
@@ -78,7 +79,7 @@ export function ProjectorBoard({ classId }: { classId: string }) {
       const w = live.words[index];
       const { answered, right } = checkResults(live.students, w?.word);
       body = !w ? (
-        <p className="text-4xl text-gray-500">No new words today.</p>
+        <p className="text-4xl text-gray-500">{review ? "No review words." : "No new words today."}</p>
       ) : !check ? (
         <div className="flex flex-col items-center gap-6">
           <div className="text-2xl text-gray-500 tabular-nums">
@@ -118,6 +119,18 @@ export function ProjectorBoard({ classId }: { classId: string }) {
               Show results
             </button>
           )}
+        </div>
+      );
+    } else if (lesson.part === "practice" && review) {
+      // Review practice: each student's own step-by-step round. The words aren't shown, so the checks stay honest.
+      const finished = here.filter((s) => s.stats?.review?.after).length;
+      body = (
+        <div className="flex flex-col items-center gap-10 w-full">
+          {title}
+          <p className="text-3xl text-gray-600 text-center" dir="rtl" lang="he">
+            חוזרים על {live.words.length} מילים, צעד אחרי צעד. בסוף נראה כמה התקדמתם!
+          </p>
+          {here.length > 0 && <Bar value={finished} total={here.length} label={`${finished} / ${here.length} finished the review · סיימו`} />}
         </div>
       );
     } else if (lesson.part === "practice") {
@@ -166,7 +179,7 @@ export function ProjectorBoard({ classId }: { classId: string }) {
           {live.words.length > 0 && (
             <div className="text-center">
               <div className="text-2xl text-gray-500" dir="rtl" lang="he">
-                היום נלמד {live.words.length} מילים חדשות:
+                {review ? `היום נחזור על ${live.words.length} מילים:` : `היום נלמד ${live.words.length} מילים חדשות:`}
               </div>
               <div className="mt-2 text-7xl">{live.words.map((w) => w.emoji ?? "❔").join(" ")}</div>
             </div>

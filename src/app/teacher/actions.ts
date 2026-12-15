@@ -55,7 +55,11 @@ const newWordsValue = (f: FormData) => {
 export async function startLessonAction(f: FormData) {
   const store = await teacherStore();
   const classId = str(f, "classId");
-  await startLesson(store, classId, newWordsValue(f));
+  const review = str(f, "review")
+    .split(",")
+    .map((w) => w.trim())
+    .filter(Boolean);
+  await startLesson(store, classId, newWordsValue(f), new Date(), review.length ? review : undefined);
   redirect(`/teacher/class/${classId}/live`);
 }
 

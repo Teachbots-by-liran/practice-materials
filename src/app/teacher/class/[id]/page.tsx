@@ -124,6 +124,14 @@ export default async function ClassPage({ params, searchParams }: { params: Prom
                 </select>
               </div>
               <button className="rounded-xl bg-indigo-600 text-white text-sm font-semibold px-5 py-2.5 hover:bg-indigo-700">Start lesson</button>
+              {classRoom.beginner && (
+                <Link
+                  href={`/teacher/class/${classRoom.id}/live?plan=review`}
+                  className="rounded-xl border border-indigo-300 bg-white text-indigo-800 text-sm font-semibold px-5 py-2.5 hover:bg-indigo-50"
+                >
+                  Plan a review lesson…
+                </Link>
+              )}
             </div>
           </form>
         )}

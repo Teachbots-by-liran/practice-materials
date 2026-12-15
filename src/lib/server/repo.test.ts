@@ -4,6 +4,8 @@ import { newWordState } from "@/lib/vocab/scheduler";
 import type { Student } from "@/lib/vocab/classroom";
 import { verifyToken } from "./auth";
 import {
+  reviewOptions,
+  setMakeup,
   classOverview,
   createClass,
   exportSentences,
@@ -117,6 +119,46 @@ describe("lessons", () => {
     const dan = await joinClass(store, { code: other.joinCode, nickname: "Dan", pin: "1234" });
     await startLesson(store, other.id, null, new Date("2026-12-15T08:00:00Z"));
     expect((await lessonForStudent(store, dan.student.id, other.id))!.lesson!.part).toBeUndefined();
+  });
+
+  it("runs a review lesson on the words the teacher picked, and puts students on make-up", async () => {
+    const store = memoryStore();
+    const c = await createClass(store, "9th");
+    await store.put("classes", { ...c, beginner: true });
+    await saveAssignment(store, { classId: c.id, listId: "easy-going-2", target: { type: "class" }, mode: "main", challengeListId: null, startsOn: "2026-12-01", endsOn: null, weeklyGoal: 15, pace: "normal" });
+    const noa = await joinClass(store, { code: c.joinCode, nickname: "Noa", pin: "1234" });
+    const dan = await joinClass(store, { code: c.joinCode, nickname: "Dan", pin: "1234" });
+    const started = (words: string[], wrong: string[] = []) => {
+      const p = emptyProgress("x", "easy-going-2");
+      for (const w of words) p.words[w] = { ...newWordState(w, "easy-going-2", "2026-12-10"), lastCorrect: !wrong.includes(w) };
+      return p;
+    };
+    await saveStudentProgress(store, noa.student.id, c.id, started(["people", "person", "twins"], ["twins"]));
+    await saveStudentProgress(store, dan.student.id, c.id, started(["people"]));
+
+    // The suggestion: words students are shaky on.
+    const options = (await reviewOptions(store, c.id))!;
+    expect(options.suggested).toEqual(["twins"]);
+    expect(options.lists.map((l) => l.id)).toEqual(["easy-going-2"]);
+
+    // Unknown words are dropped; no new words are picked.
+    await startLesson(store, c.id, null, new Date("2026-12-15T08:00:00Z"), ["twins", "people", "not-a-word"]);
+    let info = (await lessonForStudent(store, noa.student.id, c.id))!.lesson!;
+    expect(info).toMatchObject({ mode: "review", part: "warmup", words: ["twins", "people"] });
+    // Changing the class's number of new words doesn't replace the review words.
+    await setLessonGoal(store, c.id, null, 3);
+    expect((await lessonForStudent(store, noa.student.id, c.id))!.lesson!.words).toEqual(["twins", "people"]);
+
+    // Make-up: Dan never started "person", which most of the class has covered.
+    await setLessonPart(store, c.id, "practice");
+    const live = (await liveLesson(store, c.id, new Date("2026-12-15T08:20:00Z")))!;
+    expect(live.students.find((s) => s.nickname === "Dan")!.behind).toBeGreaterThan(0);
+    await setMakeup(store, c.id, dan.student.id, true);
+    info = (await lessonForStudent(store, dan.student.id, c.id))!.lesson!;
+    expect(info.makeup).toContain("person");
+    expect((await lessonForStudent(store, noa.student.id, c.id))!.lesson!.makeup).toBeUndefined();
+    await setMakeup(store, c.id, dan.student.id, false);
+    expect((await lessonForStudent(store, dan.student.id, c.id))!.lesson!.makeup).toBeUndefined();
   });
 });
 

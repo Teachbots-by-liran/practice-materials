@@ -33,7 +33,7 @@ import {
   type TestScore,
   type WordTrouble,
 } from "@/lib/vocab/lesson";
-import { makeupWords } from "@/lib/vocab/makeup";
+import { makeupWords, REVIEW_MAX, reviewCandidates } from "@/lib/vocab/makeup";
 import { mergeProgress } from "@/lib/vocab/merge";
 import { streak } from "@/lib/vocab/progress";
 import type { Pace, StudentProgress, WordState } from "@/lib/vocab/types";
@@ -484,7 +484,8 @@ async function pickClassWords(store: Store, c: ClassRoom, count: number, today: 
 }
 
 /** Starts a lesson for the class. Students can practise until the teacher ends it. */
-export async function startLesson(store: Store, classId: string, newWords: number | null, now = new Date()): Promise<void> {
+/** review: a review lesson on these words (beginner classes), instead of new words. */
+export async function startLesson(store: Store, classId: string, newWords: number | null, now = new Date(), review?: string[]): Promise<void> {
   const c = await store.get<ClassRoom>("classes", classId);
   if (!c || c.lesson) return;
   const today = now.toISOString().slice(0, 10);
@@ -497,12 +498,15 @@ export async function startLesson(store: Store, classId: string, newWords: numbe
   };
   // Beginner classes: a lesson in parts, with the same new words for everyone.
   if (c.beginner) {
+    const known = new Set(WORD_LISTS.flatMap((l) => l.words.map((w) => w.word)));
+    const recap = [...new Set(review ?? [])].filter((w) => known.has(w)).slice(0, REVIEW_MAX);
     Object.assign(lesson, {
       part: "warmup",
       partAt: now.toISOString(),
-      words: await pickClassWords(store, c, newWords ?? CLASS_WORDS_DEFAULT, today),
+      words: recap.length ? recap : await pickClassWords(store, c, newWords ?? CLASS_WORDS_DEFAULT, today),
       teach: { index: 0, check: false },
     });
+    if (recap.length) lesson.mode = "review";
   }
   await store.put("classes", { ...c, lesson });
 }
@@ -546,7 +550,7 @@ export async function setLessonGoal(store: Store, classId: string, sid: string |
   }
   const lesson = sid ? { ...c.lesson, goals } : { ...c.lesson, newWords };
   // Lessons in parts: the class's shared words follow the number (back to the first word on the board).
-  if (!sid && lesson.part) {
+  if (!sid && lesson.part && lesson.mode !== "review") {
     lesson.words = await pickClassWords(store, c, newWords ?? CLASS_WORDS_DEFAULT, new Date().toISOString().slice(0, 10));
     lesson.teach = { index: 0, check: false };
   }
@@ -565,6 +569,14 @@ export async function setMakeup(store: Store, classId: string, sid: string, on: 
     makeup[sid] = makeupWords({ main, lists: WORD_LISTS, student: me, classProgress: all, day: c.lesson.day });
   } else delete makeup[sid];
   await store.put("classes", { ...c, lesson: { ...c.lesson, makeup } });
+}
+
+/** Review lessons: the words the class could recap, and a suggestion (the words most students are shaky on). */
+export async function reviewOptions(store: Store, classId: string) {
+  const c = await store.get<ClassRoom>("classes", classId);
+  if (!c) return null;
+  const rows = await store.list<ProgressRow>("progress", classId);
+  return reviewCandidates(WORD_LISTS, rows.map((r) => r.data));
 }
 
 /** What a student's app polls during the lesson: is it still running? */
@@ -638,7 +650,7 @@ export async function liveLesson(store: Store, classId: string, now = new Date()
     const e = entries.get(w);
     return e ? [{ word: e.word, pos: e.pos, he: e.he, emoji: e.emoji, definition: e.definition, sentence: e.meet.sentence }] : [];
   });
-  return { className: c.name, lesson, students: list, board, words, now: now.toISOString() };
+  return { className: c.name, beginner: !!c.beginner, lesson, students: list, board, words, now: now.toISOString() };
 }
 
 // ── Lesson reports and the class's trouble words ───────────────────

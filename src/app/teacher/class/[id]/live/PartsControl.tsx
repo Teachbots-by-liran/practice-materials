@@ -14,6 +14,15 @@ export const PART_LABEL: Record<LessonPart, { title: string; he: string; hint: s
   test: { title: "4 · Mini-test", he: "מבחן קצר", hint: "A short test; each student is compared with their own last one." },
 };
 
+/** Labels for a part; a review lesson's second part recaps words instead of teaching new ones. */
+export function partLabel(p: LessonPart, lesson?: Pick<Lesson, "mode"> | null) {
+  if (p === "words" && lesson?.mode === "review")
+    return { title: "2 · Review words", he: "חזרה על מילים", hint: "You go over the chosen words on the board; screens follow along." };
+  if (p === "practice" && lesson?.mode === "review")
+    return { ...PART_LABEL.practice, hint: "Each student practises the review words step by step, with a check at the start and end." };
+  return PART_LABEL[p];
+}
+
 /** A change the teacher makes: move the class to a part, or a word / check on the board. */
 export type ControlBody = { part?: LessonPart; index?: number; check?: boolean; makeup?: { studentId: string; on: boolean } };
 
@@ -54,12 +63,12 @@ export function PartsBar({ lesson, busy, send }: { lesson: Lesson; busy: boolean
             key={p}
             disabled={busy || on}
             onClick={() => send({ part: p })}
-            title={PART_LABEL[p].hint}
+            title={partLabel(p, lesson).hint}
             className={`rounded-xl px-4 py-2 text-sm font-semibold border transition ${
               on ? "bg-indigo-600 border-indigo-600 text-white" : "bg-white border-gray-300 text-gray-800 hover:border-indigo-400 hover:text-indigo-700"
             } disabled:cursor-default`}
           >
-            {PART_LABEL[p].title}
+            {partLabel(p, lesson).title}
           </button>
         );
       })}

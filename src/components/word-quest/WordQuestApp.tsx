@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { StudyConfig } from "@/lib/vocab/classroom";
 import { dayKey } from "@/lib/vocab/dates";
-import { DEFAULT_LIST_ID } from "@/lib/vocab/lists";
+import { DEFAULT_LIST_ID, WORD_LISTS } from "@/lib/vocab/lists";
 import { mergeProgress } from "@/lib/vocab/merge";
 import { clearProgress, emptyProgress, loadProgress, saveProgress } from "@/lib/vocab/progress";
 import { autoNewWords, emptyStats, type LessonStats } from "@/lib/vocab/lesson";
@@ -45,6 +45,9 @@ const PARTS_POLL_MS = 3000;
 const BOARD_POLL_MS = 1500;
 
 const SYNC_DELAY_MS = 4000;
+
+/** Every word in every list: a review lesson can recap words from a unit this student never started. */
+const ALL_ENTRIES = new Map(WORD_LISTS.flatMap((l) => l.words.map((w) => [w.word, w] as const)));
 
 export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
   const [view, setView] = useState<View>("loading");
@@ -463,7 +466,8 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
         setView("session");
       };
       const stats = progress.lesson?.id === lesson.id ? progress.lesson : null;
-      const entryOf = (w: string) => lists.combined.words.find((e) => e.word === w);
+      const entryOf = (w: string) => lists.combined.words.find((e) => e.word === w) ?? ALL_ENTRIES.get(w);
+      const review = lesson.mode === "review";
       const game = started >= 3 ? () => startRound("game") : undefined;
 
       const entries = (words: string[]) => words.map(entryOf).filter((e): e is NonNullable<typeof e> => !!e);
@@ -494,7 +498,11 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
           return (
             <PartWait
               title={t("Warm-up done!", "החימום הסתיים!")}
-              text={t("Soon your teacher will show today's new words on the board.", "עוד מעט המורה יציג את המילים החדשות של היום על הלוח.")}
+              text={
+                review
+                  ? t("Soon your teacher will go over today's review words on the board.", "עוד מעט המורה יעבור על מילות החזרה של היום על הלוח.")
+                  : t("Soon your teacher will show today's new words on the board.", "עוד מעט המורה יציג את המילים החדשות של היום על הלוח.")
+              }
               onGame={game}
             />
           );
@@ -514,6 +522,7 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
         const word = words[index];
         return (
           <TeachScreen
+            review={review}
             entry={word ? entryOf(word) : undefined}
             index={index}
             total={words.length}
@@ -556,6 +565,24 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
           <MakeupRound
             key={lesson.id}
             words={entries(todo)}
+            pool={lists.combined.words}
+            progress={progress}
+            day={day}
+            lessonId={lesson.id}
+            onProgress={update}
+            onSaved={saved}
+            onGame={game}
+          />
+        );
+      }
+
+      // A review lesson: everyone practises the chosen words step by step, with a check at the start and end.
+      if (part === "practice" && review) {
+        return (
+          <MakeupRound
+            key={`${lesson.id}:review`}
+            kind="review"
+            words={entries(classWords ?? [])}
             pool={lists.combined.words}
             progress={progress}
             day={day}

@@ -3,10 +3,12 @@
 import { useCallback, useEffect, useState } from "react";
 import type { BoardWord, LiveStudent } from "@/lib/server/repo";
 import { testTrend, type Lesson, type WordTrouble } from "@/lib/vocab/lesson";
-import { PART_LABEL, PartsBar, useLessonControl, WordsControl, type ControlBody } from "./PartsControl";
+import { partLabel, PartsBar, useLessonControl, WordsControl, type ControlBody } from "./PartsControl";
+import { ReviewPicker } from "./ReviewPicker";
 
 export interface Live {
   className: string;
+  beginner: boolean;
   lesson: Lesson | null;
   students: LiveStudent[];
   board: WordTrouble[];
@@ -49,6 +51,12 @@ function MakeupCell({ student: s, busy, send }: { student: LiveStudent; busy: bo
         </div>
       ) : (
         <span className="text-gray-500">on track</span>
+      )}
+      {s.stats?.review?.before && (
+        <div className="text-xs text-gray-600" title="Review practice: the check at the start and at the end of the round">
+          Review {s.stats.review.before.score}/{s.stats.review.before.total}
+          {s.stats.review.after ? ` → ${s.stats.review.after.score}/${s.stats.review.after.total}` : " …"}
+        </div>
       )}
       {check && (
         <div className="text-xs text-green-800" title="Last lesson's make-up words, checked in today's warm-up">
@@ -97,8 +105,22 @@ function GoalSelect({ name, value, auto }: { name: string; value: number | null;
   );
 }
 
-export function LiveBoard({ classId, endAction, goalAction, startAction }: { classId: string; endAction: Action; goalAction: Action; startAction: Action }) {
+export function LiveBoard({
+  classId,
+  endAction,
+  goalAction,
+  startAction,
+  planReview = false,
+}: {
+  classId: string;
+  endAction: Action;
+  goalAction: Action;
+  startAction: Action;
+  /** Open the review-lesson planner straight away. */
+  planReview?: boolean;
+}) {
   const [live, setLive] = useState<Live | null>(null);
+  const [planning, setPlanning] = useState(planReview);
   const [error, setError] = useState(false);
 
   const load = useCallback(async () => {
@@ -123,14 +145,33 @@ export function LiveBoard({ classId, endAction, goalAction, startAction }: { cla
   if (!live) return <p className="text-sm text-gray-500">{error ? "Can't load the lesson. Retrying…" : "Loading…"}</p>;
 
   if (!live.lesson) {
+    if (planning && live.beginner) {
+      return (
+        <section className="section-card">
+          <ReviewPicker classId={classId} startAction={startAction} onCancel={() => setPlanning(false)} />
+        </section>
+      );
+    }
     return (
       <section className="section-card space-y-3">
         <p className="text-gray-700">No lesson is running for this class.</p>
-        <form action={startAction}>
-          <input type="hidden" name="classId" value={classId} />
-          <input type="hidden" name="newWords" value="auto" />
-          <button className="rounded-xl bg-indigo-600 text-white text-sm font-semibold px-5 py-2.5 hover:bg-indigo-700">Start lesson</button>
-        </form>
+        <div className="flex flex-wrap items-center gap-3">
+          <form action={startAction}>
+            <input type="hidden" name="classId" value={classId} />
+            <input type="hidden" name="newWords" value="auto" />
+            <button className="rounded-xl bg-indigo-600 text-white text-sm font-semibold px-5 py-2.5 hover:bg-indigo-700">
+              {live.beginner ? "Start lesson (new words)" : "Start lesson"}
+            </button>
+          </form>
+          {live.beginner && (
+            <button
+              onClick={() => setPlanning(true)}
+              className="rounded-xl border border-indigo-300 bg-white text-indigo-800 text-sm font-semibold px-5 py-2.5 hover:bg-indigo-50"
+            >
+              Plan a review lesson…
+            </button>
+          )}
+        </div>
       </section>
     );
   }
@@ -159,11 +200,12 @@ export function LiveBoard({ classId, endAction, goalAction, startAction }: { cla
             </a>
           </div>
           <p className="text-sm text-gray-600">
-            <b>{PART_LABEL[lesson.part].title.replace(/^\d · /, "")}</b> for {partMinutes} min. {PART_LABEL[lesson.part].hint}
+            {lesson.mode === "review" && <span className="mr-2 rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-800">Review lesson</span>}
+            <b>{partLabel(lesson.part, lesson).title.replace(/^\d · /, "")}</b> for {partMinutes} min. {partLabel(lesson.part, lesson).hint}
           </p>
           {lesson.part === "words" && <WordsControl lesson={lesson} words={live.words} students={live.students} busy={control.busy} send={control.send} />}
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-gray-600">Today&apos;s words:</span>
+            <span className="text-gray-600">{lesson.mode === "review" ? "Review words:" : "Today's words:"}</span>
             {live.words.length ? (
               live.words.map((w, i) => (
                 <span
@@ -200,6 +242,7 @@ export function LiveBoard({ classId, endAction, goalAction, startAction }: { cla
           {error && <span className="text-red-700">Connection problem, retrying…</span>}
         </div>
         <div className="flex flex-wrap items-center gap-3">
+          {lesson.mode !== "review" && (
           <form action={goalAction} className="flex items-center gap-2 text-sm">
             <input type="hidden" name="classId" value={classId} />
             <label htmlFor="class-goal" className="text-gray-600" title={parts ? "Choosing a number picks today's words again and goes back to the first word" : undefined}>
@@ -207,6 +250,7 @@ export function LiveBoard({ classId, endAction, goalAction, startAction }: { cla
             </label>
             <GoalSelect name="newWords" value={lesson.newWords} auto="Automatic" />
           </form>
+          )}
           <form
             action={endAction}
             onSubmit={(e) => {

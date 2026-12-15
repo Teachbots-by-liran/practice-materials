@@ -113,3 +113,52 @@ export function mergeMakeup(
   }
   return out;
 }
+
+// ── Review lessons: the teacher picks words for the whole class to recap ──
+
+export interface ReviewWord {
+  word: string;
+  emoji?: string;
+  he: string;
+  /** Students who have started the word. */
+  started: number;
+  /** Students who are shaky on it. */
+  trouble: number;
+}
+
+/** Words suggested for a review lesson when the teacher hasn't picked any yet. */
+export const REVIEW_SUGGESTED = 8;
+/** At most this many words in one review lesson. */
+export const REVIEW_MAX = 16;
+
+/**
+ * Words the class could review, by list in course order: every word at least one student has started,
+ * with how many students are shaky on it. The suggestion is the words most students are shaky on.
+ */
+export function reviewCandidates(
+  lists: WordList[],
+  classProgress: StudentProgress[],
+): { lists: { id: string; title: string; words: ReviewWord[] }[]; suggested: string[] } {
+  const shaky = classProgress.map(shakyWords);
+  const seen = new Set<string>();
+  const out: { id: string; title: string; words: ReviewWord[] }[] = [];
+  for (const l of lists) {
+    const words: ReviewWord[] = [];
+    for (const w of l.words) {
+      if (seen.has(w.word)) continue;
+      seen.add(w.word);
+      const started = classProgress.filter((p) => p.words[w.word]).length;
+      if (!started) continue;
+      words.push({ word: w.word, emoji: w.emoji, he: w.he, started, trouble: shaky.filter((s) => s.has(w.word)).length });
+    }
+    if (words.length) out.push({ id: l.id, title: l.title, words });
+  }
+  const all = out.flatMap((l) => l.words);
+  const suggested = all
+    .map((w, i) => ({ w, i }))
+    .filter(({ w }) => w.trouble > 0)
+    .sort((a, b) => b.w.trouble - a.w.trouble || a.i - b.i)
+    .slice(0, REVIEW_SUGGESTED)
+    .map(({ w }) => w.word);
+  return { lists: out, suggested };
+}
