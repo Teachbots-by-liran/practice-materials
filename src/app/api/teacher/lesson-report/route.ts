@@ -16,10 +16,10 @@ export async function GET(req: NextRequest) {
 
   const cell = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
   const rows: (string | number)[][] = [
-    ["Student", "Present", "Goal reached", "Goal progress %", "Answers", "Correct", "Correct %", "New words", "Hints", "Too fast", "Words learned"],
+    ["Student", "Present", "Goal reached", "Goal progress %", "Answers", "Correct", "Correct %", "New words", "Hints", "Too fast", "Words learned", "Mini-test"],
   ];
   for (const { nickname, stats: s } of report.students) {
-    if (!s) rows.push([nickname, "no", "", "", "", "", "", "", "", "", ""]);
+    if (!s) rows.push([nickname, "no", "", "", "", "", "", "", "", "", "", ""]);
     else
       rows.push([
         nickname,
@@ -33,6 +33,7 @@ export async function GET(req: NextRequest) {
         s.hints,
         s.tooFast,
         s.newWords.join(", "),
+        s.test ? `${s.test.score}/${s.test.total}` : "",
       ]);
   }
   rows.push([], ["Hardest words", "Wrong", "Tries", "Students", "Hebrew"]);

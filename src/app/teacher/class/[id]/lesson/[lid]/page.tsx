@@ -91,6 +91,7 @@ export default async function LessonReportPage({ params }: { params: Promise<{ i
                 <th className="px-3 py-3 font-semibold" title="Answers too fast to have been read">
                   Too fast
                 </th>
+                <th className="px-3 py-3 font-semibold">Mini-test</th>
               </tr>
             </thead>
             <tbody>
@@ -112,12 +113,13 @@ export default async function LessonReportPage({ params }: { params: Promise<{ i
                   </td>
                   <td className="px-3 py-2.5 tabular-nums">{stats!.hints}</td>
                   <td className={`px-3 py-2.5 tabular-nums ${stats!.tooFast >= 3 ? "text-red-700 font-semibold" : ""}`}>{stats!.tooFast}</td>
+                  <td className="px-3 py-2.5 tabular-nums">{stats!.test ? `${stats!.test.score}/${stats!.test.total}` : "–"}</td>
                 </tr>
               ))}
               {absent.map((s) => (
                 <tr key={s.id} className="border-b border-gray-50 text-gray-400">
                   <td className="px-5 py-2.5">{s.nickname}</td>
-                  <td className="px-3 py-2.5" colSpan={6}>
+                  <td className="px-3 py-2.5" colSpan={7}>
                     Not in this lesson
                   </td>
                 </tr>

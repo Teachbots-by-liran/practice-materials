@@ -393,3 +393,18 @@
 .wq-sheet-mark.ok { background: var(--good); }
 .wq-sheet-mark.no { background: var(--bad); }
 @keyframes wq-pop-in { from { transform: scale(0); opacity: 0; } }
+
+/* ── Lessons in parts (beginner classes) ── */
+.wq-teach-he { font-size: 30px; font-weight: 700; text-align: center; align-self: center; padding: 10px 22px; }
+.wq-teach-opts { max-width: 560px; width: 100%; align-self: center; }
+.wq-teach-result { text-align: center; font-family: var(--display); font-weight: 800; font-size: 22px; }
+.wq-teach-result.ok { color: var(--good); }
+.wq-teach-result.no { color: var(--bad); }
+.wq-quick:has(.wq-check-badge.no) { color: var(--bad); }
+.wq-check-badge.no { background: var(--bad); }
+.wq-test-score { font-size: 72px; }
+.wq-best { font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--spark); text-align: center; }
+.wq-test-msg { font-size: 20px; font-weight: 700; text-align: center; max-width: 520px; align-self: center; }
+.wq-test-msg.better, .wq-test-msg.first { color: var(--good); }
+.wq-waiting .wq-eyebrow { text-align: center; }
+.wq-stage > .wq-pulse { width: 64px; max-width: 64px; flex: none; }

@@ -64,6 +64,7 @@ export function MeetScreen({
   entry,
   star,
   heGuess,
+  noGuess,
   onDone,
   dock,
 }: {
@@ -71,10 +72,12 @@ export function MeetScreen({
   star?: boolean;
   /** Beginner classes guess from Hebrew meanings: the right one first, then other words' meanings. */
   heGuess?: string[];
+  /** Beginner classes: no guessing; the word is shown with its meaning straight away. */
+  noGuess?: boolean;
   onDone: (guessedRight: boolean) => void;
   dock: Dock;
 }) {
-  const [phase, setPhase] = useState<"guess" | "learn">("guess");
+  const [phase, setPhase] = useState<"guess" | "learn">(noGuess ? "learn" : "guess");
   const [picked, setPicked] = useState<number | null>(null);
   const guess = heGuess ? { options: heGuess, answer: 0 } : entry.meet;
   const options = useShuffled(guess.options, entry.word);
@@ -127,7 +130,15 @@ export function MeetScreen({
 
   return (
     <>
-      <div className="wq-eyebrow">{guessedRight ? t("Good guess!", "ניחוש טוב!") : t("Nice try. Guessing still helps you remember.", "ניסיון יפה. גם ניחוש עוזר לזכור.")}</div>
+      <div className="wq-eyebrow">
+        {noGuess
+          ? star
+            ? t("⭐ Extra word", "⭐ מילה נוספת")
+            : t("New word", "מילה חדשה")
+          : guessedRight
+            ? t("Good guess!", "ניחוש טוב!")
+            : t("Nice try. Guessing still helps you remember.", "ניסיון יפה. גם ניחוש עוזר לזכור.")}
+      </div>
       <div className="wq-word-row">
         {entry.emoji && (
           <span className="wq-emoji" aria-hidden="true">

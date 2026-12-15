@@ -16,6 +16,7 @@ import {
 } from "@/lib/vocab/classroom";
 import { DEFAULT_LIST_ID, getList, WORD_LISTS } from "@/lib/vocab/lists";
 import {
+  classWords,
   lessonInfo,
   liveStatus,
   nextLessonDay,
@@ -27,6 +28,9 @@ import {
   type LessonReport,
   type LessonStats,
   type LiveStatus,
+  type LessonPart,
+  type TeachState,
+  type TestScore,
   type WordTrouble,
 } from "@/lib/vocab/lesson";
 import { mergeProgress } from "@/lib/vocab/merge";
@@ -464,6 +468,20 @@ export const AVAILABLE_LISTS = WORD_LISTS.map((l) => ({ id: l.id, title: l.title
 
 // ── Lessons ────────────────────────────────────────────────────────
 
+/** New words in a lesson in parts when the teacher hasn't chosen a number. */
+export const CLASS_WORDS_DEFAULT = 5;
+
+/** The class's main list (the class-wide assignment), for choosing the lesson's shared words. */
+async function classMainList(store: Store, c: ClassRoom, today: string) {
+  const config = await getStudyConfig(store, { id: "", classId: c.id, nickname: "", groupId: null, pace: null, weeklyGoal: null } as unknown as Student, c, today);
+  return getList(config.mainListId) ?? WORD_LISTS[0];
+}
+
+async function pickClassWords(store: Store, c: ClassRoom, count: number, today: string): Promise<string[]> {
+  const [list, rows] = await Promise.all([classMainList(store, c, today), store.list<ProgressRow>("progress", c.id)]);
+  return classWords(list, rows.map((r) => r.data), count);
+}
+
 /** Starts a lesson for the class. Students can practise until the teacher ends it. */
 export async function startLesson(store: Store, classId: string, newWords: number | null, now = new Date()): Promise<void> {
   const c = await store.get<ClassRoom>("classes", classId);
@@ -476,7 +494,32 @@ export async function startLesson(store: Store, classId: string, newWords: numbe
     newWords,
     goals: {},
   };
+  // Beginner classes: a lesson in parts, with the same new words for everyone.
+  if (c.beginner) {
+    Object.assign(lesson, {
+      part: "warmup",
+      partAt: now.toISOString(),
+      words: await pickClassWords(store, c, newWords ?? CLASS_WORDS_DEFAULT, today),
+      teach: { index: 0, check: false },
+    });
+  }
   await store.put("classes", { ...c, lesson });
+}
+
+/** Lessons in parts: moves the whole class to another part. */
+export async function setLessonPart(store: Store, classId: string, part: LessonPart, now = new Date()): Promise<void> {
+  const c = await store.get<ClassRoom>("classes", classId);
+  if (!c?.lesson?.part || c.lesson.part === part) return;
+  await store.put("classes", { ...c, lesson: { ...c.lesson, part, partAt: now.toISOString() } });
+}
+
+/** Lessons in parts: the word on the board, and whether the class is answering its check question. */
+export async function setTeach(store: Store, classId: string, teach: TeachState): Promise<void> {
+  const c = await store.get<ClassRoom>("classes", classId);
+  if (!c?.lesson?.part) return;
+  const last = Math.max(0, (c.lesson.words?.length ?? 1) - 1);
+  const index = Math.max(0, Math.min(last, Math.floor(teach.index)));
+  await store.put("classes", { ...c, lesson: { ...c.lesson, teach: { index, check: !!teach.check } } });
 }
 
 /** Ends the running lesson and returns its id (for the report), or null if none was running. */
@@ -501,6 +544,11 @@ export async function setLessonGoal(store: Store, classId: string, sid: string |
     else goals[sid] = newWords;
   }
   const lesson = sid ? { ...c.lesson, goals } : { ...c.lesson, newWords };
+  // Lessons in parts: the class's shared words follow the number (back to the first word on the board).
+  if (!sid && lesson.part) {
+    lesson.words = await pickClassWords(store, c, newWords ?? CLASS_WORDS_DEFAULT, new Date().toISOString().slice(0, 10));
+    lesson.teach = { index: 0, check: false };
+  }
   await store.put("classes", { ...c, lesson });
 }
 
@@ -519,6 +567,18 @@ export interface LiveStudent {
   /** The teacher's new-word count for this student, if set. */
   goalOverride: number | null;
   struggling: string[];
+  /** The mini-test before this lesson's, to compare with. */
+  prevTest: TestScore | null;
+}
+
+/** Today's words with what the projector shows for each. */
+export interface BoardWord {
+  word: string;
+  pos: string;
+  he: string;
+  emoji?: string;
+  definition: string;
+  sentence: string;
 }
 
 /** The teacher's live dashboard: every student's work in the running lesson. */
@@ -539,13 +599,19 @@ export async function liveLesson(store: Store, classId: string, now = new Date()
         stats,
         goalOverride: lesson?.goals[s.id] ?? null,
         struggling: strugglingReasons(stats),
+        prevTest: [...(p?.tests ?? [])].reverse().find((t) => t.lessonId !== lesson?.id) ?? null,
       };
     })
     .sort((a, b) => a.nickname.localeCompare(b.nickname));
   // "Explain on the board": words at least 2 students in this lesson are getting wrong.
   const present = lesson ? students.filter((s) => byStudent.get(s.id)?.lesson?.id === lesson.id).map((s) => byStudent.get(s.id) ?? null) : [];
   const board = lesson ? troubleWords(present, lessonDate(lesson.startedAt)) : [];
-  return { className: c.name, lesson, students: list, board, now: now.toISOString() };
+  const entries = new Map(WORD_LISTS.flatMap((l) => l.words.map((w) => [w.word, w] as const)));
+  const words: BoardWord[] = (lesson?.words ?? []).flatMap((w) => {
+    const e = entries.get(w);
+    return e ? [{ word: e.word, pos: e.pos, he: e.he, emoji: e.emoji, definition: e.definition, sentence: e.meet.sentence }] : [];
+  });
+  return { className: c.name, lesson, students: list, board, words, now: now.toISOString() };
 }
 
 // ── Lesson reports and the class's trouble words ───────────────────

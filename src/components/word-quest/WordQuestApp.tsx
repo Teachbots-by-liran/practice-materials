@@ -26,17 +26,21 @@ import {
 import { Home } from "./Home";
 import { LessonEnd, LessonHome, WaitingScreen } from "./Lesson";
 import { LangProvider } from "./lang";
+import { MiniTest, PartWait, TeachScreen, TestResult } from "./Parts";
 import { Placement } from "./Placement";
 import { Results } from "./Results";
 import { Session, type SessionSummary } from "./Session";
 import { JoinForm, Welcome } from "./Welcome";
 
 type View = "loading" | "welcome" | "join" | "placement" | "home" | "session" | "results" | "lesson-end";
-type Round = "goal" | "more" | "game";
+type Round = "goal" | "more" | "game" | "warmup";
 
 /** While waiting for the lesson, check often; during it, check now and then whether it has ended. */
 const WAIT_POLL_MS = 5000;
 const LESSON_POLL_MS = 15000;
+/** Lessons in parts follow the teacher: check often, and very often while words are on the board. */
+const PARTS_POLL_MS = 3000;
+const BOARD_POLL_MS = 1500;
 
 const SYNC_DELAY_MS = 4000;
 
@@ -187,11 +191,19 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
   }, [progress, lists, effectiveConfig, today, update]);
 
   const beginner = !!effectiveConfig?.beginner;
+  /** Text for the part screens built here (Hebrew in beginner classes). */
+  const t = (en: string, he: string) => (beginner ? he : en);
 
   // ── Lessons ──
   // undefined: not in a class (or an old cached setup); null: in a class, no lesson running.
   const lesson = session ? effectiveConfig?.lesson : undefined;
   const lessonId = lesson?.id ?? null;
+  const lessonRef = useRef(lesson);
+  lessonRef.current = lesson;
+  /** Lessons in parts (beginner classes): the part the teacher has the class in. */
+  const part = lesson?.part;
+  /** Parts this student has finished in this lesson (e.g. the warm-up), to show "wait for the teacher". */
+  const [finished, setFinished] = useState<string[]>([]);
   /** The scheduler's date: the lesson day during a lesson, so spacing counts in lessons. */
   const day = lesson ? lesson.day : today;
 
@@ -241,7 +253,13 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
       if (r.status === "signed-out") return signOutToJoin();
       if (r.status !== "ok") return;
       const now = r.lesson?.id ?? null;
-      if (now === lessonId) return;
+      if (now === lessonId) {
+        // Same lesson: pick up the part, today's words and the board (lessons in parts).
+        if (r.lesson && JSON.stringify(r.lesson) !== JSON.stringify(lessonRef.current)) {
+          setConfig((c) => (c ? { ...c, lesson: r.lesson } : c));
+        }
+        return;
+      }
       if (lessonId || s.lessonId) {
         // The lesson ended: save everything, show the summary, then sign out.
         const p = progressRef.current;
@@ -255,12 +273,26 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
         if (p && !stop) update(p);
       }
     };
-    const timer = setInterval(check, lessonId ? LESSON_POLL_MS : WAIT_POLL_MS);
+    const every = !lessonId ? WAIT_POLL_MS : part === "words" ? BOARD_POLL_MS : part ? PARTS_POLL_MS : LESSON_POLL_MS;
+    const timer = setInterval(check, every);
     return () => {
       stop = true;
       clearInterval(timer);
     };
-  }, [inClass, lessonId, view, connect, sync, update, signOutToJoin]);
+  }, [inClass, lessonId, part, view, connect, sync, update, signOutToJoin]);
+
+  // The teacher moved the class to another part: leave whatever this student was doing.
+  const lastPart = useRef(part);
+  useEffect(() => {
+    if (lastPart.current === part) return;
+    lastPart.current = part;
+    if (part && (view === "session" || view === "results")) {
+      sync();
+      setPlan(null);
+      setSummary(null);
+      setView("home");
+    }
+  }, [part, view, sync]);
 
   // Keyboard on a computer: 1–4 pick an option, letters fill the tiles, Backspace undoes,
   // ← / → answer a swipe question. Enter already presses the focused Continue button.
@@ -370,6 +402,7 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
             setView("home");
           }}
           onFinish={(s) => {
+            if (lessonId && part) setFinished((f) => [...f, `${lessonId}:${round}`]);
             setSummary(s);
             setView("results");
             setTimeout(() => sync(), 0);
@@ -384,17 +417,22 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
 
     if (session && lesson) {
       const unseenMain = lists.main.words.filter((w) => !progress.words[w.word]).length;
-      const goalNew = Math.min(
-        unseenMain,
-        lesson.goalNew ?? autoNewWords({ beginner, pace: progress.pace, accuracy: recentAccuracy(progress), unseen: unseenMain }),
-      );
+      /** Lessons in parts: today's words are the class's, the same for everyone. */
+      const classWords = part ? (lesson.words ?? []) : null;
+      const goalNew = classWords
+        ? classWords.filter((w) => !progress.words[w]).length
+        : Math.min(
+            unseenMain,
+            lesson.goalNew ?? autoNewWords({ beginner, pace: progress.pace, accuracy: recentAccuracy(progress), unseen: unseenMain }),
+          );
       const started = lists.combined.words.filter((w) => progress.words[w.word]).length;
       const startRound = (r: Round) => {
         const p =
           r === "game"
             ? reviewGamePlan(lists.combined, progress, Math.random)
             : buildSession(lists.main, progress, day, Math.random, {
-                newCount: r === "goal" ? goalNew : Math.min(3, unseenMain),
+                newCount: r === "goal" ? goalNew : r === "warmup" ? 0 : Math.min(3, unseenMain),
+                newFrom: r === "goal" && classWords ? classWords : undefined,
                 extras: lists.extras.map((e) => e.list),
                 reviewOnly: lists.reviewOnly,
                 focus: effectiveConfig.focus,
@@ -408,6 +446,71 @@ export function WordQuestApp({ joinCode }: { joinCode?: string } = {}) {
         setPlan(p);
         setView("session");
       };
+      const stats = progress.lesson?.id === lesson.id ? progress.lesson : null;
+      const entryOf = (w: string) => lists.combined.words.find((e) => e.word === w);
+      const game = started >= 3 ? () => startRound("game") : undefined;
+
+      if (part === "warmup") {
+        const due = Math.min(dueWords(progress, lists.combined, day).length, MAX_REVIEWS);
+        if (finished.includes(`${lesson.id}:warmup`) || due === 0) {
+          return (
+            <PartWait
+              title={t("Warm-up done!", "החימום הסתיים!")}
+              text={t("Soon your teacher will show today's new words on the board.", "עוד מעט המורה יציג את המילים החדשות של היום על הלוח.")}
+              onGame={game}
+            />
+          );
+        }
+        return (
+          <PartWait
+            title={t("Warm-up", "חימום")}
+            text={t(`${due} words from earlier lessons to review.`, `${due} מילים משיעורים קודמים לחזרה.`)}
+            start={{ label: t("Start", "מתחילים"), onClick: () => startRound("warmup") }}
+          />
+        );
+      }
+
+      if (part === "words") {
+        const words = classWords ?? [];
+        const index = Math.min(lesson.teach?.index ?? 0, Math.max(0, words.length - 1));
+        const word = words[index];
+        return (
+          <TeachScreen
+            entry={word ? entryOf(word) : undefined}
+            index={index}
+            total={words.length}
+            check={!!lesson.teach?.check}
+            pool={lists.main.words}
+            answered={word ? stats?.checks?.[word] : undefined}
+            onAnswer={(correct) => {
+              const now = new Date().toISOString();
+              const cur = stats ?? emptyStats(lesson.id, now);
+              update({ ...progress, lesson: { ...cur, checks: { ...cur.checks, [word]: correct }, lastAt: now } });
+              setTimeout(() => sync(), 0);
+            }}
+          />
+        );
+      }
+
+      if (part === "test") {
+        if (stats?.test) return <TestResult progress={progress} lessonId={lesson.id} pool={lists.combined.words} onGame={game} />;
+        const today = (classWords ?? []).map(entryOf).filter((e): e is NonNullable<typeof e> => !!e);
+        const earlier = lists.combined.words.filter((w) => progress.words[w.word] && !(classWords ?? []).includes(w.word));
+        return (
+          <MiniTest
+            key={lesson.id}
+            words={today}
+            earlier={earlier}
+            pool={lists.main.words}
+            progress={progress}
+            lessonId={lesson.id}
+            day={day}
+            onProgress={update}
+            onSaved={() => setTimeout(() => sync(), 0)}
+          />
+        );
+      }
+
       return (
         <LessonHome
           progress={progress}

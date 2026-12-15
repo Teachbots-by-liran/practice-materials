@@ -291,6 +291,8 @@ export interface SessionOptions {
   simple?: boolean;
   /** Lessons: exactly this many new words (the lesson goal), instead of the weekly budget. */
   newCount?: number;
+  /** Lessons in parts: new words only from these (the class's words for the lesson). */
+  newFrom?: string[];
 }
 
 /** New words per session from extra lists: on top of the main list, not instead of it. */
@@ -307,7 +309,8 @@ export function buildSession(main: WordList, p: StudentProgress, today: string, 
   const reviews = dueWords(p, list, today).slice(0, MAX_REVIEWS);
   const budget: { count: number; reason: BudgetReason } =
     opts.newCount !== undefined ? { count: opts.newCount, reason: "extra" } : newWordBudget(p, main, today, opts.extraNew, list);
-  const mainFresh = pickNewWords(p, main, budget.count, today);
+  const newFrom = opts.newFrom;
+  const mainFresh = pickNewWords(p, newFrom ? { ...main, words: main.words.filter((w) => newFrom.includes(w.word)) } : main, budget.count, today);
   const starFresh: WordEntry[] = [];
   let starLeft = extraWordCount(budget.reason);
   for (const l of extras) {

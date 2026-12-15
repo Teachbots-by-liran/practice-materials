@@ -1,16 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import type { LiveStudent } from "@/lib/server/repo";
-import type { Lesson, WordTrouble } from "@/lib/vocab/lesson";
+import { useCallback, useEffect, useState } from "react";
+import type { BoardWord, LiveStudent } from "@/lib/server/repo";
+import { testTrend, type Lesson, type WordTrouble } from "@/lib/vocab/lesson";
+import { PART_LABEL, PartsBar, useLessonControl, WordsControl } from "./PartsControl";
 
-interface Live {
+export interface Live {
   className: string;
   lesson: Lesson | null;
   students: LiveStudent[];
   board: WordTrouble[];
+  words: BoardWord[];
   now: string;
 }
+
+const TREND = { first: "first", better: "↑ better", same: "= same", worse: "↓ lower" } as const;
 
 type Action = (f: FormData) => Promise<void>;
 
@@ -54,28 +58,24 @@ export function LiveBoard({ classId, endAction, goalAction, startAction }: { cla
   const [live, setLive] = useState<Live | null>(null);
   const [error, setError] = useState(false);
 
-  useEffect(() => {
-    let stop = false;
-    const load = async () => {
-      try {
-        const r = await fetch(`/api/teacher/live?classId=${encodeURIComponent(classId)}`, { cache: "no-store" });
-        if (!r.ok) throw new Error();
-        const body = (await r.json()) as Live;
-        if (!stop) {
-          setLive(body);
-          setError(false);
-        }
-      } catch {
-        if (!stop) setError(true);
-      }
-    };
-    load();
-    const t = setInterval(load, POLL_MS);
-    return () => {
-      stop = true;
-      clearInterval(t);
-    };
+  const load = useCallback(async () => {
+    try {
+      const r = await fetch(`/api/teacher/live?classId=${encodeURIComponent(classId)}`, { cache: "no-store" });
+      if (!r.ok) throw new Error();
+      setLive((await r.json()) as Live);
+      setError(false);
+    } catch {
+      setError(true);
+    }
   }, [classId]);
+  const control = useLessonControl(classId, load);
+
+  useEffect(() => {
+    load();
+    // Lessons in parts move fast (words on the board): refresh more often.
+    const t = setInterval(load, live?.lesson?.part ? 2500 : POLL_MS);
+    return () => clearInterval(t);
+  }, [load, live?.lesson?.part]);
 
   if (!live) return <p className="text-sm text-gray-500">{error ? "Can't load the lesson. Retrying…" : "Loading…"}</p>;
 
@@ -97,9 +97,45 @@ export function LiveBoard({ classId, endAction, goalAction, startAction }: { cla
   live.students.forEach((s) => counts[s.status]++);
   const struggling = live.students.filter((s) => s.struggling.length);
   const minutes = Math.floor((Date.parse(live.now) - Date.parse(lesson.startedAt)) / 60_000);
+  const parts = !!lesson.part;
+  const partMinutes = lesson.partAt ? Math.floor((Date.parse(live.now) - Date.parse(lesson.partAt)) / 60_000) : 0;
 
   return (
     <div className="space-y-5">
+      {parts && lesson.part && (
+        <section className="section-card space-y-3 !border-indigo-200">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <PartsBar lesson={lesson} busy={control.busy} send={control.send} />
+            <a
+              href={`/teacher/class/${classId}/board`}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl bg-gray-900 text-white text-sm font-semibold px-4 py-2 hover:bg-gray-700"
+            >
+              Open the projector board ↗
+            </a>
+          </div>
+          <p className="text-sm text-gray-600">
+            <b>{PART_LABEL[lesson.part].title.replace(/^\d · /, "")}</b> for {partMinutes} min. {PART_LABEL[lesson.part].hint}
+          </p>
+          {lesson.part === "words" && <WordsControl lesson={lesson} words={live.words} students={live.students} busy={control.busy} send={control.send} />}
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-gray-600">Today&apos;s words:</span>
+            {live.words.length ? (
+              live.words.map((w, i) => (
+                <span
+                  key={w.word}
+                  className={`rounded-full px-3 py-1 border ${lesson.part === "words" && i === (lesson.teach?.index ?? 0) ? "border-indigo-500 bg-indigo-50 font-semibold" : "border-gray-200 bg-white"}`}
+                >
+                  {w.emoji} {w.word}
+                </span>
+              ))
+            ) : (
+              <span className="text-gray-500">none left in this list</span>
+            )}
+          </div>
+        </section>
+      )}
       <section className="section-card flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
           <span>
@@ -123,8 +159,8 @@ export function LiveBoard({ classId, endAction, goalAction, startAction }: { cla
         <div className="flex flex-wrap items-center gap-3">
           <form action={goalAction} className="flex items-center gap-2 text-sm">
             <input type="hidden" name="classId" value={classId} />
-            <label htmlFor="class-goal" className="text-gray-600">
-              New words per student
+            <label htmlFor="class-goal" className="text-gray-600" title={parts ? "Choosing a number picks today's words again and goes back to the first word" : undefined}>
+              {parts ? "Today's words" : "New words per student"}
             </label>
             <GoalSelect name="newWords" value={lesson.newWords} auto="Automatic" />
           </form>
@@ -189,9 +225,20 @@ export function LiveBoard({ classId, endAction, goalAction, startAction }: { cla
                 <th className="px-3 py-3 font-semibold">Correct</th>
                 <th className="px-3 py-3 font-semibold">New words</th>
                 <th className="px-3 py-3 font-semibold">Last answer</th>
-                <th className="px-3 py-3 font-semibold" title="New words for this student; applies when they start their next round">
-                  Their new words
-                </th>
+                {parts ? (
+                  <>
+                    <th className="px-3 py-3 font-semibold" title="Check questions during the new-words part: right / answered">
+                      Board checks
+                    </th>
+                    <th className="px-3 py-3 font-semibold" title="Compared with this student's own last mini-test">
+                      Mini-test
+                    </th>
+                  </>
+                ) : (
+                  <th className="px-3 py-3 font-semibold" title="New words for this student; applies when they start their next round">
+                    Their new words
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -222,13 +269,39 @@ export function LiveBoard({ classId, endAction, goalAction, startAction }: { cla
                     <td className="px-3 py-2.5 tabular-nums">{stats && stats.answers ? `${Math.round((stats.correct / stats.answers) * 100)}%` : "–"}</td>
                     <td className="px-3 py-2.5 tabular-nums">{stats ? stats.newWords.length : "–"}</td>
                     <td className="px-3 py-2.5 text-gray-600 whitespace-nowrap">{stats ? minutesAgo(stats.lastAt, live.now) : "–"}</td>
-                    <td className="px-3 py-2.5">
-                      <form action={goalAction}>
-                        <input type="hidden" name="classId" value={classId} />
-                        <input type="hidden" name="studentId" value={s.id} />
-                        <GoalSelect name="newWords" value={s.goalOverride} auto="Class setting" />
-                      </form>
-                    </td>
+                    {parts ? (
+                      <>
+                        <td className="px-3 py-2.5 tabular-nums">
+                          {(() => {
+                            const c = Object.values(stats?.checks ?? {});
+                            return c.length ? `${c.filter(Boolean).length}/${c.length}` : "–";
+                          })()}
+                        </td>
+                        <td className="px-3 py-2.5 whitespace-nowrap">
+                          {stats?.test ? (
+                            <>
+                              <b className="tabular-nums">
+                                {stats.test.score}/{stats.test.total}
+                              </b>{" "}
+                              <span className="text-xs text-gray-500">
+                                {TREND[testTrend(stats.test, s.prevTest)]}
+                                {s.prevTest ? ` (last ${s.prevTest.score}/${s.prevTest.total})` : ""}
+                              </span>
+                            </>
+                          ) : (
+                            "–"
+                          )}
+                        </td>
+                      </>
+                    ) : (
+                      <td className="px-3 py-2.5">
+                        <form action={goalAction}>
+                          <input type="hidden" name="classId" value={classId} />
+                          <input type="hidden" name="studentId" value={s.id} />
+                          <GoalSelect name="newWords" value={s.goalOverride} auto="Class setting" />
+                        </form>
+                      </td>
+                    )}
                   </tr>
                 );
               })}

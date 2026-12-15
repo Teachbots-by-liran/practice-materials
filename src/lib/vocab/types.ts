@@ -1,4 +1,4 @@
-import type { LessonStats } from "./lesson";
+import type { LessonStats, TestScore } from "./lesson";
 
 // ── Word list content (generated once, stored as JSON) ─────────────
 
@@ -206,4 +206,6 @@ export interface StudentProgress {
   settings: { sound: boolean };
   /** This student's work in the current lesson (for the teacher's live dashboard). */
   lesson?: LessonStats;
+  /** Mini-test results, oldest first (lessons in parts). */
+  tests?: TestScore[];
 }

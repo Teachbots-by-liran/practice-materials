@@ -29,7 +29,7 @@ export function Prompt({ text }: { text: string }) {
 
 /** A glossary meaning without its numbering: "1. לצאת 2. לצאת לבלות" → "לצאת; לצאת לבלות". */
 export function heText(he: string): string {
-  return he.replace(/^s*1.s*/, "").replace(/s+d.s*/g, "; ").trim();
+  return he.replace(/^\s*1\.\s*/, "").replace(/\s+\d\.\s*/g, "; ").trim();
 }
 
 /** Plain text with marks and gaps removed, for measuring how much there is to read. */

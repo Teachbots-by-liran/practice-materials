@@ -16,6 +16,8 @@ import {
   liveLesson,
   pastLessons,
   setLessonGoal,
+  setLessonPart,
+  setTeach,
   startLesson,
   JoinError,
   saveAssignment,
@@ -68,6 +70,52 @@ describe("lessons", () => {
     // The next lesson continues the lesson count.
     await startLesson(store, c.id, null, new Date("2026-12-17T08:00:00Z"));
     expect((await lessonForStudent(store, noa.student.id, c.id))!.lesson!.day).toBe("2026-12-15");
+  });
+
+  it("runs a beginner class's lesson in parts, with the same words for everyone", async () => {
+    const store = memoryStore();
+    const c = await createClass(store, "9th");
+    await store.put("classes", { ...c, beginner: true });
+    await saveAssignment(store, { classId: c.id, listId: "easy-going-a", target: { type: "class" }, mode: "main", challengeListId: null, startsOn: "2026-12-01", endsOn: null, weeklyGoal: 15, pace: "normal" });
+    const noa = await joinClass(store, { code: c.joinCode, nickname: "Noa", pin: "1234" });
+
+    await startLesson(store, c.id, null, new Date("2026-12-15T08:00:00Z"));
+    let info = (await lessonForStudent(store, noa.student.id, c.id))!.lesson!;
+    expect(info.part).toBe("warmup");
+    expect(info.words).toEqual(["actually", "a few", "afraid", "afternoon", "again"]);
+
+    await setLessonPart(store, c.id, "words");
+    await setTeach(store, c.id, { index: 2, check: true });
+    info = (await lessonForStudent(store, noa.student.id, c.id))!.lesson!;
+    expect(info).toMatchObject({ part: "words", teach: { index: 2, check: true } });
+    // Past the last word stays on the last word.
+    await setTeach(store, c.id, { index: 99, check: false });
+    expect((await lessonForStudent(store, noa.student.id, c.id))!.lesson!.teach!.index).toBe(4);
+
+    // Fewer words: picked again, back to the first word.
+    await setLessonGoal(store, c.id, null, 3);
+    info = (await lessonForStudent(store, noa.student.id, c.id))!.lesson!;
+    expect(info.words).toHaveLength(3);
+    expect(info.teach!.index).toBe(0);
+
+    // The dashboard has the words for the board, and the student's last mini-test to compare with.
+    const lessonId = info.id;
+    await saveStudentProgress(store, noa.student.id, c.id, {
+      ...emptyProgress("Noa", "easy-going-a"),
+      tests: [{ lessonId: "earlier", date: "2026-12-11", score: 6, total: 12 }],
+      lesson: { id: lessonId, goalTotal: 0, done: 0, goalReached: false, answers: 1, correct: 1, hints: 0, tooFast: 0, newWords: [], lastAt: "2026-12-15T08:10:00Z", checks: { actually: true } },
+    });
+    const live = (await liveLesson(store, c.id, new Date("2026-12-15T08:11:00Z")))!;
+    expect(live.words.map((w) => w.word)).toEqual(info.words);
+    expect(live.words[0].he).toBeTruthy();
+    expect(live.students[0].prevTest?.score).toBe(6);
+    expect(live.students[0].stats?.checks).toEqual({ actually: true });
+
+    // Other classes keep the lesson as it was.
+    const other = await createClass(store, "11th");
+    const dan = await joinClass(store, { code: other.joinCode, nickname: "Dan", pin: "1234" });
+    await startLesson(store, other.id, null, new Date("2026-12-15T08:00:00Z"));
+    expect((await lessonForStudent(store, dan.student.id, other.id))!.lesson!.part).toBeUndefined();
   });
 });
 

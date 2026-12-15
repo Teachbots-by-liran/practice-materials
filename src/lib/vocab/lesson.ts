@@ -7,6 +7,22 @@
 import { addDays } from "./dates";
 import type { Pace } from "./types";
 
+/**
+ * Beginner classes: the lesson runs in parts the teacher moves through, the same part for everyone.
+ *  warmup   – each student reviews words from earlier lessons
+ *  words    – the teacher presents today's words on the projector; screens follow along
+ *  practice – each student practises today's words at their own pace
+ *  test     – a short mini-test; each student is compared only with their own past scores
+ */
+export type LessonPart = "warmup" | "words" | "practice" | "test";
+export const LESSON_PARTS: LessonPart[] = ["warmup", "words", "practice", "test"];
+
+/** The new-words part: which word is on the board, and whether the class is answering its check question. */
+export interface TeachState {
+  index: number;
+  check: boolean;
+}
+
 /** A running lesson, stored on the class. */
 export interface Lesson {
   id: string;
@@ -17,6 +33,12 @@ export interface Lesson {
   newWords: number | null;
   /** Per-student overrides of the number of new words. */
   goals: Record<string, number>;
+  /** Lessons in parts (beginner classes). Missing: everyone works on their own the whole lesson. */
+  part?: LessonPart;
+  partAt?: string;
+  /** Today's new words, the same for the whole class (lessons in parts). */
+  words?: string[];
+  teach?: TeachState;
 }
 
 /** The last lesson that ended, so the next one continues the lesson count. */
@@ -65,6 +87,20 @@ export interface LessonInfo {
   startedAt: string;
   /** New words for this student, set by the teacher. null = the app decides. */
   goalNew: number | null;
+  /** Lessons in parts: the part the class is in, today's words and the board. */
+  part?: LessonPart;
+  words?: string[];
+  teach?: TeachState;
+}
+
+/** A mini-test result, kept so the next one can be compared with it. */
+export interface TestScore {
+  lessonId: string;
+  date: string;
+  score: number;
+  total: number;
+  /** Words answered wrong, to look at again. */
+  missed?: string[];
 }
 
 /** One student's work in the current lesson, saved with their progress for the live dashboard. */
@@ -81,6 +117,10 @@ export interface LessonStats {
   newWords: string[];
   /** Last answer or step, ISO time. */
   lastAt: string;
+  /** Lessons in parts: answers to the check question after each word on the board (word → right?). */
+  checks?: Record<string, boolean>;
+  /** Lessons in parts: the mini-test, once finished. */
+  test?: { score: number; total: number };
 }
 
 /** A lesson started within this many hours of the previous one counts as the same lesson day. */
@@ -94,7 +134,33 @@ export function nextLessonDay(prev: PastLesson | null | undefined, today: string
 
 export function lessonInfo(lesson: Lesson | null | undefined, studentId: string): LessonInfo | null {
   if (!lesson) return null;
-  return { id: lesson.id, day: lesson.day, startedAt: lesson.startedAt, goalNew: lesson.goals[studentId] ?? lesson.newWords };
+  const info: LessonInfo = { id: lesson.id, day: lesson.day, startedAt: lesson.startedAt, goalNew: lesson.goals[studentId] ?? lesson.newWords };
+  if (lesson.part) Object.assign(info, { part: lesson.part, words: lesson.words ?? [], teach: lesson.teach ?? { index: 0, check: false } });
+  return info;
+}
+
+/**
+ * Today's words for a class in a lesson in parts: the next words in the list that most of the
+ * class hasn't started yet, so students who missed a lesson don't pull everyone back.
+ */
+export function classWords(list: { words: { word: string }[] }, progress: { words: Record<string, unknown> }[], count: number): string[] {
+  const active = progress.filter((p) => Object.keys(p.words).length > 0);
+  const startedBy = (w: string) => active.filter((p) => p.words[w]).length;
+  return list.words
+    .map((w) => w.word)
+    .filter((w) => active.length === 0 || startedBy(w) * 2 < active.length)
+    .slice(0, Math.max(0, count));
+}
+
+/** How a mini-test went compared with the student's last one. */
+export type TestTrend = "first" | "better" | "same" | "worse";
+
+export function testTrend(now: { score: number; total: number }, prev: { score: number; total: number } | null | undefined): TestTrend {
+  if (!prev || !prev.total) return "first";
+  const a = now.score / Math.max(1, now.total);
+  const b = prev.score / prev.total;
+  if (Math.abs(a - b) < 0.05) return "same";
+  return a > b ? "better" : "worse";
 }
 
 /** New words for a lesson when the teacher hasn't set a number: fewer for beginners and when it's hard going. */
