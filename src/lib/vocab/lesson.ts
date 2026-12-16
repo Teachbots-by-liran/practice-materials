@@ -142,6 +142,20 @@ export interface Score {
   total: number;
 }
 
+const score = (s: Score | undefined) => (s ? `${s.score}/${s.total}` : "–");
+
+/** Make-up and review work in a lesson, in words for the teacher's report. Empty if there was none. */
+export function extraWork(stats: LessonStats | null | undefined): string[] {
+  if (!stats) return [];
+  const out: string[] = [];
+  if (stats.makeupCheck) out.push(`Caught-up check: ${score(stats.makeupCheck)} remembered`);
+  const m = stats.makeup;
+  if (m && (m.practised.length || m.before))
+    out.push(`Make-up: ${m.practised.length} ${m.practised.length === 1 ? "word" : "words"} · check ${score(m.before)} → ${score(m.after)}`);
+  if (stats.review?.before) out.push(`Review: check ${score(stats.review.before)} → ${score(stats.review.after)}`);
+  return out;
+}
+
 /** A lesson started within this many hours of the previous one counts as the same lesson day. */
 const SAME_LESSON_HOURS = 3;
 

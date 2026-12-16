@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { dayKey } from "@/lib/vocab/dates";
 import { emptyStats, type LessonStats, type Score } from "@/lib/vocab/lesson";
-import { WORD_LISTS } from "@/lib/vocab/lists";
+import { listOf } from "@/lib/vocab/lists";
 import { applyCheck, markPractised, MAKEUP_CHUNK, MAKEUP_ROUND, MAKEUP_SECONDS } from "@/lib/vocab/makeup";
 import { applyAnswer, FORMAT_WEIGHT, newWordState, shuffle } from "@/lib/vocab/scheduler";
 import type { StudentProgress, WordEntry } from "@/lib/vocab/types";
@@ -18,10 +18,6 @@ import { useT } from "./lang";
 import { FixChoice, LockedButton } from "./Locked";
 import { heText } from "./Marked";
 import { MatchScreen } from "./Questions";
-
-/** The list a word comes from (the first list it appears in), for saving it with the right list. */
-const LIST_OF = new Map<string, string>();
-for (const l of WORD_LISTS) for (const w of l.words) if (!LIST_OF.has(w.word)) LIST_OF.set(w.word, l.id);
 
 type Step = "meet" | "he" | "en" | "listen";
 type Item = { kind: "step"; step: Step; word: string; retry?: number } | { kind: "match"; words: string[] };
@@ -46,7 +42,7 @@ function useSaveAnswer(opts: { progress: StudentProgress; day: string; lessonId:
     const p = ref.current;
     let words = p.words;
     if (toWord) {
-      const s = p.words[word] ?? newWordState(word, LIST_OF.get(word) ?? p.listId, opts.day);
+      const s = p.words[word] ?? newWordState(word, listOf(word) ?? p.listId, opts.day);
       words = { ...p.words, [word]: applyAnswer(s, { questionId: qid, correct, hinted: false, tooFast: false, production: false, weight: FORMAT_WEIGHT.meaning }, opts.day) };
     }
     save(
@@ -243,7 +239,10 @@ function Practice({
   save,
   onDone,
   onMeet,
+  onStep,
 }: {
+  /** Steps done out of all steps, for the lesson goal on the teacher's dashboard. */
+  onStep: (done: number, total: number) => void;
   words: string[];
   entries: Map<string, WordEntry>;
   pool: WordEntry[];
@@ -297,6 +296,7 @@ function Practice({
 
   const next = () => {
     setResult(null);
+    onStep(idx + 1, items.length);
     if (idx + 1 >= items.length) onDone();
     else setIdx(idx + 1);
   };
@@ -573,7 +573,20 @@ export function MakeupRound({
         save={save}
         onMeet={(w) => {
           const p = save.ref.current;
-          if (!p.words[w]) save.save({ ...p, words: { ...p.words, [w]: newWordState(w, LIST_OF.get(w) ?? p.listId, day) } });
+          // A word met here for the first time counts as a new word learned in this lesson.
+          if (!p.words[w])
+            save.save(
+              save.withStats({ ...p, words: { ...p.words, [w]: newWordState(w, listOf(w) ?? p.listId, day) } }, (l) => ({
+                newWords: l.newWords.includes(w) ? l.newWords : [...l.newWords, w],
+              })),
+            );
+        }}
+        onStep={(done, total) => {
+          // The round is this student's lesson goal: a check at each end, the steps in between.
+          const p = save.ref.current;
+          const cur = p.lesson?.id === lessonId ? p.lesson : null;
+          if (cur?.goalReached) return;
+          save.save(save.withStats(p, () => ({ goalTotal: total + 2, done: done + 1 })));
         }}
         onDone={() => {
           onSaved();
@@ -597,6 +610,9 @@ export function MakeupRound({
           setAfter(score);
           const done = batch.map((w) => w.word);
           setDoneWords((d) => [...d, ...done]);
+          // Make-up: one finished round is the lesson goal. Review: every review word.
+          const left = words.filter((w) => !doneWords.includes(w.word) && !done.includes(w.word)).length;
+          if (!review || left === 0) save.save(save.withStats(save.ref.current, (l) => ({ goalReached: true, done: l.goalTotal })));
           if (!review) save.save(markPractised(save.ref.current, done, day));
           setStats({ after: score, practised: [...new Set([...(stats?.practised ?? []), ...done])], rounds: (stats?.rounds ?? 0) + 1 });
           onSaved();

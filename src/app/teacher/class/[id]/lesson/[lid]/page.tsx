@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { lessonReport } from "@/lib/server/repo";
 import { getStore } from "@/lib/server/store";
 import type { ClassRoom } from "@/lib/vocab/classroom";
+import { extraWork } from "@/lib/vocab/lesson";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,7 @@ export default async function LessonReportPage({ params }: { params: Promise<{ i
   const correct = present.reduce((n, s) => n + s.stats!.correct, 0);
   const newWords = present.reduce((n, s) => n + s.stats!.newWords.length, 0);
   const reached = present.filter((s) => s.stats!.goalReached).length;
+  const extra = present.filter((s) => extraWork(s.stats).length).length;
   const minutes = Math.round((Date.parse(record.endedAt) - Date.parse(record.startedAt)) / 60_000);
 
   return (
@@ -57,6 +59,11 @@ export default async function LessonReportPage({ params }: { params: Promise<{ i
         <Stat label="Answers · correct" value={`${answers} · ${pct(correct, answers)}`} />
         <Stat label="New words learned" value={String(newWords)} />
       </div>
+      {extra > 0 && (
+        <p className="text-sm text-gray-600">
+          {extra} {extra === 1 ? "student" : "students"} did make-up or review work this lesson. It counts toward their goal, answers and new words below.
+        </p>
+      )}
 
       {report.hardest.length > 0 && (
         <section className="section-card">
@@ -92,6 +99,7 @@ export default async function LessonReportPage({ params }: { params: Promise<{ i
                   Too fast
                 </th>
                 <th className="px-3 py-3 font-semibold">Mini-test</th>
+                <th className="px-3 py-3 font-semibold">Make-up &amp; review</th>
               </tr>
             </thead>
             <tbody>
@@ -114,12 +122,15 @@ export default async function LessonReportPage({ params }: { params: Promise<{ i
                   <td className="px-3 py-2.5 tabular-nums">{stats!.hints}</td>
                   <td className={`px-3 py-2.5 tabular-nums ${stats!.tooFast >= 3 ? "text-red-700 font-semibold" : ""}`}>{stats!.tooFast}</td>
                   <td className="px-3 py-2.5 tabular-nums">{stats!.test ? `${stats!.test.score}/${stats!.test.total}` : "–"}</td>
+                  <td className="px-3 py-2.5 text-xs text-gray-700">
+                    {extraWork(stats).length ? extraWork(stats).map((l) => <div key={l}>{l}</div>) : "–"}
+                  </td>
                 </tr>
               ))}
               {absent.map((s) => (
                 <tr key={s.id} className="border-b border-gray-50 text-gray-400">
                   <td className="px-5 py-2.5">{s.nickname}</td>
-                  <td className="px-3 py-2.5" colSpan={7}>
+                  <td className="px-3 py-2.5" colSpan={8}>
                     Not in this lesson
                   </td>
                 </tr>

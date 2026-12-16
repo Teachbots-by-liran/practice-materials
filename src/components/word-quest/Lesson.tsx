@@ -234,6 +234,21 @@ export function LessonEnd({ stats, onDone }: { stats: LessonStats | null; onDone
                 <span>{t("new words", "מילים חדשות")}</span>
               </div>
             </div>
+            {(stats.makeup?.after || stats.review?.after || stats.makeupCheck) && (
+              <div className="wq-again">
+                {stats.makeupCheck && <span>{t(`Caught up: ${stats.makeupCheck.score}/${stats.makeupCheck.total} words`, `השלמתם: ${stats.makeupCheck.score}/${stats.makeupCheck.total} מילים`)}</span>}
+                {stats.makeup?.before && stats.makeup.after && (
+                  <span>
+                    {t(`Catch-up: ${stats.makeup.before.score} → ${stats.makeup.after.score} of ${stats.makeup.after.total}`, `השלמה: ${stats.makeup.before.score} ← ${stats.makeup.after.score} מתוך ${stats.makeup.after.total}`)}
+                  </span>
+                )}
+                {stats.review?.before && stats.review.after && (
+                  <span>
+                    {t(`Review: ${stats.review.before.score} → ${stats.review.after.score} of ${stats.review.after.total}`, `חזרה: ${stats.review.before.score} ← ${stats.review.after.score} מתוך ${stats.review.after.total}`)}
+                  </span>
+                )}
+              </div>
+            )}
             {stats.newWords.length > 0 && (
               <div>
                 <div className="wq-label">{t("New words this lesson", "מילים חדשות בשיעור")}</div>

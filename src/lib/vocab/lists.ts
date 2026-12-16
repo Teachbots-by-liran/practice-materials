@@ -18,3 +18,11 @@ export function getList(id: string): WordList | undefined {
 }
 
 export const DEFAULT_LIST_ID = WORD_LISTS[0].id;
+
+const LIST_OF = new Map<string, string>();
+for (const l of WORD_LISTS) for (const w of l.words) if (!LIST_OF.has(w.word)) LIST_OF.set(w.word, l.id);
+
+/** The list a word comes from (the first one it appears in), for saving a word the student starts outside their own lists. */
+export function listOf(word: string): string | undefined {
+  return LIST_OF.get(word);
+}

@@ -16,10 +16,11 @@ export async function GET(req: NextRequest) {
 
   const cell = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
   const rows: (string | number)[][] = [
-    ["Student", "Present", "Goal reached", "Goal progress %", "Answers", "Correct", "Correct %", "New words", "Hints", "Too fast", "Words learned", "Mini-test"],
+    ["Student", "Present", "Goal reached", "Goal progress %", "Answers", "Correct", "Correct %", "New words", "Hints", "Too fast", "Words learned", "Mini-test", "Make-up words", "Make-up check start", "Make-up check end", "Review check start", "Review check end", "Caught-up check"],
   ];
   for (const { nickname, stats: s } of report.students) {
-    if (!s) rows.push([nickname, "no", "", "", "", "", "", "", "", "", "", ""]);
+    const sc = (x?: { score: number; total: number }) => (x ? `${x.score}/${x.total}` : "");
+    if (!s) rows.push([nickname, "no", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]);
     else
       rows.push([
         nickname,
@@ -34,6 +35,12 @@ export async function GET(req: NextRequest) {
         s.tooFast,
         s.newWords.join(", "),
         s.test ? `${s.test.score}/${s.test.total}` : "",
+        s.makeup?.practised.join(", ") ?? "",
+        sc(s.makeup?.before),
+        sc(s.makeup?.after),
+        sc(s.review?.before),
+        sc(s.review?.after),
+        sc(s.makeupCheck),
       ]);
   }
   rows.push([], ["Hardest words", "Wrong", "Tries", "Students", "Hebrew"]);

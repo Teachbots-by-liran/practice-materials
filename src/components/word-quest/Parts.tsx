@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { dayKey } from "@/lib/vocab/dates";
+import { listOf } from "@/lib/vocab/lists";
 import { emptyStats, testTrend, type LessonStats, type TestScore } from "@/lib/vocab/lesson";
 import { applyAnswer, FORMAT_WEIGHT, newWordState, shuffle } from "@/lib/vocab/scheduler";
 import type { ClozeQuestion, MeaningQuestion, StudentProgress, WordEntry } from "@/lib/vocab/types";
@@ -255,7 +256,7 @@ export function MiniTest({
   const answer = (item: TestItem) => (r: AnswerResult) => {
     const p = progressRef.current;
     const word = item.entry.word;
-    const s = p.words[word] ?? newWordState(word, p.listId, day);
+    const s = p.words[word] ?? newWordState(word, listOf(word) ?? p.listId, day);
     const next = applyAnswer(s, { questionId: item.q.id, correct: r.correct, hinted: false, tooFast: false, production: false, weight: FORMAT_WEIGHT[r.format] }, day);
     if (r.correct) score.current++;
     else if (!missed.current.includes(word)) missed.current.push(word);

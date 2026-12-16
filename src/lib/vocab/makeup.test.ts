@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GuessMonitor } from "./guessing";
-import { lessonInfo, type Lesson } from "./lesson";
+import { emptyStats, extraWork, lessonInfo, type Lesson } from "./lesson";
 import { getList } from "./lists";
 import { applyCheck, makeupWords, markPractised, pendingCheck } from "./makeup";
 import { mergeProgress } from "./merge";
@@ -82,5 +82,17 @@ describe("make-up", () => {
     expect(m.record(fast).pause).toBe(false);
     expect(m.record(fast).pause).toBe(true);
     expect(m.record(fast).pause).toBe(false);
+  });
+
+  it("describes make-up and review work for the lesson report", () => {
+    expect(extraWork(null)).toEqual([]);
+    expect(extraWork(emptyStats("L", ""))).toEqual([]);
+    const s = {
+      ...emptyStats("L", ""),
+      makeupCheck: { score: 4, total: 5 },
+      makeup: { practised: ["hair", "cook"], rounds: 1, before: { score: 0, total: 2 }, after: { score: 2, total: 2 } },
+      review: { before: { score: 1, total: 6 } },
+    };
+    expect(extraWork(s)).toEqual(["Caught-up check: 4/5 remembered", "Make-up: 2 words · check 0/2 → 2/2", "Review: check 1/6 → –"]);
   });
 });
